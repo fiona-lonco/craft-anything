@@ -402,6 +402,12 @@ fn ai(app: &mut CraftApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
     widgets::caption(ui, "Your brains");
     ui.add_space(theme::space::XS);
+    // This unofficial version: connecting a Claude subscription, step by step.
+    egui::CollapsingHeader::new(tr("Connect your Claude account"))
+        .id_salt("claude-connect")
+        .default_open(!app.backends.iter().any(|b| b.kind == craft_anything_ai::BackendKind::AgentCli))
+        .show(ui, |ui| crate::builders::claude_connect(app, ui));
+    ui.add_space(theme::space::SM);
     if app.backends.is_empty() {
         ui.label(RichText::new(tr("No AI is set up yet. The built-in engines still work; an AI adds plain-words answers.")).color(t.text_dim));
     }

@@ -440,6 +440,8 @@ pub fn need_builder_modal(app: &mut CraftApp, ui: &mut Ui, start: bool, close: &
         });
     });
     ui.add_space(theme::space::LG);
+    claude_connect(app, ui);
+    ui.add_space(theme::space::MD);
     let found: Vec<BackendConfig> = app.found_agents().cloned().collect();
     if app.detecting {
         ui.horizontal(|ui| {
@@ -504,5 +506,96 @@ pub fn need_builder_modal(app: &mut CraftApp, ui: &mut Ui, start: bool, close: &
                 *close = true;
             }
         });
+    });
+}
+
+
+/// Claude Code's own installer for Windows (Anthropic's), run in a window the person can watch.
+const CLAUDE_INSTALL_PS: &str = "irm https://claude.ai/install.ps1 | iex";
+const CLAUDE_SETUP_PAGE: &str = "https://docs.claude.com/en/docs/claude-code/setup";
+
+/// Open a console window running `command`, so the person sees it and can answer it (Windows).
+/// False when there's no console to open here.
+fn open_console(title: &str, command: &str, powershell: bool) -> bool {
+    if !cfg!(windows) {
+        return false;
+    }
+    let mut c = std::process::Command::new("cmd");
+    c.args(["/c", "start", title]);
+    if powershell {
+        c.args(["powershell", "-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command]);
+    } else {
+        c.args(["cmd", "/k", command]);
+    }
+    c.spawn().is_ok()
+}
+
+/// Connecting a Claude account, step by step (this unofficial version): install Claude Code,
+/// sign in once in its own window, then look again and use it. Craft Anything never sees the
+/// account. It also says when an API key in the environment would be charged instead of the
+/// subscription, which is how a build ends up billed to a key (#1865).
+pub fn claude_connect(app: &mut CraftApp, ui: &mut Ui) {
+    let t = Tokens::get(ui.ctx());
+    let installed = craft_anything_platform::which("claude").is_some();
+    let found = app.found_agents().any(|b| b.name.to_ascii_lowercase().contains("claude"))
+        || app.backends.iter().any(|b| b.kind == BackendKind::AgentCli && b.name.to_ascii_lowercase().contains("claude"));
+    widgets::panel(&t).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.label(RichText::new(tr("Connect your Claude account")).font(theme::semibold(theme::BODY)));
+        ui.add(
+            egui::Label::new(
+                RichText::new(tr("With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:")).color(t.text_dim).size(theme::SMALL),
+            )
+            .wrap(),
+        );
+        ui.add_space(theme::space::SM);
+        let step = |ui: &mut Ui, n: &str, done: bool, title: &str| {
+            ui.horizontal(|ui| {
+                let mark = if done { "✓".to_string() } else { n.to_string() };
+                ui.label(RichText::new(mark).font(theme::semibold(theme::SMALL)).color(if done { t.success } else { t.accent }));
+                ui.label(RichText::new(tr(title)).font(theme::semibold(theme::SMALL)));
+            });
+        };
+        step(ui, "1", installed, "Install Claude Code");
+        if !installed {
+            ui.horizontal_wrapped(|ui| {
+                if widgets::secondary(ui, Some("download"), "Install Claude Code").clicked()
+                    && !open_console("Claude Code", CLAUDE_INSTALL_PS, true)
+                {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(CLAUDE_SETUP_PAGE));
+                }
+                ui.label(RichText::new(tr("A window opens with Anthropic's own installer. Close it when it says it's done.")).color(t.text_faint).size(theme::CAPTION));
+            });
+        }
+        step(ui, "2", found, "Sign in with your Claude account");
+        ui.horizontal_wrapped(|ui| {
+            if widgets::secondary(ui, Some("user"), "Sign in to Claude").clicked() && !open_console("Claude", "claude auth login", false) {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(CLAUDE_SETUP_PAGE));
+            }
+            ui.label(
+                RichText::new(tr("A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password."))
+                    .color(t.text_faint)
+                    .size(theme::CAPTION),
+            );
+        });
+        step(ui, "3", found, "Look for it and use it");
+        ui.horizontal_wrapped(|ui| {
+            if !app.detecting && widgets::primary_icon(ui, Some("radar"), "Look again", true).clicked() {
+                app.detect_backends();
+            }
+            if app.detecting {
+                ui.add(crate::widgets::Spinner::new().color(t.accent));
+            }
+        });
+        if std::env::var_os("ANTHROPIC_API_KEY").is_some_and(|v| !v.is_empty()) {
+            ui.add_space(theme::space::SM);
+            ui.horizontal_wrapped(|ui| {
+                icons::show(ui, "triangle-alert", theme::icon::MD, t.warning);
+                ui.label(
+                    RichText::new(tr("ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan."))
+                        .color(t.warning),
+                );
+            });
+        }
     });
 }
