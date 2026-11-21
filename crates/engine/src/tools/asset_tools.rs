@@ -287,8 +287,7 @@ fn assets_model_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
     let p: ModelParams = parse_params(params)?;
     let textured = p.textured.unwrap_or(true);
     let faces = p.faces.unwrap_or(DEFAULT_FACES);
-    let catalogue = Catalogue::built_in();
-    let model = catalogue.model_3d(None)?;
+    let model = &ctx.session.settings.assets.model_3d_model()?;
     let range = model.faces();
     if !range.contains(&faces) {
         return Err(ToolError::invalid(format!("faces must be {} to {}", range.start(), range.end())));
@@ -297,14 +296,16 @@ fn assets_model_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
     let (path, rel) = save_path(&j.ws, &p.save_as, "glb")?;
     let image = p.image.trim();
     let from_prompt = image.is_empty();
+    // A model of the person's own that makes it from words needs no picture first.
+    let words_only = from_prompt && model.takes_words();
     // The picture's address isn't known yet; the estimate doesn't depend on it.
-    let model_req = AssetRequest::Model3d { model, image_url: "", textured, faces };
+    let model_req = AssetRequest::Model3d { model, prompt: &p.prompt, image_url: "", textured, faces };
     let provider = j.providers.for_request(&model_req)?;
     let key = j.key(provider.as_ref())?;
     let mut estimate = provider.estimate(&model_req)?;
     // From a prompt, a picture is made first: with the picture model chosen in Settings.
     let mut picture_maker = None;
-    if from_prompt {
+    if from_prompt && !words_only {
         let image_model = ctx.session.settings.assets.picture_model()?;
         let picture_req = AssetRequest::Image { model: &image_model, prompt: &p.prompt, shape: Shape::Square };
         let picture_provider = j.providers.for_request(&picture_req)?;
@@ -318,6 +319,7 @@ fn assets_model_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
     let mut picture = Value::Null;
     let (url, made_from) = match source {
         Some(src) => (src, format!("from {image}")),
+        None if words_only => (String::new(), prompt_ok(&p.prompt)?.to_string()),
         None => {
             let prompt = prompt_ok(&p.prompt).map_err(|_| ToolError::invalid("give a prompt (what to make) or an image to make it from"))?;
             let (image_model, picture_provider, picture_key) = picture_maker.ok_or_else(|| ToolError::internal("no picture model was chosen"))?;
@@ -335,7 +337,7 @@ fn assets_model_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
         }
     };
     ctx.report(None, "Turning it into a 3D model (a minute or two)…");
-    let g = provider.generate(&key, &AssetRequest::Model3d { model, image_url: &url, textured, faces })?;
+    let g = provider.generate(&key, &AssetRequest::Model3d { model, prompt: &p.prompt, image_url: &url, textured, faces })?;
     keep(&j.ws, &path, &rel, "model", &made_from, &g)?;
     cost += g.cost_usd;
     Ok(summary(&j.ws, &rel, cost, json!({"picture": picture, "textured": textured, "faces": faces})))

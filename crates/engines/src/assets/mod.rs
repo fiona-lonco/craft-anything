@@ -155,6 +155,23 @@ impl CustomModel {
         }
     }
 
+    /// As a 3D model maker (this unofficial version): one price, textured or not.
+    pub fn as_model_3d(&self) -> Model3d {
+        let endpoint = self.endpoint();
+        let usd = self.usd_each.max(0.0);
+        Model3d {
+            id: CUSTOM_IMAGE.into(),
+            provider: self.provider().into(),
+            name: endpoint.clone(),
+            endpoint,
+            usd,
+            textured_usd: usd,
+            faces: [48, 1_000_000],
+            licence: "See the model's own terms".into(),
+            custom: Some(self.clone()),
+        }
+    }
+
     /// As a video model.
     pub fn as_video(&self) -> VideoModel {
         let endpoint = self.endpoint();
@@ -263,9 +280,20 @@ pub struct Model3d {
     pub faces: [u32; 2],
     #[serde(default)]
     pub licence: String,
+    /// How the person set it up, when it's their own (this unofficial version).
+    #[serde(skip)]
+    pub custom: Option<CustomModel>,
 }
 
 impl Model3d {
+    /// Whether it makes a model from words alone, so no picture needs to be made first: a web API
+    /// or program of the person's own whose setup doesn't ask for `{image_url}`.
+    pub fn takes_words(&self) -> bool {
+        self.custom.as_ref().is_some_and(|c| {
+            c.kind != CustomKind::Fal && !c.body.contains("{image_url}") && !c.args.iter().any(|a| a.contains("{image_url}")) && !c.endpoint.contains("{image_url}")
+        })
+    }
+
     pub fn cost(&self, textured: bool) -> f64 {
         if textured { self.textured_usd } else { self.usd }
     }
@@ -347,6 +375,7 @@ impl Catalogue {
                 textured_usd: 0.50,
                 faces: [48, 20_000],
                 licence: String::new(),
+                custom: None,
             }],
         }
     }
@@ -410,7 +439,7 @@ pub enum AssetRequest<'a> {
     /// A picture (PNG) from a description.
     Image { model: &'a ImageModel, prompt: &'a str, shape: Shape },
     /// A 3D model (GLB) of at most `faces` faces from a picture: a web address, or a `data:` URI.
-    Model3d { model: &'a Model3d, image_url: &'a str, textured: bool, faces: u32 },
+    Model3d { model: &'a Model3d, prompt: &'a str, image_url: &'a str, textured: bool, faces: u32 },
     /// A video (MP4) from a description, or from a picture (a web address or a `data:` URI).
     Video { model: &'a VideoModel, prompt: &'a str, shape: Shape, image_url: Option<&'a str> },
 }

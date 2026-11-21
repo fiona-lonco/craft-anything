@@ -66,7 +66,7 @@ macro_rules! tool_paths {
 }
 
 // Ghidra is not here: its folder is `GhidraSettings::install_dir`.
-tool_paths!(adb, jadx, apktool, chromium, frida, gdb, lldb, mitmdump, binwalk, unblob, ilspy, java, tshark, objdump, rizin, rtl433, vineflower, go);
+tool_paths!(adb, jadx, apktool, chromium, frida, gdb, lldb, mitmdump, binwalk, unblob, ilspy, java, tshark, objdump, rizin, rtl433, vineflower, go, python);
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -227,11 +227,14 @@ pub struct AssetSettings {
     /// The video model at fal.ai; `None` = the builder makes no videos.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub video: Option<craft_anything_engines::assets::CustomModel>,
+    /// The person's own 3D model maker (this unofficial version); `None` = the table's (fal.ai).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub model_3d: Option<craft_anything_engines::assets::CustomModel>,
 }
 
 impl Default for AssetSettings {
     fn default() -> Self {
-        AssetSettings { budget_usd: crate::workspace::ASSET_BUDGET_USD, image_model: None, custom_image: None, video: None }
+        AssetSettings { budget_usd: crate::workspace::ASSET_BUDGET_USD, image_model: None, custom_image: None, video: None, model_3d: None }
     }
 }
 
@@ -246,7 +249,17 @@ impl AssetSettings {
     pub fn own_model_ready(&self) -> bool {
         use craft_anything_engines::assets::{CUSTOM_IMAGE, CustomKind, CustomModel};
         let keyless = |m: &CustomModel| m.kind != CustomKind::Fal && m.problem().is_none();
-        (self.image_model.as_deref() == Some(CUSTOM_IMAGE) && self.custom_image.as_ref().is_some_and(keyless)) || self.video.as_ref().is_some_and(keyless)
+        (self.image_model.as_deref() == Some(CUSTOM_IMAGE) && self.custom_image.as_ref().is_some_and(keyless))
+            || self.video.as_ref().is_some_and(keyless)
+            || self.model_3d.as_ref().is_some_and(keyless)
+    }
+
+    /// The 3D model maker: the person's own when it's set up, else the table's default.
+    pub fn model_3d_model(&self) -> Result<craft_anything_engines::assets::Model3d, ToolError> {
+        match self.model_3d.as_ref().filter(|m| m.problem().is_none()) {
+            Some(own) => Ok(own.as_model_3d()),
+            None => craft_anything_engines::assets::Catalogue::built_in().model_3d(None).cloned(),
+        }
     }
 
     /// The video model chosen, when one is and it's usable.

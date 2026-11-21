@@ -19,6 +19,8 @@ pub const KEY: &str = "{key}";
 const IMAGE_WAIT: Duration = Duration::from_secs(10 * 60);
 /// What a video may take unless the model says otherwise.
 const VIDEO_WAIT: Duration = Duration::from_secs(30 * 60);
+/// A 3D model: some services take a quarter of an hour.
+const MODEL_WAIT: Duration = Duration::from_secs(20 * 60);
 
 /// The values the placeholders take for one request.
 #[derive(Debug, Clone)]
@@ -267,7 +269,9 @@ fn setup<'a>(req: &'a AssetRequest, key: &str) -> Result<(&'a CustomModel, Fill,
     let (custom, fill, wait) = match *req {
         AssetRequest::Image { model, prompt, shape } => (model.custom.as_ref(), Fill::new(prompt, shape, None, "image", key), IMAGE_WAIT),
         AssetRequest::Video { model, prompt, shape, image_url } => (model.custom.as_ref(), Fill::new(prompt, shape, image_url, "video", key), VIDEO_WAIT),
-        AssetRequest::Model3d { .. } => return Err(ToolError::new(ErrorCode::FeatureMissing, "Your own models make pictures and videos, not 3D models.")),
+        AssetRequest::Model3d { model, prompt, image_url, .. } => {
+            (model.custom.as_ref(), Fill::new(prompt, Shape::Square, Some(image_url).filter(|u| !u.is_empty()), "model", key), MODEL_WAIT)
+        }
     };
     let custom = custom.ok_or_else(|| ToolError::internal("this model has no setup of the person's own"))?;
     if let Some(problem) = custom.problem() {
@@ -297,7 +301,11 @@ impl AssetProvider for Http {
         let fill = Fill { key: m.key.clone(), ..fill };
         let url = fill_text(&m.endpoint(), &fill);
         let body = if m.body.trim().is_empty() {
-            json!({"prompt": fill.prompt, "width": fill.width, "height": fill.height, "aspect_ratio": fill.aspect_ratio})
+            let mut b = json!({"prompt": fill.prompt, "width": fill.width, "height": fill.height, "aspect_ratio": fill.aspect_ratio});
+            if !fill.image_url.is_empty() {
+                b["image_url"] = json!(fill.image_url);
+            }
+            b
         } else {
             fill_json(&m.body, &fill)?
         };
@@ -332,7 +340,7 @@ impl AssetProvider for Http {
             return Err(ToolError::new(code, format!("Your model answered {status}: {text}")).with_remediation(fix));
         }
         // Some APIs answer with the file itself.
-        if media.starts_with("image/") || media.starts_with("video/") {
+        if media.starts_with("image/") || media.starts_with("video/") || media.starts_with("model/") || media == "application/octet-stream" {
             return Ok(Generated { bytes, url: url.clone(), cost_usd: req.listed_cost() });
         }
         let v: Value = serde_json::from_slice(&bytes)
@@ -366,7 +374,11 @@ impl AssetProvider for Command {
 
     fn generate(&self, _key: &str, req: &AssetRequest) -> Result<Generated, ToolError> {
         let (m, fill, wait) = setup(req, "")?;
-        let ext = if matches!(req, AssetRequest::Video { .. }) { "mp4" } else { "png" };
+        let ext = match req {
+            AssetRequest::Video { .. } => "mp4",
+            AssetRequest::Model3d { .. } => "glb",
+            AssetRequest::Image { .. } => "png",
+        };
         let dir = std::env::temp_dir().join(format!("craft-anything-asset-{}-{}", std::process::id(), unique()));
         std::fs::create_dir_all(&dir).map_err(|e| ToolError::io(dir.display(), e))?;
         let out = dir.join(format!("result.{ext}"));

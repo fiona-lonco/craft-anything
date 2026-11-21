@@ -86,6 +86,24 @@ impl CraftApp {
                     Ok(Done::EngineGot { builder: b, installer: true })
                 })
             }
+            // Go and Python install themselves through winget, Windows' own installer (this
+            // unofficial version); without it, their download page opens.
+            Builder::Go | Builder::Python if winget_package(b).is_some() => {
+                let package = winget_package(b).unwrap_or_default();
+                self.jobs.spawn(trf("Installing {name}", &[("name", b.name())]), true, move |j| {
+                    j.report(craft_anything_engine::Progress { fraction: None, message: tr("Windows may ask for permission. This takes a minute or two.") });
+                    let winget = craft_anything_platform::which("winget").ok_or_else(|| tr("winget isn't on this computer."))?;
+                    let args = ["install", "--exact", "--id", package, "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"];
+                    craft_anything_platform::Process::new(winget)
+                        .args(args)
+                        .timeout(std::time::Duration::from_secs(20 * 60))
+                        .label("winget")
+                        .remediation("Install it from its download page instead.")
+                        .run_checked()
+                        .map_err(|e| e.for_people())?;
+                    Ok(Done::EngineGot { builder: b, installer: false })
+                })
+            }
             _ => {
                 ctx.open_url(egui::OpenUrl::new_tab(game::download_page(b)));
                 return;
@@ -105,6 +123,17 @@ impl CraftApp {
             self.toast(trf("{name} is ready.", &[("name", b.name())]), false);
         }
         self.refresh_game_engines();
+        // A program installed just now isn't on this app's PATH yet: remember where it went, so
+        // builds find it without a restart.
+        if matches!(b, Builder::Go | Builder::Python) {
+            let store = self.settings.engine_store_dir();
+            let found = game::inventory(&game::Places::here(store)).best(b).map(|i| i.program.clone());
+            let slot = if b == Builder::Go { &mut self.settings.engines.tools.go } else { &mut self.settings.engines.tools.python };
+            if slot.is_none() && found.is_some() {
+                *slot = found;
+                self.settings_changed();
+            }
+        }
     }
 
     /// The download for `b`, while it runs: (fraction, "120 of 150 MB").
@@ -731,6 +760,16 @@ struct Step {
     action: Option<Action>,
 }
 
+/// The winget package that installs `b`, when winget is on this computer (Windows).
+fn winget_package(b: Builder) -> Option<&'static str> {
+    let id = match b {
+        Builder::Go => "GoLang.Go",
+        Builder::Python => "Python.Python.3.13",
+        _ => return None,
+    };
+    (cfg!(windows) && craft_anything_platform::which("winget").is_some()).then_some(id)
+}
+
 enum Action {
     Download,
     OpenApp(PathBuf),
@@ -751,10 +790,26 @@ fn steps(app: &CraftApp, b: Builder, inv: &Inventory) -> Vec<Step> {
         Builder::Rust => {
             vec![step("Install Rust", "Follow the steps on rustup.rs, then come back here.", inv.ready(b), Some(Action::OpenPage(game::download_page(b))))]
         }
+        Builder::Go | Builder::Python if winget_package(b).is_some() => {
+            vec![step(
+                if b == Builder::Go { "Install Go" } else { "Install Python" },
+                "Installed for you with winget, Windows' own installer. Windows may ask for permission.",
+                inv.ready(b),
+                Some(Action::Download),
+            )]
+        }
         Builder::Go => {
             vec![step(
                 "Install Go",
                 "Download the installer from go.dev and run it, then come back here.",
+                inv.ready(b),
+                Some(Action::OpenPage(game::download_page(b))),
+            )]
+        }
+        Builder::Python => {
+            vec![step(
+                "Install Python",
+                "Download the installer from python.org, tick \"Add python.exe to PATH\" and run it, then come back here.",
                 inv.ready(b),
                 Some(Action::OpenPage(game::download_page(b))),
             )]

@@ -347,22 +347,35 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
             app.settings_changed();
         }
     });
+    row(ui, "Python program", "Leave empty to find it on its own (PATH or its usual folder).", |ui| {
+        if path_field(ui, &mut app.settings.engines.tools.python, "Python program", "automatic") {
+            app.settings_changed();
+        }
+    });
     ui.add_space(theme::space::MD);
     crate::engine_ui::settings_section(app, ui);
     ui.add_space(theme::space::MD);
     widgets::caption(ui, "Your own tool installs (optional)");
-    ui.label(RichText::new(tr("Leave a path empty to use the managed install. We never need environment variables.")).color(t.text_faint).size(theme::CAPTION));
+    ui.label(
+        RichText::new(tr("Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options."))
+            .color(t.text_faint)
+            .size(theme::CAPTION),
+    );
     ui.add_space(theme::space::SM);
     let mut changed = false;
-    egui::Grid::new("tool-paths").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-        // Names and purposes come from the engine table; the override list matches it (tested).
-        // Go has its own place above.
-        for (id, v) in app.settings.engines.tools.entries_mut().into_iter().filter(|(id, _)| *id != "go") {
-            let (name, needed_for) = craft_anything_engines::engine(id).map(|e| (e.name, e.needed_for)).unwrap_or((id, ""));
-            ui.label(RichText::new(tr(name)).size(theme::CAPTION)).on_hover_text(format!("{}\n{id}", tr(needed_for)));
-            changed |= path_field(ui, v, name, "managed");
-            ui.end_row();
-        }
+    // Folded away in this unofficial version: everything is found or installed by itself.
+    egui::CollapsingHeader::new(tr("Show advanced options")).id_salt("tool-paths-advanced").default_open(false).show(ui, |ui| {
+        ui.label(RichText::new(tr("Leave a path empty to use the managed install. We never need environment variables.")).color(t.text_faint).size(theme::CAPTION));
+        egui::Grid::new("tool-paths").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
+            // Names and purposes come from the engine table; the override list matches it (tested).
+            // Go and Python have their own place above.
+            for (id, v) in app.settings.engines.tools.entries_mut().into_iter().filter(|(id, _)| *id != "go" && *id != "python") {
+                let (name, needed_for) = craft_anything_engines::engine(id).map(|e| (e.name, e.needed_for)).unwrap_or((id, ""));
+                ui.label(RichText::new(tr(name)).size(theme::CAPTION)).on_hover_text(format!("{}\n{id}", tr(needed_for)));
+                changed |= path_field(ui, v, name, "managed");
+                ui.end_row();
+            }
+        });
     });
     if changed {
         app.settings_changed();
@@ -1151,6 +1164,8 @@ fn media(app: &mut CraftApp, ui: &mut Ui) {
     changed |= picture_choice(ui, a);
     ui.add_space(theme::space::MD);
     changed |= video_choice(ui, a);
+    ui.add_space(theme::space::MD);
+    changed |= model_3d_choice(ui, a);
     // The fal.ai key and what 3D models cost, with the models above that use it.
     ui.add_space(theme::space::LG);
     crate::engine_ui::assets_settings(app, ui);
@@ -1237,11 +1252,11 @@ fn simple_details(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomMod
 
 /// The advanced options of a model of the person's own, folded away unless `open`. True when
 /// anything changed.
-fn advanced(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomModel, video: bool, each: &str, open: bool) -> bool {
+fn advanced(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomModel, what: &'static str, each: &str, open: bool) -> bool {
     egui::CollapsingHeader::new(tr("Show advanced options"))
-        .id_salt(("advanced-model", video))
+        .id_salt(("advanced-model", what))
         .default_open(open)
-        .show(ui, |ui| own_model_fields(ui, m, video, each))
+        .show(ui, |ui| own_model_fields(ui, m, what, each))
         .body_returned
         .unwrap_or(false)
 }
@@ -1287,7 +1302,7 @@ fn picture_choice(ui: &mut Ui, a: &mut craft_anything_engine::settings::AssetSet
         let c = a.custom_image.get_or_insert_with(CustomModel::default);
         ui.add_space(theme::space::XS);
         changed |= simple_details(ui, c, "picture");
-        changed |= advanced(ui, c, false, &each, other);
+        changed |= advanced(ui, c, "picture", &each, other);
     } else {
         ui.label(RichText::new(tr("It uses your fal.ai key, at the bottom of this page.")).color(t.text_faint).size(theme::CAPTION));
     }
@@ -1330,17 +1345,55 @@ fn video_choice(ui: &mut Ui, a: &mut craft_anything_engine::settings::AssetSetti
     }
     ui.add_space(theme::space::XS);
     changed |= simple_details(ui, v, "video");
-    changed |= advanced(ui, v, true, &each, other);
+    changed |= advanced(ui, v, "video", &each, other);
+    changed
+}
+
+/// The 3D models for a game (this unofficial version): fal.ai's built-in one, or the person's own
+/// (another fal.ai model, any web API such as Meshy, Tripo or Rodin, or a program on this computer).
+fn model_3d_choice(ui: &mut Ui, a: &mut craft_anything_engine::settings::AssetSettings) -> bool {
+    use craft_anything_engines::assets::{CustomKind, CustomModel};
+    let t = Tokens::get(ui.ctx());
+    let mut changed = false;
+    ui.label(RichText::new(tr("3D models")).font(theme::medium(theme::BODY)));
+    ui.label(
+        RichText::new(tr("Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer."))
+            .color(t.text_faint)
+            .size(theme::CAPTION),
+    );
+    ui.add_space(theme::space::XS);
+    let own = a.model_3d.is_some();
+    let built_in = craft_anything_engines::assets::Catalogue::built_in().model_3d(None).map(|m| (m.name.clone(), m.cost(true))).ok();
+    if let Some((name, usd)) = built_in {
+        let words = trf("fal.ai · about {price} a model · needs your fal.ai key", &[("price", &crate::usage::asset_cost_words(usd))]);
+        if choice_row(ui, !own, &name, &words) && own {
+            a.model_3d = None;
+            changed = true;
+        }
+    }
+    if choice_row(ui, own, &tr("My own 3D model"), &tr("any web API, another fal.ai model or a program on this computer")) && !own {
+        a.model_3d = Some(CustomModel { kind: CustomKind::Http, ..CustomModel::default() });
+        changed = true;
+    }
+    let Some(m) = a.model_3d.as_mut() else { return changed };
+    ui.add_space(theme::space::XS);
+    ui.label(
+        RichText::new(tr("If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it."))
+            .color(t.text_faint)
+            .size(theme::CAPTION),
+    );
+    let each = tr("a model");
+    changed |= advanced(ui, m, "model", &each, true);
     changed
 }
 
 /// A model of the person's own for pictures (`video` false) or videos: a ready setup for a known
 /// service, or one at fal.ai, behind any web API or a program on this computer, with what one result
 /// costs. True when anything changed. `each` is "a picture" or "a video", translated.
-fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomModel, video: bool, each: &str) -> bool {
+fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomModel, what: &'static str, each: &str) -> bool {
     use craft_anything_engines::assets::CustomKind;
     let t = Tokens::get(ui.ctx());
-    let id = if video { "video" } else { "picture" };
+    let id = what;
     let mut changed = false;
     let compact = |ui: &mut Ui, text: &mut String, hint: &str, width: f32, name: &str, secret: bool| {
         let r = ui.add(
@@ -1363,7 +1416,11 @@ fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomM
         CustomKind::Fal => {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(tr("Model at fal.ai")).size(theme::CAPTION).color(t.text_dim));
-                let example = if video { "fal-ai/veo3/fast" } else { "fal-ai/flux-pro/v1.1" };
+                let example = match what {
+                    "video" => "fal-ai/veo3/fast",
+                    "model" => "fal-ai/hunyuan3d/v2",
+                    _ => "fal-ai/flux-pro/v1.1",
+                };
                 changed |= compact(ui, &mut m.endpoint, example, 240.0, "Model at fal.ai", false);
             });
         }

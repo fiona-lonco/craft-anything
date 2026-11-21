@@ -533,6 +533,27 @@ pub const ENGINES: &[ExternalEngine] = &[
         path_setting: true,
         install: Install::Manual,
     },
+    ExternalEngine {
+        id: "python",
+        name: "Python",
+        needed_for: "Building projects written in Python",
+        exes: &["python3", "python"],
+        exes_windows: &["python.exe", "py.exe"],
+        known_paths: PYTHON_PATHS,
+        known_roots: NO_ROOTS,
+        path_setting: true,
+        install: Install::Manual,
+    },
+];
+
+/// The `py` launcher python.org's installer adds (the versioned folders beside it are found by
+/// the game inventory).
+const PYTHON_PATHS: &[KnownPath] = &[
+    win("LOCALAPPDATA", "Programs/Python/Launcher/py.exe"),
+    win("WINDIR", "py.exe"),
+    mac(Base::Dir("/opt/homebrew"), "bin/python3"),
+    mac(Base::Dir("/usr/local"), "bin/python3"),
+    linux("/usr", "bin/python3"),
 ];
 
 /// Where Go's own installers put it when it isn't on PATH (a terminal opened before the install).

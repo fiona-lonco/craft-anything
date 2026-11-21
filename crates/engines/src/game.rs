@@ -79,11 +79,12 @@ pub enum Builder {
     Godot,
     Rust,
     Go,
+    Python,
 }
 
 impl Builder {
-    /// In the order they're offered: the default first, Rust and Go (no editor needed) last.
-    pub const ALL: [Builder; 5] = [Builder::Unity, Builder::Unreal, Builder::Godot, Builder::Rust, Builder::Go];
+    /// In the order they're offered: the default first, Rust, Go and Python (no editor needed) last.
+    pub const ALL: [Builder; 6] = [Builder::Unity, Builder::Unreal, Builder::Godot, Builder::Rust, Builder::Go, Builder::Python];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -92,6 +93,7 @@ impl Builder {
             Builder::Godot => "Godot",
             Builder::Rust => "Rust",
             Builder::Go => "Go",
+            Builder::Python => "Python",
         }
     }
 
@@ -103,6 +105,7 @@ impl Builder {
             Builder::Godot => "Godot",
             Builder::Rust => "Rust + macroquad",
             Builder::Go => "Go",
+            Builder::Python => "Python",
         }
     }
 
@@ -134,6 +137,7 @@ impl Builder {
             Builder::Godot => "A small download (under 200 MB). Free, no account needed.",
             Builder::Rust => "The Rust toolchain (rustup.rs).",
             Builder::Go => "The Go toolchain (go.dev). Free, no account needed.",
+            Builder::Python => "Python 3 (python.org). Free, no account needed.",
         }
     }
 }
@@ -594,6 +598,10 @@ pub fn inventory(p: &Places) -> Inventory {
         let version = go_version(&go).unwrap_or_default();
         engines.push(Installed { builder: Builder::Go, version, program: go });
     }
+    if let Some(python) = python_install(p) {
+        let version = python_version(&python).unwrap_or_default();
+        engines.push(Installed { builder: Builder::Python, version, program: python });
+    }
     engines.sort_by(|a, b| (a.builder as u8).cmp(&(b.builder as u8)).then_with(|| version_key(&b.version).cmp(&version_key(&a.version))));
     engines.dedup_by(|a, b| a.program == b.program);
     let cpp_tools = cpp_tools(p, engines.iter().find(|i| i.builder == Builder::Unreal));
@@ -849,6 +857,7 @@ pub fn download_page(b: Builder) -> &'static str {
         Builder::Godot => "https://godotengine.org/download",
         Builder::Rust => "https://rustup.rs",
         Builder::Go => "https://go.dev/dl/",
+        Builder::Python => "https://www.python.org/downloads/",
     }
 }
 
@@ -871,6 +880,44 @@ fn go_install(p: &Places) -> Option<PathBuf> {
 fn go_version(go: &Path) -> Option<String> {
     let out = craft_anything_platform::Process::new(go).arg("version").timeout(std::time::Duration::from_secs(10)).run().ok()?;
     out.stdout_text().split_whitespace().find_map(|w| w.strip_prefix("go").filter(|v| v.starts_with(|c: char| c.is_ascii_digit())).map(str::to_string))
+}
+
+/// Python 3: on PATH (but never the Microsoft Store's stand-in, which only opens the Store), the
+/// `py` launcher, or where python.org's installer puts it (`%LOCALAPPDATA%\Programs\Python`).
+fn python_install(p: &Places) -> Option<PathBuf> {
+    if !p.use_path {
+        return None;
+    }
+    let real = |x: &PathBuf| x.is_file() && !is_store_stand_in(x);
+    let names: &[&str] = if cfg!(windows) { &["python", "py"] } else { &["python3", "python"] };
+    if let Some(found) = names.iter().filter_map(|n| craft_anything_platform::which(n)).find(real) {
+        return Some(found);
+    }
+    if !cfg!(windows) {
+        return None;
+    }
+    let roots = [std::env::var_os("LOCALAPPDATA").map(|l| PathBuf::from(l).join("Programs").join("Python"))].into_iter().flatten().chain(p.program_files.iter().cloned());
+    let mut found: Vec<PathBuf> = roots
+        .filter_map(|root| std::fs::read_dir(root).ok())
+        .flat_map(|dir| dir.flatten().map(|e| e.path()))
+        .filter(|d| d.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.to_ascii_lowercase().starts_with("python3")))
+        .map(|d| d.join("python.exe"))
+        .filter(real)
+        .collect();
+    found.sort();
+    found.pop()
+}
+
+/// The Microsoft Store's `python.exe` in WindowsApps: running it opens the Store, not Python.
+fn is_store_stand_in(p: &Path) -> bool {
+    p.components().any(|c| c.as_os_str().eq_ignore_ascii_case("WindowsApps"))
+}
+
+/// The version `python --version` prints (`3.13.1` from `Python 3.13.1`).
+fn python_version(python: &Path) -> Option<String> {
+    let out = craft_anything_platform::Process::new(python).arg("--version").timeout(std::time::Duration::from_secs(10)).run().ok()?;
+    let text = format!("{}{}", out.stdout_text(), String::from_utf8_lossy(&out.stderr));
+    text.split_whitespace().skip_while(|w| !w.eq_ignore_ascii_case("python")).nth(1).filter(|v| v.starts_with(|c: char| c.is_ascii_digit())).map(str::to_string)
 }
 
 /// Visual Studio (Community is free); Unreal needs its "Game development with C++" workload.

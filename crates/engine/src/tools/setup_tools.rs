@@ -487,7 +487,7 @@ fn settings_show(ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolEr
         }
     }
     // The person's own picture and video models may hold a key too.
-    for model in ["/assets/custom_image", "/assets/video"] {
+    for model in ["/assets/custom_image", "/assets/video", "/assets/model_3d"] {
         if let Some(m) = settings.pointer_mut(model).and_then(Value::as_object_mut) {
             if m.get("key").and_then(Value::as_str).is_some_and(|k| !k.is_empty()) {
                 m.insert("key".into(), json!("(hidden)"));
@@ -535,7 +535,7 @@ pub fn with_setting(settings: &Settings, key: &str, value: Value) -> Result<Sett
 /// Settings that name a program to run or an address to send to (plugins, engine paths, the
 /// person's own picture and video models): only the person changes them, never an AI, which could
 /// otherwise make something run without asking.
-const PERSON_ONLY: &[&str] = &["plugins", "engines", "assets.custom_image", "assets.video"];
+const PERSON_ONLY: &[&str] = &["plugins", "engines", "assets.custom_image", "assets.video", "assets.model_3d", "build.ai_spend_limit_usd", "auto_mode"];
 
 /// Whether `key` (dotted) is one of [`PERSON_ONLY`] or holds one.
 fn person_only(key: &str) -> bool {

@@ -92,10 +92,15 @@ impl AssetProvider for Fal {
                 let url = image_url(&v).ok_or_else(|| unexpected("picture", &v))?;
                 Ok(Generated { bytes: download(&url)?, url, cost_usd: req.listed_cost() })
             }
-            AssetRequest::Model3d { model, image_url, textured, faces } => {
+            AssetRequest::Model3d { model, prompt, image_url, textured, faces } => {
                 let range = model.faces();
                 let faces = faces.clamp(*range.start(), *range.end());
-                let v = self.post(key, &model.endpoint, &json!({"image_url": image_url, "texture": textured, "face_limit": faces}), WAIT)?;
+                let mut body = json!({"image_url": image_url, "texture": textured, "face_limit": faces});
+                // A model of the person's own at fal.ai may make it from words.
+                if model.custom.is_some() && !prompt.is_empty() {
+                    body["prompt"] = json!(prompt);
+                }
+                let v = self.post(key, &model.endpoint, &body, WAIT)?;
                 let url = model_url(&v).ok_or_else(|| unexpected("3D model", &v))?;
                 Ok(Generated { bytes: download(&url)?, url, cost_usd: req.listed_cost() })
             }
@@ -261,7 +266,7 @@ mod tests {
 
     fn model_3d(fal: &Fal, key: &str, image_url: &str, textured: bool, faces: u32) -> Result<Generated, ToolError> {
         let c = Catalogue::fallback();
-        fal.generate(key, &AssetRequest::Model3d { model: c.model_3d(None)?, image_url, textured, faces })
+        fal.generate(key, &AssetRequest::Model3d { model: c.model_3d(None)?, prompt: "", image_url, textured, faces })
     }
 
     #[test]
