@@ -1062,6 +1062,56 @@ fn outcome_button(app: &mut CraftApp, ui: &mut Ui, ws: &Workspace, size: theme::
     }
 }
 
+/// Windows Sandbox (Windows 10/11 Pro and Enterprise, once turned on in Windows features): a
+/// throwaway Windows where a build can be tried without reaching this computer's files.
+fn sandbox_program() -> Option<PathBuf> {
+    if !cfg!(windows) {
+        return None;
+    }
+    let windir = std::env::var_os("WINDIR").map(PathBuf::from)?;
+    Some(windir.join("System32").join("WindowsSandbox.exe")).filter(|p| p.is_file())
+}
+
+/// The Windows Sandbox setup that tries a build (this unofficial version): its folder is shared
+/// read-only, the network is off, and the program starts by itself when it's one that runs on a
+/// fresh Windows (else its folder opens there). Everything in the sandbox is gone when it closes.
+fn sandbox_config(app_dir: &Path, program: Option<(&Path, &[String])>) -> String {
+    const INSIDE: &str = r"C:\Users\WDAGUtilityAccount\Desktop\build";
+    let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;");
+    // A program inside the build's folder starts by itself; anything else (an interpreter, an
+    // editor) isn't in a fresh Windows, so the folder opens instead.
+    let start = program
+        .and_then(|(exe, args)| {
+            let rel = exe.strip_prefix(app_dir).ok()?;
+            let is_exe = exe.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"));
+            is_exe.then(|| {
+                let quoted: Vec<String> = args.iter().map(|a| format!("\"{a}\"")).collect();
+                format!(r#"cmd /c start "" /d "{INSIDE}" "{INSIDE}\{}" {}"#, rel.display(), quoted.join(" "))
+            })
+        })
+        .unwrap_or_else(|| format!("explorer.exe \"{INSIDE}\""));
+    format!(
+        "<Configuration>\n  <Networking>Disable</Networking>\n  <ClipboardRedirection>Disable</ClipboardRedirection>\n  <PrinterRedirection>Disable</PrinterRedirection>\n  <MappedFolders>\n    <MappedFolder>\n      <HostFolder>{}</HostFolder>\n      <SandboxFolder>{INSIDE}</SandboxFolder>\n      <ReadOnly>true</ReadOnly>\n    </MappedFolder>\n  </MappedFolders>\n  <LogonCommand>\n    <Command>{}</Command>\n  </LogonCommand>\n</Configuration>\n",
+        esc(&app_dir.display().to_string()),
+        esc(&start)
+    )
+}
+
+impl CraftApp {
+    /// Try the finished build in Windows Sandbox (this unofficial version's safe mode).
+    fn try_in_sandbox(&mut self, ws: &Workspace) {
+        let Some(sandbox) = sandbox_program() else { return };
+        let app_dir = std::path::absolute(ws.app_dir()).unwrap_or_else(|_| ws.app_dir());
+        let launch = craft_anything_engine::outputs::launch(&app_dir, None);
+        let config = sandbox_config(&app_dir, launch.as_ref().map(|(p, a)| (p.as_path(), a.as_slice())));
+        let file = ws.root.join("safe-try.wsb");
+        match std::fs::write(&file, config).map_err(|e| e.to_string()).and_then(|()| std::process::Command::new(sandbox).arg(&file).spawn().map(|_| ()).map_err(|e| e.to_string())) {
+            Ok(()) => self.toast(tr("Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it."), false),
+            Err(e) => self.toast(trf("Windows Sandbox didn't start: {error}", &[("error", &e)]), true),
+        }
+    }
+}
+
 /// Show a folder in the system file manager (a `file://` URL would open the browser instead).
 fn open_folder(app: &mut CraftApp, ws: &Workspace) {
     app.act("project_open_folder", serde_json::json!({"project": ws.root}), tr("Open the folder"));
@@ -1247,6 +1297,28 @@ fn feed(app: &mut CraftApp, ui: &mut Ui, ws: &Workspace, waiting: &[Note]) {
                 });
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| outcome_button(app, ui, ws, theme::ControlSize::Large, false));
             });
+            // This unofficial version's safe mode: a program can be tried in Windows Sandbox first.
+            if matches!(outcome(app), Some(Outcome::Program)) && cfg!(windows) {
+                ui.add_space(theme::space::SM);
+                ui.horizontal_wrapped(|ui| {
+                    if sandbox_program().is_some() {
+                        if widgets::secondary(ui, Some("shield"), "Try it in a safe sandbox").clicked() {
+                            app.try_in_sandbox(ws);
+                        }
+                        ui.label(
+                            RichText::new(tr("Runs it in a throwaway Windows, cut off from your files and the internet."))
+                                .color(t.text_faint)
+                                .size(theme::CAPTION),
+                        );
+                    } else {
+                        ui.label(
+                            RichText::new(tr("Safe mode: to try builds cut off from your files, turn on \"Windows Sandbox\" in Windows features (Windows Pro), then restart."))
+                                .color(t.text_faint)
+                                .size(theme::CAPTION),
+                        );
+                    }
+                });
+            }
         });
         ui.add_space(theme::space::MD);
     }
@@ -2236,6 +2308,22 @@ impl CraftApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Safe mode's sandbox: the build's folder is read-only, the network off, and a program in the
+    /// folder starts by itself; anything else opens the folder.
+    #[test]
+    fn the_sandbox_is_cut_off_and_starts_the_program() {
+        let app = Path::new(r"C:\p\app");
+        let exe = app.join("target").join("game.exe");
+        let args = vec!["--full".to_string()];
+        let c = sandbox_config(app, Some((&exe, &args)));
+        assert!(c.contains("<Networking>Disable</Networking>") && c.contains("<ReadOnly>true</ReadOnly>"), "{c}");
+        assert!(c.contains(r"<HostFolder>C:\p\app</HostFolder>"), "{c}");
+        assert!(c.contains(r"Desktop\build\target\game.exe") && c.contains("&quot;--full&quot;"), "{c}");
+        let other = sandbox_config(app, Some((Path::new("godot.exe"), &[])));
+        assert!(other.contains("explorer.exe"), "{other}");
+        assert!(sandbox_config(app, None).contains("explorer.exe"));
+    }
     use craft_anything_ai::AgentEvent;
 
     #[test]
