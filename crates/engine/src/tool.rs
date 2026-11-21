@@ -308,8 +308,34 @@ pub fn empty_schema() -> Value {
 }
 
 /// Parse tool params; `null` is treated as `{}` so programmatic callers can omit them.
+///
+/// A number or a true/false a model sent as text (`"200"` for `200`) is read as what it says
+/// when the tool wants a number or a boolean there (#1825): otherwise some models repeat the same
+/// call again and again without changing it.
 pub fn parse_params<T: DeserializeOwned>(v: Value) -> Result<T, ToolError> {
-    let v = if v.is_null() { Value::Object(Default::default()) } else { v };
+    let mut v = if v.is_null() { Value::Object(Default::default()) } else { v };
+    // One fix per rejected value, with a bound so a strange schema can't loop.
+    for _ in 0..32 {
+        let error = match serde_path_to_error::deserialize::<_, T>(v.clone()) {
+            Ok(parsed) => return Ok(parsed),
+            Err(error) => error,
+        };
+        let inner = error.inner().to_string();
+        let fixed = inner.starts_with("invalid type: string")
+            && parameter_pointer(error.path()).and_then(|ptr| v.pointer_mut(&ptr)).is_some_and(|slot| match slot.as_str().map(str::trim) {
+                Some(s) => match unquoted_scalar(s) {
+                    Some(n) => {
+                        *slot = n;
+                        true
+                    }
+                    None => false,
+                },
+                None => false,
+            });
+        if !fixed {
+            break;
+        }
+    }
     serde_path_to_error::deserialize(v).map_err(|error| {
         let pointer = parameter_pointer(error.path());
         let location = pointer.as_deref().filter(|p| !p.is_empty()).map(|p| format!(" at {p:?}")).unwrap_or_default();
@@ -317,6 +343,22 @@ pub fn parse_params<T: DeserializeOwned>(v: Value) -> Result<T, ToolError> {
             .with_remediation("Correct the parameter to match the tool's input schema, then call the tool again.")
             .with_details(serde_json::json!({"parameter_path": pointer}))
     })
+}
+
+/// A number or boolean written as text, as the value it names: `None` for any other text.
+fn unquoted_scalar(s: &str) -> Option<Value> {
+    match s {
+        "true" => return Some(Value::Bool(true)),
+        "false" => return Some(Value::Bool(false)),
+        _ => {}
+    }
+    if let Ok(n) = s.parse::<u64>() {
+        return Some(Value::from(n));
+    }
+    if let Ok(n) = s.parse::<i64>() {
+        return Some(Value::from(n));
+    }
+    s.parse::<f64>().ok().filter(|f| f.is_finite()).and_then(serde_json::Number::from_f64).map(Value::Number)
 }
 
 /// A JSON Pointer to the rejected value, without guessing when Serde cannot locate it.
@@ -345,6 +387,26 @@ mod parameter_tests {
     use super::*;
     use craft_anything_evidence::ErrorCode;
     use serde_json::json;
+
+    /// Numbers and booleans a model sent as text are read as what they say (#1825); other text
+    /// is still refused with where it was.
+    #[test]
+    fn numbers_sent_as_text_are_read_as_numbers() {
+        #[derive(Debug, Deserialize, PartialEq)]
+        struct P {
+            limit: usize,
+            timeout_secs: Option<u64>,
+            depth: i32,
+            exact: bool,
+            scale: f64,
+            name: String,
+        }
+        let p: P = parse_params(json!({"limit": "200", "timeout_secs": " 180 ", "depth": "-8", "exact": "true", "scale": "1.5", "name": "200"})).unwrap();
+        assert_eq!(p, P { limit: 200, timeout_secs: Some(180), depth: -8, exact: true, scale: 1.5, name: "200".into() });
+        let e = parse_params::<P>(json!({"limit": "many", "depth": 1, "exact": true, "scale": 1, "name": "x"})).unwrap_err();
+        assert_eq!(e.code, ErrorCode::BadInput);
+        assert!(e.message.contains("/limit"), "{}", e.message);
+    }
 
     #[derive(Debug, Deserialize, PartialEq)]
     #[serde(deny_unknown_fields)]

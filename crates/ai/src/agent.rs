@@ -34,6 +34,16 @@ const BUILD_COMMAND_TOOL: &str = "build_command_run";
 /// stops (#399: a model wrote code against APIs that don't exist, never got it to compile, and
 /// spent 9.4M tokens in one stage). Each failed build sends the whole conversation again.
 pub const MAX_FAILED_BUILDS: u32 = 25;
+/// The same tool calls with the same input, step after step (this unofficial version, #2251 and
+/// #1825): at [`REPEAT_NUDGE`] the model is told it's repeating itself; at [`REPEAT_STOP`] the
+/// step stops, before a stuck model spends hundreds of steps on nothing.
+pub const REPEAT_NUDGE: u32 = 4;
+pub const REPEAT_STOP: u32 = 8;
+
+/// What a step's tool calls were, without their ids, to tell one step repeating the last.
+fn calls_signature(uses: &[(String, String, Value)]) -> String {
+    uses.iter().map(|(_, name, input)| format!("{name}:{input}")).collect::<Vec<_>>().join("\n")
+}
 
 /// What the loop needs from the engine (a trait so tests can inject behaviour).
 pub trait ToolHost: Send + Sync {
@@ -546,6 +556,8 @@ impl AgentLoop {
         let mut turns = 0u32;
         self.failed_builds = 0;
         let spent_before = self.cfg.spend_limit.as_ref().map(SpendLimit::spent_before);
+        let mut last_calls = String::new();
+        let mut repeats = 0u32;
         let mut billed = 0.0f64;
         loop {
             if self.stop.is_stopped() {
@@ -618,8 +630,27 @@ impl AgentLoop {
                     continue;
                 }
                 StopReason::ToolUse if !uses.is_empty() => {
+                    let signature = calls_signature(&uses);
+                    repeats = if signature == last_calls { repeats + 1 } else { 1 };
+                    last_calls = signature;
+                    if repeats >= REPEAT_STOP {
+                        self.record_unrun_tools(&uses);
+                        self.emit(AgentEvent::Error {
+                            message: format!("The model made the same call {repeats} times in a row without getting anywhere, so this step stopped before spending more."),
+                            remediation: Some("Say what to do differently in a message, or try a stronger model. Try again carries on from the project as it is.".into()),
+                            log: None,
+                        });
+                        break;
+                    }
                     self.history.push(result.message);
                     let mut results = self.run_tools(&uses);
+                    if repeats >= REPEAT_NUDGE {
+                        results.push(Block::Text {
+                            text: format!(
+                                "Note: this is the {repeats}th time in a row you made exactly these calls with the same input. Doing it again won't give a different result: read the error, change the input (numbers as numbers, not text) or take another approach."
+                            ),
+                        });
+                    }
                     // Notes the person added meanwhile go with the results, after them (every call
                     // keeps its result first); the build relays them to the feed as read.
                     if let Some(text) = self.cfg.notes.as_deref().and_then(|dir| crate::rebuild::notes::context(&crate::rebuild::notes::claim(dir))) {
@@ -1458,6 +1489,16 @@ pub(crate) mod tests {
     /// #399: a model that never gets its code to compile kept going for 400 steps and 9.4M tokens.
     /// A step stops after [`MAX_FAILED_BUILDS`] failed build commands in a row, says why, and keeps
     /// what was done; a build that succeeds starts the count again.
+    #[test]
+    fn the_same_calls_step_after_step_are_named() {
+        let a = vec![("1".to_string(), "build_file_read".to_string(), serde_json::json!({"path": "a", "limit": "200"}))];
+        let b = vec![("2".to_string(), "build_file_read".to_string(), serde_json::json!({"path": "a", "limit": "200"}))];
+        let c = vec![("3".to_string(), "build_file_read".to_string(), serde_json::json!({"path": "b"}))];
+        assert_eq!(calls_signature(&a), calls_signature(&b), "ids don't matter");
+        assert_ne!(calls_signature(&a), calls_signature(&c));
+        assert!(REPEAT_NUDGE < REPEAT_STOP);
+    }
+
     #[test]
     fn a_step_stops_after_many_failed_builds_in_a_row() {
         let build = |ok: bool, n: usize| {
