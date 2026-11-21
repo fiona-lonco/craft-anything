@@ -924,6 +924,7 @@ impl Worker {
         let (custom_image, video) = (s.settings.assets.custom_image.clone(), s.settings.assets.video.clone());
         // A builder on another computer runs that computer's programs, not this one's.
         let go = if remote { None } else { s.settings.engine_path("go") };
+        let blender = if remote { None } else { s.settings.engine_path("blender") };
         drop(s);
         let cx = BriefCx {
             ws,
@@ -936,6 +937,7 @@ impl Worker {
             video: video.as_ref(),
             sees_pictures,
             go: go.as_deref(),
+            blender: blender.as_deref(),
         };
         // The project's settings as they are now, for an agent that carries on its session.
         let now = || kind.follow_up_sections(&cx).iter().map(|s| format!("\n\n{s}")).collect::<String>() + &pictures_reminder(ws, sees_pictures);

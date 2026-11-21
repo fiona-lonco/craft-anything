@@ -89,6 +89,8 @@ pub struct BriefCx<'a> {
     /// Go on this computer (Settings → Engines, PATH or its usual folder), so the builder is told
     /// it can build with it.
     pub go: Option<&'a Path>,
+    /// Blender on this computer (this unofficial version): free 3D models, made by script.
+    pub blender: Option<&'a Path>,
 }
 
 /// The words the app uses for a kind's result.

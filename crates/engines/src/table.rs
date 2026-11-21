@@ -534,6 +534,17 @@ pub const ENGINES: &[ExternalEngine] = &[
         install: Install::Manual,
     },
     ExternalEngine {
+        id: "blender",
+        name: "Blender",
+        needed_for: "Making and converting 3D models for games, for free",
+        exes: &["blender"],
+        exes_windows: &["blender.exe"],
+        known_paths: NO_PATHS,
+        known_roots: BLENDER_ROOTS,
+        path_setting: true,
+        install: Install::Manual,
+    },
+    ExternalEngine {
         id: "python",
         name: "Python",
         needed_for: "Building projects written in Python",
@@ -544,6 +555,13 @@ pub const ENGINES: &[ExternalEngine] = &[
         path_setting: true,
         install: Install::Manual,
     },
+];
+
+/// Blender's installer folder holds a versioned folder (`Blender 4.5`) with blender.exe in it.
+const BLENDER_ROOTS: &[KnownRoot] = &[
+    root("windows", Base::Env("ProgramFiles"), "Blender Foundation", 1),
+    root("windows", Base::Env("LOCALAPPDATA"), "Programs/Blender Foundation", 1),
+    root("macos", Base::Dir("/Applications"), "Blender.app/Contents/MacOS", 0),
 ];
 
 /// The `py` launcher python.org's installer adds (the versioned folders beside it are found by

@@ -232,6 +232,8 @@ pub enum Done {
     /// Ghidra and its Java were downloaded and set up for Deep mode.
     GhidraGot,
     /// A tool started by a button finished (see `CraftApp::act`).
+    /// Blender was installed with winget (this unofficial version).
+    BlenderGot,
     Acted {
         tool: &'static str,
         params: Value,
@@ -1648,6 +1650,13 @@ impl CraftApp {
             Done::Preview { path, image } => self.preview_ready(path, image),
             Done::Tool { tool, params, route, result } => self.tool_done(tool, params, route, result),
             Done::Acted { tool, params, result } => self.acted(job, tool, &params, result),
+            Done::BlenderGot => {
+                self.toast(crate::i18n::trf("{name} is ready.", &[("name", "Blender")]), false);
+                if self.settings.engines.tools.blender.is_none() {
+                    self.settings.engines.tools.blender = self.settings.engine_path("blender");
+                    self.settings_changed();
+                }
+            }
             Done::Opened { path, result } => match result {
                 Ok(v) => {
                     // Another target: a new conversation, so answers about two things don't mix.

@@ -352,6 +352,30 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
             app.settings_changed();
         }
     });
+    // This unofficial version: Blender makes a game's 3D models for free, by script.
+    let blender = app.settings.engine_path("blender");
+    row(ui, "Blender", "Free 3D models: the AI makes them with Blender instead of paying for generated ones.", |ui| {
+        if let Some(found) = &blender {
+            ui.label(RichText::new(trf("Ready: {path}", &[("path", &found.display().to_string())])).color(t.success).size(theme::CAPTION));
+        } else if cfg!(windows) && craft_anything_platform::which("winget").is_some() {
+            if widgets::secondary(ui, Some("download"), "Install Blender").clicked() {
+                app.jobs.spawn(trf("Installing {name}", &[("name", "Blender")]), true, move |_| {
+                    let winget = craft_anything_platform::which("winget").ok_or_else(|| tr("winget isn't on this computer."))?;
+                    let args = ["install", "--exact", "--id", "BlenderFoundation.Blender", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"];
+                    craft_anything_platform::Process::new(winget)
+                        .args(args)
+                        .timeout(std::time::Duration::from_secs(30 * 60))
+                        .label("winget")
+                        .remediation("Install it from blender.org instead.")
+                        .run_checked()
+                        .map_err(|e| e.for_people())?;
+                    Ok(crate::Done::BlenderGot)
+                });
+            }
+        } else if widgets::secondary(ui, Some("external-link"), "Open the download page").clicked() {
+            ui.ctx().open_url(egui::OpenUrl::new_tab("https://www.blender.org/download/"));
+        }
+    });
     ui.add_space(theme::space::MD);
     crate::engine_ui::settings_section(app, ui);
     ui.add_space(theme::space::MD);

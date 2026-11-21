@@ -161,6 +161,14 @@ pub(super) fn brief(kind: &dyn TargetKind, cx: &BriefCx, extra: Option<&str>) ->
     for section in kind.brief_sections(cx) {
         s.push_str(&format!("\n\n{section}"));
     }
+    s.push_str(&format!("
+
+{PERFORMANCE_NOTE}"));
+    if let Some(note) = blender_note(cx.blender) {
+        s.push_str(&format!("
+
+{note}"));
+    }
     if let Some(note) = go_note(cx.go) {
         s.push_str(&format!("\n\n{note}"));
     }
@@ -182,6 +190,20 @@ pub(super) fn go_note(go: Option<&Path>) -> Option<String> {
     Some(format!(
         "Go is installed on this computer ({}), so you can use it as an engine: build with Go when their request asks for it, and use it for helper programs the build needs (a tool, a server, a converter). Use the go command for everything (go mod init, go get, go vet, go build, go test); if `go` isn't found on PATH, run it by that full path.",
         go.display()
+    ))
+}
+
+/// What every build must check before it's done (this unofficial version): people found rebuilds
+/// that were slow or kept a processor busy.
+pub(super) const PERFORMANCE_NOTE: &str = "Performance (check it before you say the build is done): it must start in a few seconds and stay smooth. Load files, pictures and models once, not every frame or every click; never loop without waiting (a game caps itself at 60 frames per second, a program sleeps or waits for events when idle, so the processor isn't busy while nothing happens); don't redraw or recompute what didn't change; keep big lists and files paged or streamed. For a website, keep pictures small (WebP or compressed PNG at the size they're shown), load the ones below the fold lazily, and don't ship libraries it doesn't use. Run it once and look: if it starts slowly, stutters or keeps the processor busy while idle, fix that first.";
+
+/// Blender on this computer (this unofficial version): 3D models made by script cost nothing.
+pub(super) fn blender_note(blender: Option<&Path>) -> Option<String> {
+    let blender = blender?;
+    Some(format!(
+        "Blender is installed on this computer ({}). For a game's 3D models, you can make them for free with it instead of paying for generated ones: write a Python script that builds the model with bpy (simple low-poly shapes, materials with colours, no add-ons), run it with `\"{}\" --background --factory-startup --python make_model.py`, and export each model as .glb (bpy.ops.export_scene.gltf with export_format='GLB') into the project's assets. Keep the scripts in app/tools/ so models can be made again. It also converts models (.fbx, .obj, .blend to .glb).",
+        blender.display(),
+        blender.display()
     ))
 }
 
