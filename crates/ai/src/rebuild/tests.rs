@@ -262,6 +262,30 @@ fn built_program_finds_the_cargo_output_only() {
     assert_eq!(built_program(d.path()), Some(debug.join(exe("snake"))));
 }
 
+/// R5.7: a project that moves Cargo's output writes its program where the config says, not in
+/// `target/`; Play and the checks must look there.
+#[test]
+fn built_program_follows_cargos_moved_target_directory() {
+    let d = tempfile::tempdir().unwrap();
+    let app = d.path();
+    std::fs::create_dir_all(app.join(".cargo")).unwrap();
+    std::fs::write(app.join(".cargo/config.toml"), "[build]\ntarget-dir = \"out\"\n").unwrap();
+    std::fs::write(app.join("Cargo.toml"), "[package]\nname = \"cargo-target-probe\"\n").unwrap();
+    std::fs::create_dir_all(app.join("src")).unwrap();
+    std::fs::write(app.join("src/main.rs"), "fn main() {}\n").unwrap();
+    let debug = app.join("out").join("debug");
+    std::fs::create_dir_all(&debug).unwrap();
+    let exe = if cfg!(windows) { "cargo-target-probe.exe" } else { "cargo-target-probe" };
+    let program = debug.join(exe);
+    std::fs::write(&program, "x").unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    assert_eq!(built_program(app), Some(program));
+}
+
 #[test]
 fn play_starts_the_window_app_of_a_workspace_not_its_newest_program() {
     // Play started the CLI a workspace also built (it was newer), which printed help and quit
@@ -357,6 +381,43 @@ fn a_launcher_leads_to_the_game_and_its_files() {
     assert!(inv.contains("Maps and levels: 1 files") && inv.contains("Textures and pictures: 1 files") && inv.contains("Sounds and music: 1 files"), "{inv}");
     assert!(inv.contains("brick.jpg"));
     assert!(inv.contains("Read-me and licence files: 1 files") && !inv.contains("Settings and scripts"), "{inv}");
+}
+
+/// A 1990s Windows game's folder copied to Linux or macOS: no file has an executable
+/// bit, so only counting programs this computer can start found none, and Deep mode skipped Ghidra.
+#[test]
+fn a_windows_games_folder_has_its_program_on_every_system() {
+    let d = tempfile::tempdir().unwrap();
+    let game = d.path();
+    std::fs::create_dir_all(game.join("Install")).unwrap();
+    for (name, bytes) in [
+        ("Game.exe", 454),
+        ("Launcher.exe", 173),
+        ("setup.exe", 900),         // bigger, but an installer
+        ("Install/setup.exe", 800), // the same, one folder down
+        ("MSVCRT40.DLL", 1000),     // bigger still, but a library, not the game
+        ("game.dat", 4600),
+    ] {
+        std::fs::write(game.join(name), vec![0u8; bytes]).unwrap();
+    }
+    assert_eq!(locate(game, "game"), (game.join("Game.exe"), Some(game.to_path_buf())), "the game's own program");
+    let bat = game.join("play.bat");
+    std::fs::write(&bat, "start Launcher.exe\n").unwrap();
+    assert_eq!(locate(&bat, "app").0, game.join("Launcher.exe"), "the program a launcher starts");
+    assert!(studies_as_program(&game.join("GAME.EXE")) && !studies_as_program(&game.join("MSVCRT40.DLL")));
+}
+
+#[test]
+fn a_windows_console_program_is_studied_but_started_only_on_windows() {
+    let d = tempfile::tempdir().unwrap();
+    let folder = d.path();
+    std::fs::write(folder.join("Tool.exe"), craft_anything_testkit::pe64_subsystem(3)).unwrap();
+    let program = locate(folder, "game").0;
+    assert_eq!(program, folder.join("Tool.exe"), "picked for Deep study on every system");
+    // Without the start check, runtime study would run it with each input, as a console program.
+    assert!(kinds::runs::is_console(&program), "a console program by its PE header");
+    assert_eq!(study::may_start(&program), cfg!(windows), "started only where Windows programs run");
+    assert!(!study::may_start(folder), "a folder is never started");
 }
 
 #[test]
@@ -3640,6 +3701,72 @@ fn decompiling_once_is_remembered_by_the_project() {
     assert!(Workspace::open(&ws.root).unwrap().manifest.decompiled, "a later run reads it from craft.json");
 }
 
+/// A builder on an API model that asks for consent: a Build tool, then a plugin's tool.
+#[derive(Default)]
+struct AsksConsent {
+    events: Vec<AgentEvent>,
+    allowed: Vec<String>,
+    refused: Vec<(String, String)>,
+}
+
+impl Conversation for AsksConsent {
+    fn send(&mut self, _text: &str) {
+        let ask = |id: &str, tool: &str| AgentEvent::ConsentNeeded { call_id: id.into(), tool: tool.into(), title: tool.into(), explanation: String::new() };
+        self.events = vec![
+            ask("1", "build_command_run"),
+            ask("2", "plugin_tool"),
+            AgentEvent::TurnDone { backend: "test".into(), input_tokens: 0, output_tokens: 0, tokens_unknown: false, cost_usd: None, cost_is_estimate: false },
+        ];
+    }
+    fn poll(&mut self) -> Vec<AgentEvent> {
+        std::mem::take(&mut self.events)
+    }
+    fn answer_consent(&mut self, call_id: &str, allow: bool) {
+        assert!(allow, "a refusal says why: {call_id}");
+        self.allowed.push(call_id.into());
+    }
+    fn refuse_consent(&mut self, call_id: &str, why: &str) {
+        self.refused.push((call_id.into(), why.into()));
+    }
+    fn stop(&mut self) {}
+    fn is_busy(&self) -> bool {
+        !self.events.is_empty()
+    }
+}
+
+/// #1938: a tool outside the Build tools that needs consent is refused without a card, and the
+/// builder is told that nobody was asked and where a plugin's consent is set, not "the user said no".
+#[test]
+fn a_build_says_why_it_refused_a_tool_that_needs_consent() {
+    let d = tempfile::tempdir().unwrap();
+    let mut ws = Workspace::create(d.path(), "Sim", "Recreate this game", TargetRef::None).unwrap();
+    let (tx, _rx) = std::sync::mpsc::channel();
+    let mut w = Worker {
+        wake: Default::default(),
+        engine: Arc::new(Engine::new(craft_anything_engine::testing::session())),
+        tx,
+        stop: CancelToken::default(),
+        preview: Arc::default(),
+        seen: HashSet::new(),
+        inbox: Inbox::new(ws.inbox_dir()),
+        editor: None,
+        notes: Arc::default(),
+        feed: Arc::new(Mutex::new(feed::FeedLog::open(&ws))),
+        keys: crate::KeyStore::file_only(ws.root.join("keys.toml")),
+        kept_checks: Mutex::default(),
+        assets: false,
+        usage: None,
+        self_check: None,
+        reset_progress_after_notes: false,
+    };
+    let mut builder = AsksConsent::default();
+    w.turn(&mut ws, &mut builder, "Build it.", true, None).unwrap();
+    assert_eq!(builder.allowed, ["1"], "the Build tools apply the approval policy themselves");
+    let [(id, why)] = &builder.refused[..] else { panic!("{:?}", builder.refused) };
+    assert_eq!(id, "2");
+    assert!(why.contains("plugin_tool") && why.contains("Nobody was asked") && why.contains("`consent`"), "{why}");
+}
+
 /// A later request's run, reading the project from disk, reminds only a builder that never
 /// decompiled in it, and only in Deep mode on a program.
 #[test]
@@ -4216,7 +4343,9 @@ fn a_question_names_a_replaced_saved_builder() {
     let answered = super::question::ask(&hub, &settings, None, &ws, "where is it?", &CancelToken::default()).unwrap();
     assert_eq!(answered.backend, "Claude");
     let notice = answered.builder_notice.as_deref().unwrap_or_default();
-    assert!(notice.contains("Off") && notice.contains("Claude"), "{notice}");
+    assert_eq!(notice, "The AI chosen for this project (Off) is turned off or no longer set up. Claude builds instead.");
+    let response = serde_json::to_value(&answered).unwrap();
+    assert_eq!(response["builder_replacement"], serde_json::json!({"saved": "Off", "used": "Claude"}));
 }
 
 /// A name given on purpose is never ignored: a backend that is off is refused in words that say
@@ -4458,21 +4587,21 @@ fn a_sign_in_that_stopped_working_is_called_that() {
     assert_eq!(not_signed_in("claude-code", true), "Claude Code's sign-in on this computer has expired or was signed out.");
 }
 
-#[test]
-fn a_build_says_when_it_waits_for_an_analysis_started_earlier() {
-    let d = tempfile::Builder::new().prefix("ca").tempdir().unwrap();
-    let ws = Workspace::create(d.path(), "Game", "Copy this game", TargetRef::None).unwrap();
-    let launcher = d.path().join("analyzeHeadless");
+/// A Deep-mode worker for a project in `d`, whose program another process is already analysing
+/// (a fresh lock beside its saved analysis), so the analysis waits until `limit_secs`.
+fn waiting_for_another_analysis(d: &Path, limit_secs: u64) -> (Worker, std::sync::mpsc::Receiver<RunEvent>, Workspace, PathBuf) {
+    let ws = Workspace::create(d, "Game", "Copy this game", TargetRef::None).unwrap();
+    let launcher = d.join("analyzeHeadless");
     std::fs::write(&launcher, "").unwrap();
-    let program = d.path().join("game.bin");
+    let program = d.join("game.bin");
     std::fs::write(&program, b"not really a program").unwrap();
-    let store = d.path().join("store");
+    let store = d.join("store");
 
     let mut s = craft_anything_engine::testing::session();
     s.settings.deep_mode = true;
     s.settings.engines.store_dir = Some(store.clone());
     s.settings.engines.ghidra.install_dir = Some(launcher);
-    s.settings.engines.ghidra.startup_timeout_secs = Some(3);
+    s.settings.engines.ghidra.startup_timeout_secs = Some(limit_secs);
     let (tx, rx) = std::sync::mpsc::channel();
     let w = Worker {
         wake: Default::default(),
@@ -4499,8 +4628,14 @@ fn a_build_says_when_it_waits_for_an_analysis_started_earlier() {
     let project = craft_anything_engines::ghidra::project_cache_dir(&store, &sha, &digest);
     std::fs::create_dir_all(project.parent().unwrap()).unwrap();
     std::fs::write(project.with_extension("analysing"), "").unwrap();
+    (w, rx, ws, program)
+}
 
-    let done = w.prepare_ghidra(&program).expect("deep mode with Ghidra prepares the analysis");
+#[test]
+fn a_build_says_when_it_waits_for_an_analysis_started_earlier() {
+    let d = tempfile::Builder::new().prefix("ca").tempdir().unwrap();
+    let (w, rx, ws, program) = waiting_for_another_analysis(d.path(), 3);
+    let done = w.prepare_ghidra(&program, &ws.root).expect("deep mode with Ghidra prepares the analysis");
     let _ = done.recv_timeout(Duration::from_secs(30));
     let said: Vec<String> = rx
         .try_iter()
@@ -4510,6 +4645,19 @@ fn a_build_says_when_it_waits_for_an_analysis_started_earlier() {
         })
         .collect();
     assert!(said.iter().any(|t| t.contains("waiting for Ghidra's analysis of this program, started earlier")), "{said:?}");
+}
+
+/// #948: deleting the project ends the analysis its build started, long before its time limit.
+/// Pausing doesn't: the analysis outlives the run so it isn't lost (it waits here, as it would).
+#[test]
+fn deleting_the_project_stops_its_analysis() {
+    let d = tempfile::Builder::new().prefix("ca").tempdir().unwrap();
+    let (w, _rx, ws, program) = waiting_for_another_analysis(d.path(), 600);
+    let done = w.prepare_ghidra(&program, &ws.root).expect("deep mode with Ghidra prepares the analysis");
+    assert!(done.recv_timeout(Duration::from_secs(3)).is_err(), "the analysis goes on while the project is there");
+    ws.delete().unwrap();
+    let ended = done.recv_timeout(Duration::from_secs(20)).expect("deleting the project stopped the analysis");
+    assert!(ended.is_err(), "it stopped, it didn't finish: {ended:?}");
 }
 
 /// A later run skips the study; in Deep mode it opens the program again, so the builder's tool
@@ -4566,6 +4714,34 @@ fn a_later_run_opens_the_projects_program_again_for_the_builder() {
             assert!(opened.is_empty(), "Clean room opens nothing");
         }
     }
+}
+
+/// #1178: both website briefs say the capture is the signed-in view only when the study's
+/// capture.json says it was signed in.
+#[test]
+fn the_brief_says_signed_in_only_when_the_capture_was() {
+    let d = tempfile::tempdir().unwrap();
+    let ws = Workspace::create(d.path(), "Mail", "Clone it", TargetRef::Website { url: "https://mail.example.com/".into() }).unwrap();
+    std::fs::create_dir_all(ws.capture_dir()).unwrap();
+    for deep in [false, true] {
+        assert!(!brief(&ws, "website", deep, false, None, false, None).contains(super::brief::SIGNED_IN_NOTE), "nothing captured yet");
+    }
+    let capture = ws.capture_dir().join("capture.json");
+    std::fs::write(&capture, br#"{"signed_in": false}"#).unwrap();
+    for deep in [false, true] {
+        assert!(!brief(&ws, "website", deep, false, None, false, None).contains(super::brief::SIGNED_IN_NOTE));
+    }
+    std::fs::write(&capture, br#"{"signed_in": true, "signed_in_site": "mail.example.com"}"#).unwrap();
+    for deep in [false, true] {
+        assert!(brief(&ws, "website", deep, false, None, false, None).contains(super::brief::SIGNED_IN_NOTE), "deep: {deep}");
+    }
+    // A saved sign-in the site had ended: the page still asks for a password.
+    std::fs::write(&capture, br#"{"signed_in": true, "sign_in_page": true}"#).unwrap();
+    for deep in [false, true] {
+        assert!(!brief(&ws, "website", deep, false, None, false, None).contains(super::brief::SIGNED_IN_NOTE), "deep: {deep}");
+    }
+    std::fs::write(&capture, b"garbage").unwrap();
+    assert!(!brief(&ws, "website", false, false, None, false, None).contains(super::brief::SIGNED_IN_NOTE));
 }
 
 #[test]

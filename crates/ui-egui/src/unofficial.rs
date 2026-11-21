@@ -117,6 +117,8 @@ pub fn add_to_launcher() -> Result<(), String> {
 struct Answers {
     launcher: bool,
     updates: bool,
+    /// Auto mode: off unless the person turns it on here (this version asks first).
+    auto: bool,
     started: bool,
     note: Option<(String, bool)>,
 }
@@ -131,7 +133,7 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
     let found = launcher_found();
     let mut a: Answers = ctx.data(|d| d.get_temp(id)).unwrap_or_default();
     if !a.started {
-        a = Answers { launcher: found, updates: true, started: true, note: None };
+        a = Answers { launcher: found, updates: true, auto: false, started: true, note: None };
     }
     let mut done = false;
     egui::Modal::new(id)
@@ -142,7 +144,7 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
             ui.add_space(theme::space::XS);
             ui.add(
                 egui::Label::new(
-                    RichText::new(tr("This is a modified version by Fiona & Lonco Developer, not the official one. Two quick choices; you can change them later in Settings → General."))
+                    RichText::new(tr("This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings."))
                         .color(t.text_dim),
                 )
                 .wrap(),
@@ -162,6 +164,20 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
                     &[("repo", crate::updates::OWN_REPO)],
                 ),
             );
+            ui.add_space(theme::space::SM);
+            widgets::toggle(ui, &mut a.auto, "Let the AI act without asking me (Auto mode)");
+            if a.auto {
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(tr("With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups."))
+                            .color(t.warning)
+                            .size(theme::CAPTION),
+                    )
+                    .wrap(),
+                );
+            } else {
+                caption(ui, &t, "Recommended: the AI asks you before it runs anything on this computer.");
+            }
             if let Some((note, bad)) = &a.note {
                 ui.add_space(theme::space::SM);
                 ui.add(egui::Label::new(RichText::new(note).color(if *bad { t.warning } else { t.text_dim })).wrap());
@@ -194,6 +210,7 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
     if done {
         app.settings.unofficial.asked = true;
         app.settings.unofficial.update_checks = a.updates;
+        app.settings.auto_mode = a.auto;
         app.settings_changed();
         ctx.data_mut(|d| d.remove::<Answers>(id));
         if a.updates {
