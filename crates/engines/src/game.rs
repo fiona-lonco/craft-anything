@@ -664,7 +664,8 @@ pub fn inventory(p: &Places) -> Inventory {
         }
     }
     engines.sort_by(|a, b| (a.builder as u8).cmp(&(b.builder as u8)).then_with(|| version_key(&b.version).cmp(&version_key(&a.version))));
-    engines.dedup_by(|a, b| a.program == b.program);
+    // C and C++ share one compiler: only the same engine twice is a duplicate.
+    engines.dedup_by(|a, b| a.program == b.program && a.builder == b.builder);
     let cpp_tools = cpp_tools(p, engines.iter().find(|i| i.builder == Builder::Unreal));
     let first = |paths: Vec<PathBuf>| paths.into_iter().find(|x| x.exists());
     Inventory {

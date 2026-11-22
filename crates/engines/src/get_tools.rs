@@ -35,7 +35,7 @@ pub const GETTING: &[Getting] = &[
     g("javac", "EclipseAdoptium.Temurin.21.JDK", "https://adoptium.net/", true),
     g("node", "OpenJS.NodeJS.LTS", "https://nodejs.org/", true),
     g("love", "Love2d.Love2d", "https://love2d.org/", true),
-    g("lua", "DEVCOM.Lua", "https://www.lua.org/download.html", true),
+    g("lua", "DEVCOM.Lua", "https://www.lua.org/download.html", false),
     g("go", "GoLang.Go", "https://go.dev/dl/", true),
     g("python", "Python.Python.3.13", "https://www.python.org/downloads/", true),
     g("blender", "BlenderFoundation.Blender", "https://www.blender.org/download/", true),
@@ -75,11 +75,37 @@ const BELOW: &[(&str, &str, &str, &str, usize)] = &[
     ("magick", "ProgramFiles", "", "imagemagick", 1),
     ("gimp", "ProgramFiles", "", "gimp", 2),
     ("krita", "ProgramFiles", "", "krita", 2),
-    ("lua", "ProgramFiles", "", "lua", 2),
-    ("lua", "ProgramFiles(x86)", "", "lua", 2),
-    ("pixelorama", "ProgramFiles", "", "pixelorama", 1),
-    ("pixelorama", "LOCALAPPDATA", "Programs", "pixelorama", 1),
 ];
+
+/// The start of the folder name each program's installer uses (`C:\Program Files\Krita (x64)`,
+/// `%LOCALAPPDATA%\Programs\Lua`): looked for, three levels deep, in the folders installers put
+/// programs in, for everyone or for this account only.
+const FOLDERS: &[(&str, &str)] = &[
+    ("cmake", "cmake"),
+    ("dotnet", "dotnet"),
+    ("node", "nodejs"),
+    ("love", "love"),
+    ("lua", "lua"),
+    ("git", "git"),
+    ("gitlfs", "git lfs"),
+    ("magick", "imagemagick"),
+    ("krita", "krita"),
+    ("gimp", "gimp"),
+    ("inkscape", "inkscape"),
+    ("audacity", "audacity"),
+    ("lmms", "lmms"),
+    ("tiled", "tiled"),
+    ("meshlab", "vcg"),
+    ("meshlab", "meshlab"),
+    ("blockbench", "blockbench"),
+    ("pixelorama", "pixelorama"),
+    ("sevenzip", "7-zip"),
+    ("blender", "blender"),
+    ("go", "go"),
+];
+
+/// Where installers put programs: for everyone, and for this account only.
+const PROGRAM_ROOTS: &[(&str, &str)] = &[("ProgramFiles", ""), ("ProgramFiles(x86)", ""), ("LOCALAPPDATA", "Programs")];
 
 /// Where winget installs `id`'s package when PATH can't find it yet: its unpacked folder under
 /// WinGet\Packages, or one of the usual folders an installer puts it in a level down.
@@ -102,7 +128,12 @@ pub fn find_got(id: &str, exes: &[&str]) -> Option<PathBuf> {
             }
         }
     }
-    BELOW.iter().filter(|b| b.0 == id).find_map(|(_, var, rel, start, depth)| under_named(&env(var)?.join(rel), start, exes, *depth))
+    BELOW.iter().filter(|b| b.0 == id).find_map(|(_, var, rel, start, depth)| under_named(&env(var)?.join(rel), start, exes, *depth)).or_else(|| {
+        FOLDERS
+            .iter()
+            .filter(|f| f.0 == id)
+            .find_map(|(_, start)| PROGRAM_ROOTS.iter().find_map(|(var, rel)| under_named(&env(var)?.join(rel), start, exes, 3)))
+    })
 }
 
 /// winget's Links folder holds shortcuts to unpacked programs: the program itself, so it finds
@@ -163,14 +194,26 @@ pub fn winget_install(id: &str, is_there: impl Fn() -> bool, report: &dyn Fn(&st
             .label("winget")
             .remediation(format!("Install it from {page} instead."))
             .run_checked();
+        // winget says no when the package is already installed (nothing to upgrade): that's done.
         if let Err(e) = r
             && i == 0
             && !is_there()
+            && !winget_has(&winget, package)
         {
             return Err(e);
         }
     }
     Ok(())
+}
+
+/// Whether winget lists `package` as installed.
+fn winget_has(winget: &Path, package: &str) -> bool {
+    craft_anything_platform::Process::new(winget)
+        .args(["list", "--exact", "--id", package, "--accept-source-agreements", "--disable-interactivity"])
+        .timeout(std::time::Duration::from_secs(60))
+        .label("winget")
+        .run()
+        .is_ok_and(|o| o.stdout_text().to_ascii_lowercase().contains(&package.to_ascii_lowercase()))
 }
 
 /// winget's arguments for a quiet install of `package`.

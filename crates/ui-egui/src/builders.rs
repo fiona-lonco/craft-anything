@@ -535,7 +535,17 @@ fn open_console(title: &str, command: &str, powershell: bool) -> bool {
 /// subscription, which is how a build ends up billed to a key (#1865).
 pub fn claude_connect(app: &mut CraftApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
-    let installed = craft_anything_platform::which("claude").is_some();
+    // Looked for at most every few seconds, not on every frame (it searches PATH).
+    let now = ui.input(|i| i.time);
+    let key = egui::Id::new("claude-connect-installed");
+    let installed = match ui.data(|d| d.get_temp::<(f64, bool)>(key)) {
+        Some((at, was)) if now - at < 3.0 => was,
+        _ => {
+            let is = craft_anything_platform::which("claude").is_some();
+            ui.data_mut(|d| d.insert_temp(key, (now, is)));
+            is
+        }
+    };
     let found = app.found_agents().any(|b| b.name.to_ascii_lowercase().contains("claude"))
         || app.backends.iter().any(|b| b.kind == BackendKind::AgentCli && b.name.to_ascii_lowercase().contains("claude"));
     widgets::panel(&t).show(ui, |ui| {

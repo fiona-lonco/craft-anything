@@ -11,13 +11,18 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 /// How long a look around the computer is trusted: an install made outside the app shows by then.
-const FRESH: Duration = Duration::from_secs(5);
+/// The look runs in the background, never while a frame is drawn (it reads many folders).
+const FRESH: Duration = Duration::from_secs(30);
 
 /// Where each tool was found, the last time we looked.
 #[derive(Debug, Default)]
 pub struct ToolLook {
     at: Option<Instant>,
     found: HashMap<&'static str, Option<PathBuf>>,
+    /// A look is running in the background.
+    looking: bool,
+    /// Something changed while a look ran (an install finished): look again after it.
+    again: bool,
     /// Installs running now, by engine id, with their job.
     pub installing: Vec<(&'static str, u64)>,
 }
@@ -26,25 +31,37 @@ impl ToolLook {
     /// Look again at the next frame (after an install).
     pub fn forget(&mut self) {
         self.at = None;
+        self.again = self.looking;
     }
 }
 
-/// Where the tool `id` is, looking again when the last look is old.
-pub fn found(app: &mut CraftApp, id: &'static str) -> Option<PathBuf> {
-    if app.tools.at.is_none_or(|at| at.elapsed() > FRESH) {
-        let mut found = HashMap::new();
-        for e in craft_anything_engines::ENGINES {
-            found.insert(e.id, app.settings.engine_path(e.id));
-        }
-        app.tools.found = found;
-        app.tools.at = Some(Instant::now());
+/// Where the tool `id` was found at the last look; an old look starts a new one in the background.
+/// `None` inside: not looked at yet.
+fn found(app: &mut CraftApp, id: &'static str) -> Option<Option<PathBuf>> {
+    if !app.tools.looking && app.tools.at.is_none_or(|at| at.elapsed() > FRESH) {
+        app.tools.looking = true;
+        let settings = app.settings.clone();
+        app.jobs.spawn("Look for tools", false, move |_| {
+            let found = craft_anything_engines::ENGINES.iter().map(|e| (e.id, settings.engine_path(e.id))).collect();
+            Ok(crate::Done::ToolsFound(found))
+        });
     }
-    app.tools.found.get(id).cloned().flatten()
+    // While looking again, the last look still shows (no flicker back to "Looking…").
+    (app.tools.at.is_some() || !app.tools.found.is_empty()).then(|| app.tools.found.get(id).cloned().flatten())
 }
 
-/// Whether winget, Windows' own installer, is on this computer.
+/// The background look finished.
+pub fn looked(app: &mut CraftApp, found: HashMap<&'static str, Option<PathBuf>>) {
+    app.tools.found = found;
+    app.tools.looking = false;
+    // A look that started before an install may have missed it: the next frame looks again.
+    app.tools.at = if std::mem::take(&mut app.tools.again) { None } else { Some(Instant::now()) };
+}
+
+/// Whether winget, Windows' own installer, is on this computer (looked for once).
 pub fn winget_here() -> bool {
-    cfg!(windows) && craft_anything_platform::which("winget").is_some()
+    static HERE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *HERE.get_or_init(|| cfg!(windows) && craft_anything_platform::which("winget").is_some())
 }
 
 /// The winget packages that install `id` here (the main one first), if winget can.
@@ -94,19 +111,25 @@ pub fn installed(app: &mut CraftApp, params: &serde_json::Value, result: Result<
 pub fn status(app: &mut CraftApp, ui: &mut Ui, id: &'static str) {
     let t = crate::theme::Tokens::get(ui.ctx());
     // A job that ended without telling us (failed or cancelled) no longer counts as installing.
-    let running: Vec<u64> = app.jobs.running().map(|j| j.id).collect();
-    app.tools.installing.retain(|(_, job)| running.contains(job));
+    if !app.tools.installing.is_empty() {
+        let running: Vec<u64> = app.jobs.running().map(|j| j.id).collect();
+        app.tools.installing.retain(|(_, job)| running.contains(job));
+    }
     if app.tools.installing.iter().any(|(i, _)| *i == id) {
         ui.add(crate::widgets::Spinner::new().size(theme::icon::SM).color(t.accent));
         ui.label(RichText::new(tr("Installing…")).color(t.text_dim).size(theme::CAPTION));
         return;
     }
     match found(app, id) {
-        Some(path) => {
+        None => {
+            ui.add(crate::widgets::Spinner::new().size(theme::icon::SM).color(t.accent));
+            ui.label(RichText::new(tr("Looking…")).color(t.text_dim).size(theme::CAPTION));
+        }
+        Some(Some(path)) => {
             icons::show(ui, "check", theme::icon::SM, t.success);
             ui.label(RichText::new(tr("Installed")).color(t.success).size(theme::CAPTION)).on_hover_text(path.display().to_string());
         }
-        None => {
+        Some(None) => {
             let can = winget_packages(id).is_some() || craft_anything_engines::engine(id).is_some_and(|e| e.host_pin().is_some());
             if can {
                 if widgets::secondary(ui, Some("download"), "Install").clicked() {

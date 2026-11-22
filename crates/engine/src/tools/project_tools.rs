@@ -686,11 +686,17 @@ fn project_open_folder(_ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
 /// Windows Sandbox (Windows 10/11 Pro and Enterprise, once turned on in Windows features): a
 /// throwaway Windows where a build can be tried without reaching this computer's files.
 pub fn sandbox_program() -> Option<PathBuf> {
-    if !cfg!(windows) {
-        return None;
-    }
-    let windir = std::env::var_os("WINDIR").map(PathBuf::from)?;
-    Some(windir.join("System32").join("WindowsSandbox.exe")).filter(|p| p.is_file())
+    // Looked for once: windows draw this every frame, and Windows Sandbox doesn't come and go.
+    static FOUND: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
+    FOUND
+        .get_or_init(|| {
+            if !cfg!(windows) {
+                return None;
+            }
+            let windir = std::env::var_os("WINDIR").map(PathBuf::from)?;
+            Some(windir.join("System32").join("WindowsSandbox.exe")).filter(|p| p.is_file())
+        })
+        .clone()
 }
 
 /// The Windows Sandbox setup that tries a build (this unofficial version): its folder is shared

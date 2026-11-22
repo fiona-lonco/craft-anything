@@ -234,6 +234,8 @@ pub enum Done {
     /// Ghidra and its Java were downloaded and set up for Deep mode.
     GhidraGot,
     /// A tool started by a button finished (see `CraftApp::act`).
+    /// Where each tool in Settings → Engines was found (this unofficial version; looked for in the background).
+    ToolsFound(std::collections::HashMap<&'static str, Option<std::path::PathBuf>>),
     Acted {
         tool: &'static str,
         params: Value,
@@ -1670,6 +1672,7 @@ impl CraftApp {
             Done::Preview { path, image } => self.preview_ready(path, image),
             Done::Tool { tool, params, route, result } => self.tool_done(tool, params, route, result),
             Done::Acted { tool, params, result } => self.acted(job, tool, &params, result),
+            Done::ToolsFound(found) => tool_get::looked(self, found),
             Done::Opened { path, result } => match result {
                 Ok(v) => {
                     // Another target: a new conversation, so answers about two things don't mix.
@@ -2352,7 +2355,18 @@ impl eframe::App for CraftApp {
                 ui.ctx().request_repaint();
             }
         }
+        // This unofficial version: CRAFT_ANYTHING_SLOW_FRAMES=1 logs each frame that took long to
+        // build, with what was open, to find what makes scrolling slow.
+        static SLOW_LOG: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        let timing = *SLOW_LOG.get_or_init(|| std::env::var_os("CRAFT_ANYTHING_SLOW_FRAMES").is_some());
+        let started = timing.then(std::time::Instant::now);
         self.show(ui);
+        if let Some(started) = started {
+            let took = started.elapsed();
+            if took.as_millis() >= 25 {
+                log::warn!("slow frame: {} ms (settings open: {}, project open: {})", took.as_millis(), self.state.settings_open, self.workspace.is_some());
+            }
+        }
     }
 
     fn save(&mut self, storage: &mut dyn eframe::Storage) {

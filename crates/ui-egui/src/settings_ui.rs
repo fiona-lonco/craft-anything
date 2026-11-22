@@ -124,6 +124,8 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
                             SettingsTab::Safety => safety(app, ui),
                             SettingsTab::About => about(ui),
                         }
+                        // Room after every page's last row, so the dialog's edge never covers it.
+                        ui.add_space(theme::space::XXL);
                     });
                 });
             });
