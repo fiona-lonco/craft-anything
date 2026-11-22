@@ -36,6 +36,28 @@ pub fn specs() -> Vec<ToolSpec> {
             run: engines_install,
         },
         ToolSpec {
+            id: "setup_update_install",
+            title: "Update this version",
+            summary: "This unofficial version: if its own GitHub releases (fiona-lonco/craft-anything) have a newer version, download its Windows program, check it against the SHA-256 published beside it, and put it in place of this one under the same name. Projects and settings stay. Returns `installed` with the version, or `up_to_date`. The new version runs from the next start (setup_update_restart).",
+            beginner: "Gets the new version of this app, keeping your projects.",
+            toolset: Toolset::Setup,
+            effects: Effects::ACCESSES_NETWORK.union(Effects::WRITES_FILESYSTEM),
+            requires: Requires::Nothing,
+            input_schema: schema_of::<NoParams>,
+            run: setup_update_install,
+        },
+        ToolSpec {
+            id: "setup_update_restart",
+            title: "Start the updated version",
+            summary: "This unofficial version: start this program again (after setup_update_install, the new version). The app that asked closes itself.",
+            beginner: "Opens the app again with the new version.",
+            toolset: Toolset::Setup,
+            effects: Effects::LAUNCHES_PROCESS,
+            requires: Requires::Nothing,
+            input_schema: schema_of::<NoParams>,
+            run: setup_update_restart,
+        },
+        ToolSpec {
             id: "setup_official_find",
             title: "Find the official Craft Anything",
             summary: "This unofficial version: the official Craft Anything copies on this computer (Windows), each with a `key`, its version and how it would be removed: Windows' own uninstaller for an installed copy, the Recycle Bin for the copy ArtCraft Launcher keeps. This version's own copies are never listed.",
@@ -521,6 +543,29 @@ pub struct OfficialParams {
     pub keys: Vec<String>,
 }
 
+fn setup_update_install(ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolError> {
+    use craft_anything_engines::mod_update;
+    let c = ctx.cancel.clone();
+    let cancel: craft_anything_platform::process::Cancel = Arc::new(move || c.is_cancelled());
+    let current = env!("CARGO_PKG_VERSION");
+    let Some(available) = mod_update::latest(current, Some(&cancel))? else {
+        return Ok(ToolOutput::Value(json!({"up_to_date": current})));
+    };
+    let mb = |n: u64| n / (1024 * 1024);
+    let progress = |got: u64, total: Option<u64>| {
+        let fraction = total.filter(|t| *t > 0).map(|t| got as f32 / t as f32);
+        ctx.report(fraction, format!("Craft Anything {}: {} of {} MB", available.version, mb(got), total.map_or("?".into(), |t| mb(t).to_string())));
+    };
+    let exe = mod_update::install(&available, Some(&cancel), &progress)?;
+    Ok(ToolOutput::Value(json!({"installed": available.version, "program": exe.display().to_string()})))
+}
+
+fn setup_update_restart(_ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolError> {
+    let exe = std::env::current_exe().map_err(|e| ToolError::io("this program", e))?;
+    let pid = craft_anything_platform::Launch::new(&exe).label("Craft Anything").start()?;
+    Ok(ToolOutput::Value(json!({"started": exe.display().to_string(), "pid": pid})))
+}
+
 fn official_find(_ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolError> {
     let copies: Vec<Value> =
         craft_anything_engines::official::find().iter().map(|o| json!({"key": o.key(), "version": o.version, "removal": o.removal})).collect();
@@ -557,7 +602,7 @@ fn settings_show(ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolEr
         }
     }
     // The person's own picture and video models may hold a key too.
-    for model in ["/assets/custom_image", "/assets/video", "/assets/model_3d"] {
+    for model in ["/assets/custom_image", "/assets/video", "/assets/model_3d", "/assets/music", "/assets/voice"] {
         if let Some(m) = settings.pointer_mut(model).and_then(Value::as_object_mut) {
             if m.get("key").and_then(Value::as_str).is_some_and(|k| !k.is_empty()) {
                 m.insert("key".into(), json!("(hidden)"));
@@ -605,7 +650,8 @@ pub fn with_setting(settings: &Settings, key: &str, value: Value) -> Result<Sett
 /// Settings that name a program to run or an address to send to (plugins, engine paths, the
 /// person's own picture and video models): only the person changes them, never an AI, which could
 /// otherwise make something run without asking.
-const PERSON_ONLY: &[&str] = &["plugins", "engines", "assets.custom_image", "assets.video", "assets.model_3d", "build.ai_spend_limit_usd", "auto_mode"];
+const PERSON_ONLY: &[&str] =
+    &["plugins", "engines", "assets.custom_image", "assets.video", "assets.model_3d", "assets.music", "assets.voice", "build.ai_spend_limit_usd", "auto_mode"];
 
 /// Whether `key` (dotted) is one of [`PERSON_ONLY`] or holds one.
 fn person_only(key: &str) -> bool {

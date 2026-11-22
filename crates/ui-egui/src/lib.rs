@@ -1113,6 +1113,23 @@ impl CraftApp {
                 tool_get::installed(self, params, r)
             }
             ("setup_official_find", Ok(v)) => original::found(self, &v),
+            ("setup_update_install", r) => {
+                self.updates.own_installing = false;
+                match r {
+                    Ok(v) if v["installed"].is_string() => {
+                        self.toast(tr("Update ready. Restarting…"), false);
+                        self.act("setup_update_restart", serde_json::json!({}), tr("Update Craft Anything"));
+                    }
+                    Ok(_) => self.toast(tr("You're up to date."), false),
+                    Err(e) => self.toast(crate::i18n::trf("The update failed: {error}", &[("error", &e.for_people())]), true),
+                }
+            }
+            ("setup_update_restart", Ok(_)) => {
+                if let Some(ctx) = self.jobs.repaint_ctx() {
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            }
+            ("setup_update_restart", Err(e)) => self.toast(crate::i18n::trf("Couldn't restart after updating: {error}", &[("error", &e.for_people())]), true),
             ("setup_official_find", Err(_)) => {}
             ("setup_official_uninstall", r) => original::removed(self, r),
             ("project_stack_set", Ok(v)) => {
@@ -2079,6 +2096,9 @@ impl CraftApp {
             }
             if self.updates.show(&ctx, safe) {
                 return;
+            }
+            if std::mem::take(&mut self.updates.own_install_requested) {
+                self.act("setup_update_install", serde_json::json!({}), tr("Update Craft Anything"));
             }
         }
         self.tick(&ctx);

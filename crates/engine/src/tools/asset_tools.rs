@@ -70,6 +70,17 @@ pub fn specs() -> Vec<ToolSpec> {
             input_schema: schema_of::<VideoParams>,
             run: assets_video_generate,
         },
+        ToolSpec {
+            id: "assets_audio_generate",
+            title: "Generate music, a sound or a voice",
+            summary: "This unofficial version: make music, a sound effect or a spoken voice and save it inside app/ (save_as relative to app/, any audio ending such as assets/audio/theme.wav; the real format's ending is used). sound: music (a song or loop), effect (a jump, a hit, a click) or voice (prompt is the text to say). seconds: how long (default 30 for music, 2 for an effect). Music and effects use the model the person set in Settings → Picture and video AI; without one it says so: then make them in code (synthesised with numbers, or MIDI). A voice uses the person's voice model, or else Windows' own voices, free and offline (voice_name picks one, such as a Spanish or English voice). Costs what the person set for that model, counted against the project's asset budget; Windows' voices cost nothing. Returns where it was saved.",
+            beginner: "Makes music, sounds or voices for your project.",
+            toolset: Toolset::Core,
+            effects,
+            requires: Requires::Nothing,
+            input_schema: schema_of::<AudioParams>,
+            run: assets_audio_generate,
+        },
     ]
 }
 
@@ -139,6 +150,25 @@ pub struct VideoParams {
     /// A picture to bring to life: a web address, or a picture inside the project.
     #[serde(default)]
     pub image: String,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AudioParams {
+    /// For music or an effect, what it sounds like (style, mood, instruments, tempo); for a voice,
+    /// the words to say.
+    pub prompt: String,
+    /// music, effect or voice.
+    pub sound: String,
+    /// Where to save it, relative to app/ (e.g. assets/audio/jump.wav).
+    pub save_as: String,
+    /// How long, in seconds (1 to 300).
+    #[serde(default)]
+    pub seconds: Option<u32>,
+    /// A voice: part of the name of one of Windows' voices (`Sabina`, `Zira`, `es-MX`), when no
+    /// voice model is set.
+    #[serde(default)]
+    pub voice_name: Option<String>,
 }
 
 /// A mid-sized game prop: detailed enough up close, cheap to draw many of.
@@ -367,6 +397,79 @@ fn assets_video_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
     let g = provider.generate(&key, &req)?;
     keep(&j.ws, &path, &rel, "video", prompt, &g)?;
     Ok(summary(&j.ws, &rel, g.cost_usd, json!({"model": model.name})))
+}
+
+fn assets_audio_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
+    use craft_anything_engines::assets::{Sound, audio_ext};
+    let p: AudioParams = parse_params(params)?;
+    let prompt = prompt_ok(&p.prompt)?;
+    let sound = Sound::parse(&p.sound).ok_or_else(|| ToolError::invalid("sound must be music, effect or voice"))?;
+    let seconds = p.seconds.unwrap_or(if sound == Sound::Music { 30 } else { 2 }).clamp(1, 300);
+    // The ending comes from what's made; the path is checked first with a neutral one.
+    let stem = {
+        let s = p.save_as.trim();
+        match s.rfind('.') {
+            Some(i) if !s[i..].contains('/') && !s[i..].contains('\\') => s[..i].to_string(),
+            _ => s.to_string(),
+        }
+    };
+    let model = ctx.session.settings.assets.sound_model(sound == Sound::Voice);
+    let Some(model) = model else {
+        if sound != Sound::Voice {
+            return Err(ToolError::new(ErrorCode::BadSettings, "No music or sound model is set up, so none can be generated.").with_remediation(
+                "Make it in code instead: synthesise effects with numbers (a short WAV written from sine, square and noise waves) and music as notes (MIDI, or a tracker-style loop). The person can set a model in Settings → Picture and video AI.",
+            ));
+        }
+        return windows_voice(ctx, &stem, prompt, p.voice_name.as_deref());
+    };
+    let mut j = job(ctx)?;
+    save_path(&j.ws, &format!("{stem}.wav"), "wav")?;
+    let req = AssetRequest::Audio { model: &model, prompt, sound, seconds };
+    let provider = j.providers.for_request(&req)?;
+    let key = j.key(provider.as_ref())?;
+    within_budget(ctx, &j.inbox, &mut j.ws, provider.estimate(&req)?)?;
+    ctx.report(None, format!("Making the {} (this can take a minute or two)…", sound.word()));
+    let g = provider.generate(&key, &req)?;
+    let (path, rel) = save_path(&j.ws, &format!("{stem}.{}", audio_ext(&g.bytes)), audio_ext(&g.bytes))?;
+    keep(&j.ws, &path, &rel, sound.word(), prompt, &g)?;
+    Ok(summary(&j.ws, &rel, g.cost_usd, json!({"model": model.name, "sound": sound.word()})))
+}
+
+/// A voice from Windows' own speech voices: free, offline, saved as WAV (this unofficial version).
+fn windows_voice(ctx: &mut Ctx<'_>, stem: &str, text: &str, voice: Option<&str>) -> Result<ToolOutput, ToolError> {
+    if !cfg!(windows) {
+        return Err(ToolError::new(ErrorCode::NotSupported, "No voice model is set up, and this system has no built-in voices Craft Anything can use.")
+            .with_remediation("Leave voices out, or the person can set a voice model in Settings → Picture and video AI."));
+    }
+    let not_project = || ToolError::new(ErrorCode::FeatureMissing, "Voices can only be made inside a Craft Anything project.");
+    let inbox = inbox(ctx).ok_or_else(not_project)?;
+    let ws = workspace_of(&inbox).ok_or_else(not_project)?;
+    if !ws.manifest.generate_assets {
+        return Err(ToolError::new(ErrorCode::NoPermission, "The person hasn't turned on generated assets for this project.")
+            .with_remediation("Leave voices out, and tell the person they can turn on generated assets for this project in the app."));
+    }
+    let (path, rel) = save_path(&ws, &format!("{stem}.wav"), "wav")?;
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| ToolError::io(parent.display(), e))?;
+    }
+    // The text and choices go in through the environment, never into the script itself.
+    let script = "Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; \
+        if ($env:CA_VOICE) { $v = $s.GetInstalledVoices() | Where-Object { $_.Enabled -and ($_.VoiceInfo.Name -like \"*$env:CA_VOICE*\" -or $_.VoiceInfo.Culture.Name -like \"*$env:CA_VOICE*\") } | Select-Object -First 1; if ($v) { $s.SelectVoice($v.VoiceInfo.Name) } }; \
+        $s.SetOutputToWaveFile($env:CA_OUT); $s.Speak($env:CA_TEXT); $s.Dispose()";
+    ctx.report(None, "Making the voice with Windows' own voices…");
+    craft_anything_platform::Process::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", script])
+        .env("CA_OUT", &path)
+        .env("CA_TEXT", text)
+        .env("CA_VOICE", voice.unwrap_or_default())
+        .timeout(std::time::Duration::from_secs(120))
+        .label("Windows voices")
+        .remediation("Leave voices out, or the person can set a voice model in Settings → Picture and video AI.")
+        .run_checked()?;
+    let bytes = std::fs::read(&path).map_err(|e| ToolError::io(path.display(), e))?;
+    let g = Generated { url: "Windows voices".into(), bytes, cost_usd: 0.0 };
+    keep(&ws, &path, &rel, "voice", text, &g)?;
+    Ok(summary(&ws, &rel, 0.0, json!({"model": "Windows voices", "sound": "voice"})))
 }
 
 /// The picture a model is made from: a web address as it is, or a picture in the project sent

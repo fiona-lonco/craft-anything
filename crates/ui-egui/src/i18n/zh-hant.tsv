@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	製作低多邊形和體素風格的 3
 Drawing pixel art and sprite animations	繪製像素畫和精靈動畫
 Packing and unpacking archives	壓縮和解壓縮封存檔
 Looking…	正在尋找…
+The new version takes this one's place: your projects, settings and shortcuts stay.	新版本會取代目前版本：你的專案、設定和捷徑都會保留。
+Update Craft Anything	更新 Craft Anything
+Couldn't restart after updating: {error}	更新後無法重新啟動：{error}
+An older copy of this version is on this computer	這台電腦上有此版本的舊副本
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	要用這個版本取代它嗎？這樣它的捷徑和 ArtCraft Launcher 會開啟新版本。專案和設定都會保留：它們不在程式裡。
+Close the older copy first if it's open.	如果舊副本正在執行，請先關閉它。
+Replace it with this version	用此版本取代
+Replacing…	正在取代…
+Leave it	保留它
+The older copy now opens this version.	舊副本現在會開啟此版本。
+Voices	語音
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	根據文字為角色、旁白和嚮導產生語音台詞。使用 Windows 內建語音免費，或使用你自己的語音 AI（任何網頁 API、fal.ai 上的模型或這台電腦上的程式）。
+Windows' own voices	Windows 內建語音
+free · offline · the voices installed on this computer	免費 · 離線 · 這台電腦上安裝的語音
+Music and sound effects	音樂和音效
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	歌曲、循環音樂以及跳躍、打擊等音效。由建置器用程式碼製作則免費，或使用你自己的音樂 AI（任何網頁 API、fal.ai 上的模型或這台電腦上的程式）。
+Made in code by the builder	由建置器用程式碼製作
+free · simple synthesised sounds and melodies	免費 · 簡單的合成音效和旋律
+My own voice AI	我自己的語音 AI
+My own music AI	我自己的音樂 AI
+any web API, a model at fal.ai or a program on this computer	任何網頁 API、fal.ai 上的模型或這台電腦上的程式
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	預留位置：{prompt}（描述，或要說的話）、{kind}（music、effect 或 voice）、{seconds} 和 {output}（程式：聲音儲存位置）。
+a voice line	一句台詞
+a sound	一個聲音

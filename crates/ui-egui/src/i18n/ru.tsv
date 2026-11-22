@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	Создание low-poly и вокс�
 Drawing pixel art and sprite animations	Рисование пиксель-арта и анимаций спрайтов
 Packing and unpacking archives	Упаковка и распаковка архивов
 Looking…	Поиск…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Новая версия займёт место этой: ваши проекты, настройки и ярлыки сохранятся.
+Update Craft Anything	Обновить Craft Anything
+Couldn't restart after updating: {error}	Не удалось перезапустить после обновления: {error}
+An older copy of this version is on this computer	На этом компьютере есть старая копия этой версии
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Заменить её этой? Тогда её ярлыки и ArtCraft Launcher будут открывать новую версию. Проекты и настройки сохранятся: они не внутри программы.
+Close the older copy first if it's open.	Сначала закройте старую копию, если она открыта.
+Replace it with this version	Заменить этой версией
+Replacing…	Замена…
+Leave it	Оставить
+The older copy now opens this version.	Старая копия теперь открывает эту версию.
+Voices	Голоса
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Озвученные реплики для персонажей, рассказчиков и гидов из текста. Бесплатно голосами Windows или вашим голосовым ИИ (любой веб-API, модель на fal.ai или программа на этом компьютере).
+Windows' own voices	Голоса Windows
+free · offline · the voices installed on this computer	бесплатно · без интернета · голоса, установленные на этом компьютере
+Music and sound effects	Музыка и звуковые эффекты
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Песни, лупы и эффекты вроде прыжков и ударов. Бесплатно, если сборщик делает их кодом, или вашим музыкальным ИИ (любой веб-API, модель на fal.ai или программа на этом компьютере).
+Made in code by the builder	Сделаны кодом сборщиком
+free · simple synthesised sounds and melodies	бесплатно · простые синтезированные звуки и мелодии
+My own voice AI	Мой голосовой ИИ
+My own music AI	Мой музыкальный ИИ
+any web API, a model at fal.ai or a program on this computer	любой веб-API, модель на fal.ai или программа на этом компьютере
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Подстановки: {prompt} (описание или слова для озвучки), {kind} (music, effect или voice), {seconds} и {output} (для программы: куда сохранить звук).
+a voice line	реплика
+a sound	звук

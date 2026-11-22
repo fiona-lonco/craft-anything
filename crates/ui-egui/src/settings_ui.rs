@@ -1197,6 +1197,10 @@ fn media(app: &mut CraftApp, ui: &mut Ui) {
     changed |= video_choice(ui, a);
     ui.add_space(theme::space::MD);
     changed |= model_3d_choice(ui, a);
+    ui.add_space(theme::space::MD);
+    changed |= sound_choice(ui, a, false);
+    ui.add_space(theme::space::MD);
+    changed |= sound_choice(ui, a, true);
     // The fal.ai key and what 3D models cost, with the models above that use it.
     ui.add_space(theme::space::LG);
     crate::engine_ui::assets_settings(app, ui);
@@ -1415,6 +1419,55 @@ fn model_3d_choice(ui: &mut Ui, a: &mut craft_anything_engine::settings::AssetSe
     );
     let each = tr("a model");
     changed |= advanced(ui, m, "model", &each, true);
+    changed
+}
+
+/// Music and sound effects, or voices (this unofficial version): made for free (in code, or with
+/// Windows' own voices) or with a model of the person's own, set up like a video model.
+fn sound_choice(ui: &mut Ui, a: &mut craft_anything_engine::settings::AssetSettings, voice: bool) -> bool {
+    use craft_anything_engines::assets::{CustomKind, CustomModel};
+    let t = Tokens::get(ui.ctx());
+    let mut changed = false;
+    let (title, about, free, free_sub, what) = if voice {
+        (
+            "Voices",
+            "Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).",
+            "Windows' own voices",
+            "free · offline · the voices installed on this computer",
+            "voice",
+        )
+    } else {
+        (
+            "Music and sound effects",
+            "Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).",
+            "Made in code by the builder",
+            "free · simple synthesised sounds and melodies",
+            "music",
+        )
+    };
+    ui.label(RichText::new(tr(title)).font(theme::medium(theme::BODY)));
+    ui.label(RichText::new(tr(about)).color(t.text_faint).size(theme::CAPTION));
+    ui.add_space(theme::space::XS);
+    let slot = if voice { &mut a.voice } else { &mut a.music };
+    let own = slot.is_some();
+    if choice_row(ui, !own, &tr(free), &tr(free_sub)) && own {
+        *slot = None;
+        changed = true;
+    }
+    let mine = if voice { "My own voice AI" } else { "My own music AI" };
+    if choice_row(ui, own, &tr(mine), &tr("any web API, a model at fal.ai or a program on this computer")) && !own {
+        *slot = Some(CustomModel { kind: CustomKind::Http, ..CustomModel::default() });
+        changed = true;
+    }
+    let Some(m) = slot.as_mut() else { return changed };
+    ui.add_space(theme::space::XS);
+    ui.label(
+        RichText::new(tr("Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound)."))
+            .color(t.text_faint)
+            .size(theme::CAPTION),
+    );
+    let each = tr(if voice { "a voice line" } else { "a sound" });
+    changed |= advanced(ui, m, what, &each, true);
     changed
 }
 

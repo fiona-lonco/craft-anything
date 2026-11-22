@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	สร้างโมเดล 3D แ�
 Drawing pixel art and sprite animations	วาดพิกเซลอาร์ตและแอนิเมชันสไปรต์
 Packing and unpacking archives	บีบอัดและแตกไฟล์
 Looking…	กำลังค้นหา…
+The new version takes this one's place: your projects, settings and shortcuts stay.	เวอร์ชันใหม่จะแทนที่เวอร์ชันนี้ โปรเจกต์ การตั้งค่า และทางลัดของคุณยังอยู่
+Update Craft Anything	อัปเดต Craft Anything
+Couldn't restart after updating: {error}	รีสตาร์ตหลังอัปเดตไม่ได้: {error}
+An older copy of this version is on this computer	มีสำเนาเก่าของเวอร์ชันนี้อยู่ในคอมพิวเตอร์นี้
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	แทนที่ด้วยเวอร์ชันนี้ไหม ทางลัดและ ArtCraft Launcher จะเปิดเวอร์ชันใหม่ โปรเจกต์และการตั้งค่ายังอยู่ เพราะไม่ได้อยู่ในโปรแกรม
+Close the older copy first if it's open.	ปิดสำเนาเก่าก่อนหากเปิดอยู่
+Replace it with this version	แทนที่ด้วยเวอร์ชันนี้
+Replacing…	กำลังแทนที่…
+Leave it	ปล่อยไว้
+The older copy now opens this version.	ตอนนี้สำเนาเก่าจะเปิดเวอร์ชันนี้
+Voices	เสียงพูด
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	บทพูดสำหรับตัวละคร ผู้บรรยาย และผู้นำทาง จากข้อความ ฟรีด้วยเสียงของ Windows หรือ AI เสียงของคุณเอง (API เว็บใดก็ได้ โมเดลบน fal.ai หรือโปรแกรมในคอมพิวเตอร์นี้)
+Windows' own voices	เสียงของ Windows
+free · offline · the voices installed on this computer	ฟรี · ออฟไลน์ · เสียงที่ติดตั้งในคอมพิวเตอร์นี้
+Music and sound effects	เพลงและเสียงเอฟเฟกต์
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	เพลง ลูป และเอฟเฟกต์อย่างการกระโดดและการโจมตี ฟรีเมื่อผู้สร้างทำด้วยโค้ด หรือ AI เพลงของคุณเอง (API เว็บใดก็ได้ โมเดลบน fal.ai หรือโปรแกรมในคอมพิวเตอร์นี้)
+Made in code by the builder	ผู้สร้างทำด้วยโค้ด
+free · simple synthesised sounds and melodies	ฟรี · เสียงและทำนองสังเคราะห์แบบง่าย
+My own voice AI	AI เสียงของฉันเอง
+My own music AI	AI เพลงของฉันเอง
+any web API, a model at fal.ai or a program on this computer	API เว็บใดก็ได้ โมเดลบน fal.ai หรือโปรแกรมในคอมพิวเตอร์นี้
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	ตัวแทน: {prompt} (คำอธิบาย หรือคำที่จะพูด), {kind} (music, effect หรือ voice), {seconds} และ {output} (สำหรับโปรแกรม: ที่บันทึกเสียง)
+a voice line	บทพูดหนึ่งประโยค
+a sound	เสียงหนึ่งเสียง

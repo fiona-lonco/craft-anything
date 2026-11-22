@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	Tvorba low-poly a voxelových 3D model
 Drawing pixel art and sprite animations	Kreslení pixel artu a animací spritů
 Packing and unpacking archives	Balení a rozbalování archivů
 Looking…	Hledání…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Nová verze nahradí tuto: vaše projekty, nastavení a zástupci zůstanou.
+Update Craft Anything	Aktualizovat Craft Anything
+Couldn't restart after updating: {error}	Po aktualizaci se nepodařilo restartovat: {error}
+An older copy of this version is on this computer	Na tomto počítači je starší kopie této verze
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Nahradit ji touto? Pak její zástupci a ArtCraft Launcher otevřou novou verzi. Projekty a nastavení zůstanou: nejsou uvnitř programu.
+Close the older copy first if it's open.	Nejdřív zavřete starší kopii, pokud je otevřená.
+Replace it with this version	Nahradit touto verzí
+Replacing…	Nahrazování…
+Leave it	Ponechat
+The older copy now opens this version.	Starší kopie teď otevírá tuto verzi.
+Voices	Hlasy
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Mluvené repliky pro postavy, vypravěče a průvodce z textu. Zdarma s hlasy Windows, nebo s vlastní hlasovou AI (jakékoli webové API, model na fal.ai nebo program na tomto počítači).
+Windows' own voices	Hlasy Windows
+free · offline · the voices installed on this computer	zdarma · offline · hlasy nainstalované na tomto počítači
+Music and sound effects	Hudba a zvukové efekty
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Skladby, smyčky a efekty jako skoky a údery. Zdarma, když je stavitel vytvoří v kódu, nebo s vlastní hudební AI (jakékoli webové API, model na fal.ai nebo program na tomto počítači).
+Made in code by the builder	Vytvořené stavitelem v kódu
+free · simple synthesised sounds and melodies	zdarma · jednoduché syntetizované zvuky a melodie
+My own voice AI	Moje vlastní hlasová AI
+My own music AI	Moje vlastní hudební AI
+any web API, a model at fal.ai or a program on this computer	jakékoli webové API, model na fal.ai nebo program na tomto počítači
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Zástupné znaky: {prompt} (popis nebo slova k vyslovení), {kind} (music, effect nebo voice), {seconds} a {output} (pro program: kam uložit zvuk).
+a voice line	hlasová replika
+a sound	zvuk

@@ -35,6 +35,8 @@ pub struct Fill {
     pub kind: &'static str,
     pub output: String,
     pub key: String,
+    /// How long a sound or video should be.
+    pub seconds: u32,
 }
 
 impl Fill {
@@ -54,6 +56,7 @@ impl Fill {
             kind,
             output: String::new(),
             key: key.to_string(),
+            seconds: 8,
         }
     }
 
@@ -73,7 +76,7 @@ impl Fill {
             ("{kind}", self.kind.to_string()),
             ("{output}", self.output.clone()),
             (KEY, self.key.clone()),
-            ("{seconds}", "8".to_string()),
+            ("{seconds}", self.seconds.to_string()),
         ]
     }
 }
@@ -272,6 +275,9 @@ fn setup<'a>(req: &'a AssetRequest, key: &str) -> Result<(&'a CustomModel, Fill,
         AssetRequest::Model3d { model, prompt, image_url, .. } => {
             (model.custom.as_ref(), Fill::new(prompt, Shape::Square, Some(image_url).filter(|u| !u.is_empty()), "model", key), MODEL_WAIT)
         }
+        AssetRequest::Audio { model, prompt, sound, seconds } => {
+            (model.custom.as_ref(), Fill { seconds, ..Fill::new(prompt, Shape::Square, None, sound.word(), key) }, VIDEO_WAIT)
+        }
     };
     let custom = custom.ok_or_else(|| ToolError::internal("this model has no setup of the person's own"))?;
     if let Some(problem) = custom.problem() {
@@ -301,7 +307,12 @@ impl AssetProvider for Http {
         let fill = Fill { key: m.key.clone(), ..fill };
         let url = fill_text(&m.endpoint(), &fill);
         let body = if m.body.trim().is_empty() {
-            let mut b = json!({"prompt": fill.prompt, "width": fill.width, "height": fill.height, "aspect_ratio": fill.aspect_ratio});
+            let mut b = if matches!(req, AssetRequest::Audio { .. }) {
+                // Sound APIs name these differently: the usual names are all sent.
+                json!({"prompt": fill.prompt, "text": fill.prompt, "input": fill.prompt, "duration": fill.seconds, "seconds_total": fill.seconds})
+            } else {
+                json!({"prompt": fill.prompt, "width": fill.width, "height": fill.height, "aspect_ratio": fill.aspect_ratio})
+            };
             if !fill.image_url.is_empty() {
                 b["image_url"] = json!(fill.image_url);
             }
@@ -340,7 +351,12 @@ impl AssetProvider for Http {
             return Err(ToolError::new(code, format!("Your model answered {status}: {text}")).with_remediation(fix));
         }
         // Some APIs answer with the file itself.
-        if media.starts_with("image/") || media.starts_with("video/") || media.starts_with("model/") || media == "application/octet-stream" {
+        if media.starts_with("image/")
+            || media.starts_with("video/")
+            || media.starts_with("model/")
+            || media.starts_with("audio/")
+            || media == "application/octet-stream"
+        {
             return Ok(Generated { bytes, url: url.clone(), cost_usd: req.listed_cost() });
         }
         let v: Value = serde_json::from_slice(&bytes)
@@ -378,6 +394,7 @@ impl AssetProvider for Command {
             AssetRequest::Video { .. } => "mp4",
             AssetRequest::Model3d { .. } => "glb",
             AssetRequest::Image { .. } => "png",
+            AssetRequest::Audio { .. } => "wav",
         };
         let dir = std::env::temp_dir().join(format!("craft-anything-asset-{}-{}", std::process::id(), unique()));
         std::fs::create_dir_all(&dir).map_err(|e| ToolError::io(dir.display(), e))?;

@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	low-poly და ვოქსელი�
 Drawing pixel art and sprite animations	პიქსელ-არტისა და სპრაიტების ანიმაციების ხატვა
 Packing and unpacking archives	არქივების შეფუთვა და გახსნა
 Looking…	ძებნა…
+The new version takes this one's place: your projects, settings and shortcuts stay.	ახალი ვერსია ამის ადგილს დაიკავებს: თქვენი პროექტები, პარამეტრები და მალსახმობები რჩება.
+Update Craft Anything	Craft Anything-ის განახლება
+Couldn't restart after updating: {error}	განახლების შემდეგ გადატვირთვა ვერ მოხერხდა: {error}
+An older copy of this version is on this computer	ამ კომპიუტერზე ამ ვერსიის ძველი ასლია
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	შევცვალოთ ამით? მაშინ მისი მალსახმობები და ArtCraft Launcher ახალ ვერსიას გახსნის. პროექტები და პარამეტრები რჩება: ისინი პროგრამაში არ არის.
+Close the older copy first if it's open.	თუ ძველი ასლი გახსნილია, ჯერ დახურეთ.
+Replace it with this version	ამ ვერსიით შეცვლა
+Replacing…	მიმდინარეობს შეცვლა…
+Leave it	დატოვება
+The older copy now opens this version.	ძველი ასლი ახლა ამ ვერსიას ხსნის.
+Voices	ხმები
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	ტექსტიდან გახმოვანებული ფრაზები პერსონაჟებისთვის, მთხრობელებისა და მეგზურებისთვის. უფასოა Windows-ის ხმებით, ან თქვენი ხმის AI-ით (ნებისმიერი ვებ API, მოდელი fal.ai-ზე ან პროგრამა ამ კომპიუტერზე).
+Windows' own voices	Windows-ის ხმები
+free · offline · the voices installed on this computer	უფასო · ინტერნეტის გარეშე · ამ კომპიუტერზე დაყენებული ხმები
+Music and sound effects	მუსიკა და ხმოვანი ეფექტები
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	სიმღერები, მარყუჟები და ეფექტები, როგორიცაა ხტომა და დარტყმა. უფასოა, თუ ამწყობი კოდით ქმნის, ან თქვენი მუსიკის AI-ით (ნებისმიერი ვებ API, მოდელი fal.ai-ზე ან პროგრამა ამ კომპიუტერზე).
+Made in code by the builder	ამწყობი კოდით ქმნის
+free · simple synthesised sounds and melodies	უფასო · მარტივი სინთეზირებული ხმები და მელოდიები
+My own voice AI	ჩემი ხმის AI
+My own music AI	ჩემი მუსიკის AI
+any web API, a model at fal.ai or a program on this computer	ნებისმიერი ვებ API, მოდელი fal.ai-ზე ან პროგრამა ამ კომპიუტერზე
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	ჩანაცვლებები: {prompt} (აღწერა ან სათქმელი სიტყვები), {kind} (music, effect ან voice), {seconds} და {output} (პროგრამისთვის: სად შეინახოს ხმა).
+a voice line	ხმოვანი ფრაზა
+a sound	ხმა

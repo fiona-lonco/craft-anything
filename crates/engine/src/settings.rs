@@ -238,11 +238,26 @@ pub struct AssetSettings {
     /// The person's own 3D model maker (this unofficial version); `None` = the table's (fal.ai).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model_3d: Option<craft_anything_engines::assets::CustomModel>,
+    /// The person's own music and sound-effect maker (this unofficial version); `None` = the
+    /// builder makes them in code.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub music: Option<craft_anything_engines::assets::CustomModel>,
+    /// The person's own voice maker (this unofficial version); `None` = Windows' own voices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub voice: Option<craft_anything_engines::assets::CustomModel>,
 }
 
 impl Default for AssetSettings {
     fn default() -> Self {
-        AssetSettings { budget_usd: crate::workspace::ASSET_BUDGET_USD, image_model: None, custom_image: None, video: None, model_3d: None }
+        AssetSettings {
+            budget_usd: crate::workspace::ASSET_BUDGET_USD,
+            image_model: None,
+            custom_image: None,
+            video: None,
+            model_3d: None,
+            music: None,
+            voice: None,
+        }
     }
 }
 
@@ -260,6 +275,14 @@ impl AssetSettings {
         (self.image_model.as_deref() == Some(CUSTOM_IMAGE) && self.custom_image.as_ref().is_some_and(keyless))
             || self.video.as_ref().is_some_and(keyless)
             || self.model_3d.as_ref().is_some_and(keyless)
+            || self.music.as_ref().is_some_and(keyless)
+            || self.voice.as_ref().is_some_and(keyless)
+    }
+
+    /// The model for music and sound effects, or for voices, when one is set up and usable.
+    pub fn sound_model(&self, voice: bool) -> Option<craft_anything_engines::assets::VideoModel> {
+        let m = if voice { self.voice.as_ref() } else { self.music.as_ref() };
+        m.filter(|v| v.problem().is_none()).map(craft_anything_engines::assets::CustomModel::as_video)
     }
 
     /// The 3D model maker: the person's own when it's set up, else the table's default.

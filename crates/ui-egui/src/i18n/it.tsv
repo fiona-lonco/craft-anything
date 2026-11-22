@@ -1711,3 +1711,27 @@ Making low-poly and voxel-style 3D models	Creare modelli 3D low-poly e in stile 
 Drawing pixel art and sprite animations	Disegnare pixel art e animazioni di sprite
 Packing and unpacking archives	Comprimere ed estrarre archivi
 Looking…	Ricerca…
+The new version takes this one's place: your projects, settings and shortcuts stay.	La nuova versione prende il posto di questa: progetti, impostazioni e collegamenti restano.
+Update Craft Anything	Aggiorna Craft Anything
+Couldn't restart after updating: {error}	Impossibile riavviare dopo l'aggiornamento: {error}
+An older copy of this version is on this computer	Su questo computer c'è una copia precedente di questa versione
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Sostituirla con questa? Così i suoi collegamenti e ArtCraft Launcher aprono la nuova versione. Progetti e impostazioni restano: non sono dentro il programma.
+Close the older copy first if it's open.	Chiudi prima la copia precedente se è aperta.
+Replace it with this version	Sostituiscila con questa versione
+Replacing…	Sostituzione…
+Leave it	Lasciala
+The older copy now opens this version.	La copia precedente ora apre questa versione.
+Voices	Voci
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Battute parlate per personaggi, narratori e guide, da un testo. Gratis con le voci di Windows, o con la tua IA vocale (qualsiasi API web, un modello su fal.ai o un programma su questo computer).
+Windows' own voices	Voci di Windows
+free · offline · the voices installed on this computer	gratis · offline · le voci installate su questo computer
+Music and sound effects	Musica ed effetti sonori
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Brani, loop ed effetti come salti e colpi. Gratis se li crea il costruttore nel codice, o con la tua IA musicale (qualsiasi API web, un modello su fal.ai o un programma su questo computer).
+Made in code by the builder	Creati nel codice dal costruttore
+free · simple synthesised sounds and melodies	gratis · suoni e melodie sintetizzati semplici
+My own voice AI	La mia IA vocale
+My own music AI	La mia IA musicale
+any web API, a model at fal.ai or a program on this computer	qualsiasi API web, un modello su fal.ai o un programma su questo computer
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Segnaposto: {prompt} (la descrizione, o le parole da dire), {kind} (music, effect o voice), {seconds} e {output} (per un programma: dove salvare il suono).
+a voice line	una battuta
+a sound	un suono

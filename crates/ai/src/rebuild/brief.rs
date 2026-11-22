@@ -161,7 +161,7 @@ pub(super) fn brief(kind: &dyn TargetKind, cx: &BriefCx, extra: Option<&str>) ->
     for section in kind.brief_sections(cx) {
         s.push_str(&format!("\n\n{section}"));
     }
-    s.push_str(&format!("\n\n{PERFORMANCE_NOTE}"));
+    s.push_str(&format!("\n\n{PERFORMANCE_NOTE}\n\n{SOUND_AND_PHYSICS_NOTE}"));
     if let Some(note) = blender_note(cx.blender) {
         s.push_str(&format!("\n\n{note}"));
     }
@@ -216,6 +216,9 @@ pub(super) fn stack_change_note(from: &str, to: &str) -> String {
         "The person changed what this project is built with: from {from} to {to}. Move the app in app/ to {to} now, keeping everything it does and looks like (screens, rules, pictures, sounds, saved data). Rewrite the code for {to}, reuse the assets, and delete what only {from} needed once the new build works. {steps}"
     )
 }
+
+/// Sound and physics (this unofficial version): games had neither unless asked.
+pub(super) const SOUND_AND_PHYSICS_NOTE: &str = "Sound and physics, when what you build is a game or plays sound: give it music and sound effects, and voices where characters speak. Make them with assets_audio_generate (sound: music, effect or voice); when it says no music model is set up, make them in code instead: short WAVs written from sine, square and noise waves for effects (a jump, a hit, a pickup), and simple melodies or loops for music; voices then come free from Windows' own voices through the same tool. Play sounds through the engine's or library's audio, load each once, and keep the volume sensible. When things fall, bounce, stack, roll or collide, use a real physics library instead of hand-written collisions: the engine's own (Unity, Unreal, Godot, LÖVE's love.physics), Rapier (Rust), Box2D (C or C++, fetched with CMake), pymunk (Python), Matter.js or Phaser's physics (web), Aether.Physics2D or BepuPhysics (C#), JBox2D (Java); step it at a fixed rate.";
 
 /// What every build must check before it's done (this unofficial version): people found rebuilds
 /// that were slow or kept a processor busy.

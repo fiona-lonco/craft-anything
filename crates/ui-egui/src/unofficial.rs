@@ -41,20 +41,12 @@ pub fn launcher_found() -> bool {
 
 /// Whether ArtCraft Launcher is running (it keeps running in the tray when its window is closed).
 pub fn launcher_running() -> bool {
-    if !cfg!(windows) {
-        return false;
-    }
-    craft_anything_platform::Process::new("tasklist")
-        .args(["/FI", "IMAGENAME eq artcraft-launcher.exe", "/NH"])
-        .timeout(std::time::Duration::from_secs(10))
-        .run()
-        .is_ok_and(|o| o.stdout_text().to_ascii_lowercase().contains("artcraft-launcher.exe"))
+    craft_anything_engines::desktop::launcher_running()
 }
 
 /// Close ArtCraft Launcher, so its settings can be changed.
 pub fn close_launcher() {
-    let _ = craft_anything_platform::Process::new("taskkill").args(["/IM", "artcraft-launcher.exe", "/F"]).timeout(std::time::Duration::from_secs(10)).run();
-    std::thread::sleep(std::time::Duration::from_millis(800));
+    craft_anything_engines::desktop::close_launcher();
 }
 
 /// `installed.json` with this program recorded as installed, the rest of it kept.

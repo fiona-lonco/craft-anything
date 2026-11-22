@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	Low-poly ve voksel tarzı 3D modeller 
 Drawing pixel art and sprite animations	Piksel sanatı ve sprite animasyonları çizmek
 Packing and unpacking archives	Arşivleri paketlemek ve açmak
 Looking…	Aranıyor…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Yeni sürüm bunun yerini alır: projelerin, ayarların ve kısayolların kalır.
+Update Craft Anything	Craft Anything'i güncelle
+Couldn't restart after updating: {error}	Güncellemeden sonra yeniden başlatılamadı: {error}
+An older copy of this version is on this computer	Bu bilgisayarda bu sürümün eski bir kopyası var
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Bununla değiştirilsin mi? Böylece kısayolları ve ArtCraft Launcher yeni sürümü açar. Projelerin ve ayarların kalır: programın içinde değiller.
+Close the older copy first if it's open.	Açıksa önce eski kopyayı kapat.
+Replace it with this version	Bu sürümle değiştir
+Replacing…	Değiştiriliyor…
+Leave it	Bırak
+The older copy now opens this version.	Eski kopya artık bu sürümü açıyor.
+Voices	Sesler
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Metinden karakterler, anlatıcılar ve rehberler için seslendirilmiş replikler. Windows sesleriyle ücretsiz ya da kendi ses yapay zekânla (herhangi bir web API'si, fal.ai'de bir model veya bu bilgisayardaki bir program).
+Windows' own voices	Windows sesleri
+free · offline · the voices installed on this computer	ücretsiz · çevrimdışı · bu bilgisayarda yüklü sesler
+Music and sound effects	Müzik ve ses efektleri
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Şarkılar, döngüler ve zıplama, vuruş gibi efektler. Oluşturucu kodla yaparsa ücretsiz ya da kendi müzik yapay zekânla (herhangi bir web API'si, fal.ai'de bir model veya bu bilgisayardaki bir program).
+Made in code by the builder	Oluşturucu kodla yapar
+free · simple synthesised sounds and melodies	ücretsiz · basit sentezlenmiş sesler ve melodiler
+My own voice AI	Kendi ses yapay zekâm
+My own music AI	Kendi müzik yapay zekâm
+any web API, a model at fal.ai or a program on this computer	herhangi bir web API'si, fal.ai'de bir model veya bu bilgisayardaki bir program
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Yer tutucular: {prompt} (açıklama veya söylenecek sözler), {kind} (music, effect veya voice), {seconds} ve {output} (bir program için: sesin kaydedileceği yer).
+a voice line	bir replik
+a sound	bir ses

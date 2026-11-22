@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	로우폴리와 복셀 스타일 3D �
 Drawing pixel art and sprite animations	픽셀 아트와 스프라이트 애니메이션 그리기
 Packing and unpacking archives	압축 파일 묶기와 풀기
 Looking…	찾는 중…
+The new version takes this one's place: your projects, settings and shortcuts stay.	새 버전이 이 버전을 대신합니다. 프로젝트, 설정, 바로 가기는 그대로 남습니다.
+Update Craft Anything	Craft Anything 업데이트
+Couldn't restart after updating: {error}	업데이트 후 다시 시작하지 못했습니다: {error}
+An older copy of this version is on this computer	이 컴퓨터에 이 버전의 이전 사본이 있습니다
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	이 버전으로 바꿀까요? 그러면 바로 가기와 ArtCraft Launcher가 새 버전을 엽니다. 프로젝트와 설정은 남습니다. 프로그램 안에 있지 않습니다.
+Close the older copy first if it's open.	이전 사본이 열려 있으면 먼저 닫으세요.
+Replace it with this version	이 버전으로 바꾸기
+Replacing…	바꾸는 중…
+Leave it	그대로 두기
+The older copy now opens this version.	이전 사본이 이제 이 버전을 엽니다.
+Voices	음성
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	텍스트로 캐릭터, 내레이터, 안내자의 대사를 만듭니다. Windows 음성은 무료이며, 직접 고른 음성 AI(아무 웹 API, fal.ai 모델, 이 컴퓨터의 프로그램)도 쓸 수 있습니다.
+Windows' own voices	Windows 음성
+free · offline · the voices installed on this computer	무료 · 오프라인 · 이 컴퓨터에 설치된 음성
+Music and sound effects	음악과 효과음
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	노래, 루프, 점프나 타격 같은 효과음. 빌더가 코드로 만들면 무료이며, 직접 고른 음악 AI(아무 웹 API, fal.ai 모델, 이 컴퓨터의 프로그램)도 쓸 수 있습니다.
+Made in code by the builder	빌더가 코드로 만듦
+free · simple synthesised sounds and melodies	무료 · 간단한 합성 소리와 멜로디
+My own voice AI	내 음성 AI
+My own music AI	내 음악 AI
+any web API, a model at fal.ai or a program on this computer	아무 웹 API, fal.ai 모델 또는 이 컴퓨터의 프로그램
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	자리 표시자: {prompt}(설명 또는 말할 내용), {kind}(music, effect, voice), {seconds}, {output}(프로그램: 소리를 저장할 곳).
+a voice line	대사 한 줄
+a sound	소리

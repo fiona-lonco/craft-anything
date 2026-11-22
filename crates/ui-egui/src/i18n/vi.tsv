@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	Làm mô hình 3D low-poly và kiểu 
 Drawing pixel art and sprite animations	Vẽ pixel art và hoạt ảnh sprite
 Packing and unpacking archives	Nén và giải nén tệp lưu trữ
 Looking…	Đang tìm…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Phiên bản mới sẽ thay thế phiên bản này: dự án, cài đặt và lối tắt của bạn vẫn giữ nguyên.
+Update Craft Anything	Cập nhật Craft Anything
+Couldn't restart after updating: {error}	Không khởi động lại được sau khi cập nhật: {error}
+An older copy of this version is on this computer	Máy này có một bản cũ của phiên bản này
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Thay nó bằng bản này? Khi đó lối tắt và ArtCraft Launcher sẽ mở phiên bản mới. Dự án và cài đặt vẫn giữ: chúng không nằm trong chương trình.
+Close the older copy first if it's open.	Hãy đóng bản cũ trước nếu nó đang mở.
+Replace it with this version	Thay bằng phiên bản này
+Replacing…	Đang thay…
+Leave it	Để nguyên
+The older copy now opens this version.	Bản cũ giờ sẽ mở phiên bản này.
+Voices	Giọng nói
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Lời thoại cho nhân vật, người dẫn chuyện và hướng dẫn, từ văn bản. Miễn phí với giọng của Windows, hoặc AI giọng nói của riêng bạn (API web bất kỳ, mô hình trên fal.ai hoặc chương trình trên máy này).
+Windows' own voices	Giọng của Windows
+free · offline · the voices installed on this computer	miễn phí · ngoại tuyến · các giọng đã cài trên máy này
+Music and sound effects	Nhạc và hiệu ứng âm thanh
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Bài hát, vòng lặp và hiệu ứng như nhảy, đánh. Miễn phí khi trình dựng làm bằng mã, hoặc AI âm nhạc của riêng bạn (API web bất kỳ, mô hình trên fal.ai hoặc chương trình trên máy này).
+Made in code by the builder	Trình dựng làm bằng mã
+free · simple synthesised sounds and melodies	miễn phí · âm thanh và giai điệu tổng hợp đơn giản
+My own voice AI	AI giọng nói của tôi
+My own music AI	AI âm nhạc của tôi
+any web API, a model at fal.ai or a program on this computer	API web bất kỳ, mô hình trên fal.ai hoặc chương trình trên máy này
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Chỗ giữ: {prompt} (mô tả, hoặc lời cần nói), {kind} (music, effect hoặc voice), {seconds} và {output} (với chương trình: nơi lưu âm thanh).
+a voice line	một câu thoại
+a sound	một âm thanh

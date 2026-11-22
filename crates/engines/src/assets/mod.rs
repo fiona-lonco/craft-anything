@@ -19,6 +19,51 @@ pub enum AssetKind {
     Image,
     Model3d,
     Video,
+    /// Music, a sound effect or a voice (this unofficial version).
+    Audio,
+}
+
+/// What a sound is for (this unofficial version).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Sound {
+    /// A song or a loop for a game's background.
+    Music,
+    /// A short effect: a jump, a hit, a click.
+    Effect,
+    /// Words spoken aloud from a text.
+    Voice,
+}
+
+impl Sound {
+    /// The word a template gets for `{kind}`, and the tools take.
+    pub fn word(self) -> &'static str {
+        match self {
+            Sound::Music => "music",
+            Sound::Effect => "effect",
+            Sound::Voice => "voice",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Sound> {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "music" | "song" => Some(Sound::Music),
+            "effect" | "sound" | "sfx" => Some(Sound::Effect),
+            "voice" | "speech" => Some(Sound::Voice),
+            _ => None,
+        }
+    }
+}
+
+/// The ending a sound file's first bytes show (WAV unless they say otherwise).
+pub fn audio_ext(bytes: &[u8]) -> &'static str {
+    match bytes {
+        [b'R', b'I', b'F', b'F', ..] => "wav",
+        [b'O', b'g', b'g', b'S', ..] => "ogg",
+        [b'f', b'L', b'a', b'C', ..] => "flac",
+        [b'I', b'D', b'3', ..] | [0xFF, 0xFB | 0xF3 | 0xF2, ..] => "mp3",
+        [_, _, _, _, b'f', b't', b'y', b'p', ..] => "m4a",
+        _ => "wav",
+    }
 }
 
 /// The id Settings uses for the person's own picture model ([`CustomModel`]).
@@ -447,6 +492,9 @@ pub enum AssetRequest<'a> {
     Model3d { model: &'a Model3d, prompt: &'a str, image_url: &'a str, textured: bool, faces: u32 },
     /// A video (MP4) from a description, or from a picture (a web address or a `data:` URI).
     Video { model: &'a VideoModel, prompt: &'a str, shape: Shape, image_url: Option<&'a str> },
+    /// Music, a sound effect, or a voice reading `prompt`, about `seconds` long (this unofficial
+    /// version). Set up like a video model: fal.ai, a web API or a program of the person's own.
+    Audio { model: &'a VideoModel, prompt: &'a str, sound: Sound, seconds: u32 },
 }
 
 impl AssetRequest<'_> {
@@ -455,6 +503,7 @@ impl AssetRequest<'_> {
             AssetRequest::Image { .. } => AssetKind::Image,
             AssetRequest::Model3d { .. } => AssetKind::Model3d,
             AssetRequest::Video { .. } => AssetKind::Video,
+            AssetRequest::Audio { .. } => AssetKind::Audio,
         }
     }
 
@@ -463,7 +512,7 @@ impl AssetRequest<'_> {
         match self {
             AssetRequest::Image { model, .. } => &model.provider,
             AssetRequest::Model3d { model, .. } => &model.provider,
-            AssetRequest::Video { model, .. } => &model.provider,
+            AssetRequest::Video { model, .. } | AssetRequest::Audio { model, .. } => &model.provider,
         }
     }
 
@@ -472,7 +521,7 @@ impl AssetRequest<'_> {
         match self {
             AssetRequest::Image { model, shape, .. } => model.cost(*shape),
             AssetRequest::Model3d { model, textured, .. } => model.cost(*textured),
-            AssetRequest::Video { model, .. } => model.usd_each,
+            AssetRequest::Video { model, .. } | AssetRequest::Audio { model, .. } => model.usd_each,
         }
     }
 }

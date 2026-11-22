@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	Low-Poly- und Voxel-3D-Modelle erstell
 Drawing pixel art and sprite animations	Pixel-Art und Sprite-Animationen zeichnen
 Packing and unpacking archives	Archive packen und entpacken
 Looking…	Wird gesucht…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Die neue Version tritt an die Stelle dieser: Deine Projekte, Einstellungen und Verknüpfungen bleiben.
+Update Craft Anything	Craft Anything aktualisieren
+Couldn't restart after updating: {error}	Neustart nach dem Update fehlgeschlagen: {error}
+An older copy of this version is on this computer	Eine ältere Kopie dieser Version ist auf diesem Computer
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Durch diese ersetzen? Dann öffnen ihre Verknüpfungen und ArtCraft Launcher die neue Version. Deine Projekte und Einstellungen bleiben: Sie sind nicht im Programm.
+Close the older copy first if it's open.	Schließe die ältere Kopie zuerst, falls sie offen ist.
+Replace it with this version	Durch diese Version ersetzen
+Replacing…	Wird ersetzt…
+Leave it	Belassen
+The older copy now opens this version.	Die ältere Kopie öffnet jetzt diese Version.
+Voices	Stimmen
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Gesprochene Sätze für Figuren, Erzähler und Führer, aus einem Text. Kostenlos mit den Windows-Stimmen oder mit deiner eigenen Stimmen-KI (jede Web-API, ein Modell bei fal.ai oder ein Programm auf diesem Computer).
+Windows' own voices	Windows-Stimmen
+free · offline · the voices installed on this computer	kostenlos · offline · die auf diesem Computer installierten Stimmen
+Music and sound effects	Musik und Soundeffekte
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Lieder, Loops und Effekte wie Sprünge und Treffer. Kostenlos, wenn der Builder sie im Code erzeugt, oder mit deiner eigenen Musik-KI (jede Web-API, ein Modell bei fal.ai oder ein Programm auf diesem Computer).
+Made in code by the builder	Vom Builder im Code erzeugt
+free · simple synthesised sounds and melodies	kostenlos · einfache synthetische Klänge und Melodien
+My own voice AI	Meine eigene Stimmen-KI
+My own music AI	Meine eigene Musik-KI
+any web API, a model at fal.ai or a program on this computer	jede Web-API, ein Modell bei fal.ai oder ein Programm auf diesem Computer
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Platzhalter: {prompt} (die Beschreibung oder die zu sprechenden Worte), {kind} (music, effect oder voice), {seconds} und {output} (für ein Programm: wo der Klang gespeichert wird).
+a voice line	ein gesprochener Satz
+a sound	ein Klang

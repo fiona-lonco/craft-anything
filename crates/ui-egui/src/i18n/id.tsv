@@ -1705,3 +1705,27 @@ Making low-poly and voxel-style 3D models	Membuat model 3D low-poly dan bergaya 
 Drawing pixel art and sprite animations	Menggambar pixel art dan animasi sprite
 Packing and unpacking archives	Mengemas dan membongkar arsip
 Looking…	Mencari…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Versi baru menggantikan versi ini: proyek, pengaturan, dan pintasanmu tetap ada.
+Update Craft Anything	Perbarui Craft Anything
+Couldn't restart after updating: {error}	Tidak bisa memulai ulang setelah memperbarui: {error}
+An older copy of this version is on this computer	Ada salinan lama versi ini di komputer ini
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Ganti dengan versi ini? Pintasannya dan ArtCraft Launcher lalu membuka versi baru. Proyek dan pengaturan tetap ada: tidak berada di dalam program.
+Close the older copy first if it's open.	Tutup dulu salinan lama jika sedang terbuka.
+Replace it with this version	Ganti dengan versi ini
+Replacing…	Mengganti…
+Leave it	Biarkan
+The older copy now opens this version.	Salinan lama kini membuka versi ini.
+Voices	Suara
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Dialog yang diucapkan untuk karakter, narator, dan pemandu, dari teks. Gratis dengan suara Windows, atau AI suaramu sendiri (API web apa saja, model di fal.ai, atau program di komputer ini).
+Windows' own voices	Suara Windows
+free · offline · the voices installed on this computer	gratis · luring · suara yang terpasang di komputer ini
+Music and sound effects	Musik dan efek suara
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Lagu, loop, dan efek seperti lompatan dan pukulan. Gratis jika pembangun membuatnya dengan kode, atau AI musikmu sendiri (API web apa saja, model di fal.ai, atau program di komputer ini).
+Made in code by the builder	Dibuat dengan kode oleh pembangun
+free · simple synthesised sounds and melodies	gratis · suara dan melodi sintetis sederhana
+My own voice AI	AI suaraku sendiri
+My own music AI	AI musikku sendiri
+any web API, a model at fal.ai or a program on this computer	API web apa saja, model di fal.ai, atau program di komputer ini
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Penanda: {prompt} (deskripsi, atau kata yang diucapkan), {kind} (music, effect, atau voice), {seconds} dan {output} (untuk program: tempat menyimpan suara).
+a voice line	satu dialog
+a sound	satu suara

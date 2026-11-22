@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	制作低多边形和体素风格的 3
 Drawing pixel art and sprite animations	绘制像素画和精灵动画
 Packing and unpacking archives	打包和解包压缩文件
 Looking…	正在查找…
+The new version takes this one's place: your projects, settings and shortcuts stay.	新版本会替换当前版本：你的项目、设置和快捷方式都会保留。
+Update Craft Anything	更新 Craft Anything
+Couldn't restart after updating: {error}	更新后无法重启：{error}
+An older copy of this version is on this computer	这台电脑上有此版本的旧副本
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	要用这个版本替换它吗？这样它的快捷方式和 ArtCraft Launcher 会打开新版本。项目和设置都会保留：它们不在程序里。
+Close the older copy first if it's open.	如果旧副本正在运行，请先关闭它。
+Replace it with this version	用此版本替换
+Replacing…	正在替换…
+Leave it	保留它
+The older copy now opens this version.	旧副本现在会打开此版本。
+Voices	语音
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	根据文字为角色、旁白和向导生成语音台词。使用 Windows 自带语音免费，或使用你自己的语音 AI（任意网页 API、fal.ai 上的模型或这台电脑上的程序）。
+Windows' own voices	Windows 自带语音
+free · offline · the voices installed on this computer	免费 · 离线 · 这台电脑上安装的语音
+Music and sound effects	音乐和音效
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	歌曲、循环音乐以及跳跃、击打等音效。由构建器用代码制作则免费，或使用你自己的音乐 AI（任意网页 API、fal.ai 上的模型或这台电脑上的程序）。
+Made in code by the builder	由构建器用代码制作
+free · simple synthesised sounds and melodies	免费 · 简单的合成音效和旋律
+My own voice AI	我自己的语音 AI
+My own music AI	我自己的音乐 AI
+any web API, a model at fal.ai or a program on this computer	任意网页 API、fal.ai 上的模型或这台电脑上的程序
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	占位符：{prompt}（描述，或要说的话）、{kind}（music、effect 或 voice）、{seconds} 和 {output}（程序：声音保存位置）。
+a voice line	一句台词
+a sound	一个声音

@@ -38,6 +38,10 @@ pub struct Updates {
     quiet: bool,
     /// The look at start was made (once a start).
     looked_at_start: bool,
+    /// This unofficial version's own update was asked for: the app runs setup_update_install.
+    pub own_install_requested: bool,
+    /// That update is downloading.
+    pub own_installing: bool,
 }
 impl Updates {
     /// Read the previous update result when the first desktop frame can show it.
@@ -190,21 +194,38 @@ impl Updates {
                     if !safe_to_install && self.release.is_some() {
                         ui.label(tr("Save your work and stop running tasks before installing an update."));
                     }
-                    if self.release.is_some() && !self.installable {
+                    if self.release.is_some() && !self.installable && !cfg!(windows) {
                         ui.label(tr("Use Releases or your package manager to update this installation."));
+                    }
+                    // This unofficial version isn't signed, so the official updater won't install
+                    // it: it updates itself in place, keeping projects and settings.
+                    let own = self.release.is_some() && !self.installable && cfg!(windows);
+                    if own {
+                        ui.label(tr("The new version takes this one's place: your projects, settings and shortcuts stay."));
+                    }
+                    if self.own_installing {
+                        ui.label(tr("Downloading and verifying the update…"));
                     }
                     ui.horizontal(|ui| {
                         if let Some(release) = &self.release {
                             ui.hyperlink_to(tr("Releases"), &release.html_url);
                             let ready = safe_to_install && self.installable && self.worker.is_none() && self.restart.is_none();
-                            install = ui.add(Button::new(ButtonKind::Primary, "Update and restart").enabled(ready)).clicked();
+                            if own {
+                                let ready = safe_to_install && self.worker.is_none() && !self.own_installing;
+                                if ui.add(Button::new(ButtonKind::Primary, "Update and restart").enabled(ready)).clicked() {
+                                    self.own_install_requested = true;
+                                    self.own_installing = true;
+                                }
+                            } else {
+                                install = ui.add(Button::new(ButtonKind::Primary, "Update and restart").enabled(ready)).clicked();
+                            }
                         } else {
                             ui.hyperlink_to(tr("Releases"), APP.releases_url());
                         }
                         again = ui.add(Button::new(ButtonKind::Secondary, "Check again").enabled(self.worker.is_none() && !self.installing)).clicked();
                     });
                 });
-            self.open = open || self.installing;
+            self.open = open || self.installing || self.own_installing;
             if install && let Some(release) = self.release.clone() {
                 self.install(ctx, release);
             }
@@ -252,6 +273,11 @@ impl Updates {
             eprintln!("Couldn't restart after updating: {error}");
         }
     }
+}
+
+/// This unofficial version: remove what its last self-update left beside the program.
+pub fn clean_after_own_update() {
+    craft_anything_engines::mod_update::clean_after_update();
 }
 
 /// Runs the Windows installation helper before opening a normal application window.

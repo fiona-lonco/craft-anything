@@ -1709,3 +1709,27 @@ Making low-poly and voxel-style 3D models	Low-poly ja vokselistiilis 3D-mudelite
 Drawing pixel art and sprite animations	Pikslikunsti ja spraitanimatsioonide joonistamine
 Packing and unpacking archives	Arhiivide pakkimine ja lahtipakkimine
 Looking…	Otsimine…
+The new version takes this one's place: your projects, settings and shortcuts stay.	Uus versioon võtab selle koha: sinu projektid, seaded ja otseteed jäävad.
+Update Craft Anything	Uuenda Craft Anythingut
+Couldn't restart after updating: {error}	Pärast uuendamist ei õnnestunud taaskäivitada: {error}
+An older copy of this version is on this computer	Selles arvutis on selle versiooni vanem koopia
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	Kas asendada see selle versiooniga? Siis avavad selle otseteed ja ArtCraft Launcher uue versiooni. Projektid ja seaded jäävad: need pole programmi sees.
+Close the older copy first if it's open.	Sulge enne vanem koopia, kui see on avatud.
+Replace it with this version	Asenda selle versiooniga
+Replacing…	Asendamine…
+Leave it	Jäta alles
+The older copy now opens this version.	Vanem koopia avab nüüd selle versiooni.
+Voices	Hääled
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	Räägitud repliigid tegelastele, jutustajatele ja juhendajatele tekstist. Tasuta Windowsi häältega või sinu enda hääle-AI-ga (mis tahes veebi-API, mudel fal.ai-s või programm selles arvutis).
+Windows' own voices	Windowsi hääled
+free · offline · the voices installed on this computer	tasuta · võrguta · selles arvutis paigaldatud hääled
+Music and sound effects	Muusika ja heliefektid
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	Lood, tsüklid ja efektid nagu hüpped ja löögid. Tasuta, kui ehitaja teeb need koodiga, või sinu enda muusika-AI-ga (mis tahes veebi-API, mudel fal.ai-s või programm selles arvutis).
+Made in code by the builder	Ehitaja teeb koodiga
+free · simple synthesised sounds and melodies	tasuta · lihtsad sünteesitud helid ja meloodiad
+My own voice AI	Minu oma hääle-AI
+My own music AI	Minu oma muusika-AI
+any web API, a model at fal.ai or a program on this computer	mis tahes veebi-API, mudel fal.ai-s või programm selles arvutis
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Kohatäited: {prompt} (kirjeldus või öeldavad sõnad), {kind} (music, effect või voice), {seconds} ja {output} (programmile: kuhu heli salvestada).
+a voice line	hääle repliik
+a sound	heli

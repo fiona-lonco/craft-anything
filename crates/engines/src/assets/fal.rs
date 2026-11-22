@@ -113,6 +113,13 @@ impl AssetProvider for Fal {
                 let url = video_url(&v).ok_or_else(|| unexpected("video", &v))?;
                 Ok(Generated { bytes: download(&url)?, url, cost_usd: req.listed_cost() })
             }
+            // Sound models at fal.ai name their inputs differently: the usual names are all sent.
+            AssetRequest::Audio { model, prompt, seconds, .. } => {
+                let body = json!({"prompt": prompt, "text": prompt, "duration": seconds, "seconds_total": seconds});
+                let v = self.post(key, &model.endpoint, &body, VIDEO_WAIT)?;
+                let url = audio_url(&v).ok_or_else(|| unexpected("sound", &v))?;
+                Ok(Generated { bytes: download(&url)?, url, cost_usd: req.listed_cost() })
+            }
         }
     }
 }
@@ -182,6 +189,16 @@ fn image_url(v: &Value) -> Option<String> {
 /// A video model answers with `video` (most) or a list of `videos`.
 fn video_url(v: &Value) -> Option<String> {
     v.pointer("/video/url").or_else(|| v.pointer("/videos/0/url")).and_then(Value::as_str).filter(|u| !u.is_empty()).map(str::to_string)
+}
+
+/// A sound model answers with `audio`, `audio_file` or `audio_url` (an object with a `url`, or the
+/// address itself).
+fn audio_url(v: &Value) -> Option<String> {
+    ["/audio/url", "/audio_file/url", "/audio_url/url", "/audio_url", "/audio", "/output/url"]
+        .iter()
+        .find_map(|p| v.pointer(p).and_then(Value::as_str))
+        .filter(|u| !u.is_empty())
+        .map(str::to_string)
 }
 
 /// The GLB: Tripo lists it under `model_urls`; its main `model_mesh` can be an FBX instead.

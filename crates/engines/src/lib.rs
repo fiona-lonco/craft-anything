@@ -9,6 +9,7 @@ pub mod adb;
 pub mod assets;
 pub mod cdp;
 pub mod cutter;
+pub mod desktop;
 pub mod frida;
 pub mod game;
 pub mod gdb;
@@ -19,6 +20,7 @@ pub mod jadx;
 #[cfg(test)]
 mod known_roots_tests;
 pub mod mcp_client;
+pub mod mod_update;
 pub mod official;
 pub mod rizin;
 pub mod table;

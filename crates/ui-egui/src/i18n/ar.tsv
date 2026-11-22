@@ -1707,3 +1707,27 @@ Making low-poly and voxel-style 3D models	صنع نماذج ثلاثية الأ�
 Drawing pixel art and sprite animations	رسم فن البكسل ورسوم الشخصيات المتحركة
 Packing and unpacking archives	ضغط الأرشيفات وفكّها
 Looking…	جارٍ البحث…
+The new version takes this one's place: your projects, settings and shortcuts stay.	الإصدار الجديد يحل محل هذا: تبقى مشاريعك وإعداداتك واختصاراتك.
+Update Craft Anything	تحديث Craft Anything
+Couldn't restart after updating: {error}	تعذّرت إعادة التشغيل بعد التحديث: {error}
+An older copy of this version is on this computer	توجد نسخة أقدم من هذا الإصدار على هذا الكمبيوتر
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	هل تستبدلها بهذه؟ عندها تفتح اختصاراتها وArtCraft Launcher الإصدار الجديد. تبقى مشاريعك وإعداداتك: فهي ليست داخل البرنامج.
+Close the older copy first if it's open.	أغلق النسخة الأقدم أولًا إن كانت مفتوحة.
+Replace it with this version	استبدالها بهذا الإصدار
+Replacing…	جارٍ الاستبدال…
+Leave it	اتركها
+The older copy now opens this version.	النسخة الأقدم تفتح الآن هذا الإصدار.
+Voices	الأصوات
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	عبارات منطوقة للشخصيات والرواة والمرشدين من نص. مجانًا بأصوات Windows، أو بذكاء اصطناعي صوتي خاص بك (أي واجهة ويب، أو نموذج على fal.ai، أو برنامج على هذا الكمبيوتر).
+Windows' own voices	أصوات Windows
+free · offline · the voices installed on this computer	مجاني · دون إنترنت · الأصوات المثبتة على هذا الكمبيوتر
+Music and sound effects	الموسيقى والمؤثرات الصوتية
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	أغانٍ وحلقات ومؤثرات مثل القفز والضرب. مجانًا عندما يصنعها البنّاء بالكود، أو بذكاء اصطناعي موسيقي خاص بك (أي واجهة ويب، أو نموذج على fal.ai، أو برنامج على هذا الكمبيوتر).
+Made in code by the builder	يصنعها البنّاء بالكود
+free · simple synthesised sounds and melodies	مجاني · أصوات وألحان مركّبة بسيطة
+My own voice AI	ذكائي الاصطناعي الصوتي
+My own music AI	ذكائي الاصطناعي الموسيقي
+any web API, a model at fal.ai or a program on this computer	أي واجهة ويب، أو نموذج على fal.ai، أو برنامج على هذا الكمبيوتر
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	العناصر النائبة: {prompt} (الوصف، أو الكلمات المنطوقة)، {kind} (music أو effect أو voice)، {seconds} و{output} (للبرنامج: مكان حفظ الصوت).
+a voice line	عبارة صوتية
+a sound	صوت

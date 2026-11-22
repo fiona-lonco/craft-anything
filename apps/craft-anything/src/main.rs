@@ -71,6 +71,8 @@ fn main() -> eframe::Result {
     // desktop.log beside the settings, so a start that shows nothing leaves a trace.
     log_to_file();
     log::info!("starting {} (pid {})", env!("CARGO_PKG_VERSION"), std::process::id());
+    // This unofficial version: the program its last update set aside isn't running any more.
+    craft_anything_ui_egui::updates::clean_after_own_update();
     // A driver that crashes natively leaves nothing behind but this mark (#74): the start after it
     // draws another way (on Windows, the next renderer, which is kept once it works).
     let config = craft_anything_engine::settings::config_dir();

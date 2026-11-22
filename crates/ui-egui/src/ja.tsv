@@ -1707,3 +1707,27 @@ Making low-poly and voxel-style 3D models	ローポリやボクセル風の 3D �
 Drawing pixel art and sprite animations	ピクセルアートとスプライトアニメーションを描く
 Packing and unpacking archives	アーカイブの圧縮と展開
 Looking…	探しています…
+The new version takes this one's place: your projects, settings and shortcuts stay.	新しいバージョンがこのバージョンと置き換わります。プロジェクト、設定、ショートカットはそのまま残ります。
+Update Craft Anything	Craft Anything を更新
+Couldn't restart after updating: {error}	更新後に再起動できませんでした：{error}
+An older copy of this version is on this computer	このバージョンの古いコピーがこのコンピューターにあります
+Replace it with this one? Its shortcuts and ArtCraft Launcher then open the new version. Your projects and settings stay: they aren't inside the program.	このバージョンで置き換えますか？ショートカットと ArtCraft Launcher が新しいバージョンを開くようになります。プロジェクトと設定は残ります。プログラムの中にはありません。
+Close the older copy first if it's open.	古いコピーが開いていたら先に閉じてください。
+Replace it with this version	このバージョンで置き換える
+Replacing…	置き換え中…
+Leave it	そのままにする
+The older copy now opens this version.	古いコピーはこのバージョンを開くようになりました。
+Voices	音声
+Spoken lines for characters, narrators and guides, from a text. Free with Windows' own voices, or your own voice AI (any web API, a model at fal.ai or a program on this computer).	テキストから、キャラクター・ナレーター・ガイドの台詞を読み上げます。Windows の音声なら無料、または自分の音声 AI（任意の Web API、fal.ai のモデル、このコンピューターのプログラム）。
+Windows' own voices	Windows の音声
+free · offline · the voices installed on this computer	無料 · オフライン · このコンピューターにインストールされた音声
+Music and sound effects	音楽と効果音
+Songs, loops and effects like jumps and hits. Free when the builder makes them in code, or with your own music AI (any web API, a model at fal.ai or a program on this computer).	曲、ループ、ジャンプや打撃などの効果音。ビルダーがコードで作れば無料、または自分の音楽 AI（任意の Web API、fal.ai のモデル、このコンピューターのプログラム）。
+Made in code by the builder	ビルダーがコードで作る
+free · simple synthesised sounds and melodies	無料 · シンプルな合成音とメロディー
+My own voice AI	自分の音声 AI
+My own music AI	自分の音楽 AI
+any web API, a model at fal.ai or a program on this computer	任意の Web API、fal.ai のモデル、またはこのコンピューターのプログラム
+Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	プレースホルダー：{prompt}（説明、または読み上げる言葉）、{kind}（music、effect、voice）、{seconds}、{output}（プログラムの場合：音を保存する場所）。
+a voice line	台詞
+a sound	音

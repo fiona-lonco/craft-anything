@@ -516,17 +516,7 @@ const CLAUDE_SETUP_PAGE: &str = "https://docs.claude.com/en/docs/claude-code/set
 /// Open a console window running `command`, so the person sees it and can answer it (Windows).
 /// False when there's no console to open here.
 fn open_console(title: &str, command: &str, powershell: bool) -> bool {
-    if !cfg!(windows) {
-        return false;
-    }
-    // `start` opens the console and returns at once, so this doesn't wait for it.
-    let mut args = vec!["/c", "start", title];
-    if powershell {
-        args.extend(["powershell", "-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command]);
-    } else {
-        args.extend(["cmd", "/k", command]);
-    }
-    craft_anything_platform::Process::new("cmd").args(args).timeout(std::time::Duration::from_secs(20)).label("cmd").run().is_ok()
+    craft_anything_engines::desktop::open_console(title, command, powershell)
 }
 
 /// Connecting a Claude account, step by step (this unofficial version): install Claude Code,
