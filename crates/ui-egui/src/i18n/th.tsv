@@ -1604,3 +1604,48 @@ Choose a model	เลือกโมเดล
 
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+AI spending limit per project	วงเงินค่า AI ต่อโปรเจกต์
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	จำนวนเงินที่บิลด์ของโปรเจกต์เรียกเก็บจากคีย์ API ของ AI ได้ ก่อนจะหยุดและถามคุณ 0 คือไม่จำกัด การสมัครสมาชิกและโมเดลในคอมพิวเตอร์ของคุณไม่มีค่าใช้จ่ายที่นี่
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	ไม่มีวงเงิน: บิลด์ที่ยาวด้วยคีย์ API แบบจ่ายตามการใช้งานอาจเสียเงินมากก่อนที่คุณจะรู้ตัว
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	เมื่อเปิดโหมดอัตโนมัติ AI จะรันคำสั่งและแก้ไขไฟล์ในคอมพิวเตอร์นี้โดยไม่ถามคุณทุกครั้ง เปิดเฉพาะเมื่อคุณไว้ใจโปรเจกต์และมีข้อมูลสำรอง
+Turn on Auto mode	เปิดโหมดอัตโนมัติ
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	นี่คือเวอร์ชันที่ Fiona & Lonco Developer ดัดแปลง ไม่ใช่เวอร์ชันทางการ เลือกสั้น ๆ ไม่กี่อย่าง เปลี่ยนภายหลังได้ในการตั้งค่า
+Let the AI act without asking me (Auto mode)	ให้ AI ทำงานโดยไม่ต้องถามฉัน (โหมดอัตโนมัติ)
+Recommended: the AI asks you before it runs anything on this computer.	แนะนำ: AI จะถามคุณก่อนรันสิ่งใดในคอมพิวเตอร์นี้
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org) ฟรี ไม่ต้องมีบัญชี
+Python program	โปรแกรม Python
+Install Python	ติดตั้ง Python
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	ดาวน์โหลดตัวติดตั้งจาก python.org ติ๊ก "Add python.exe to PATH" แล้วรัน จากนั้นกลับมาที่นี่
+3D models	โมเดล 3D
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	วัตถุและตัวละครสำหรับเกม 3D เป็นไฟล์ GLB เลือกโมเดลในตัวของ fal.ai หรือของคุณเอง: เว็บ API ใดก็ได้ที่สร้างโมเดล 3D หรือโปรแกรมในคอมพิวเตอร์นี้
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · ประมาณ {price} ต่อโมเดล · ต้องใช้คีย์ fal.ai ของคุณ
+My own 3D model	โมเดล 3D ของฉันเอง
+any web API, another fal.ai model or a program on this computer	เว็บ API ใดก็ได้ โมเดลอื่นของ fal.ai หรือโปรแกรมในคอมพิวเตอร์นี้
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	ถ้า API ของคุณสร้างโมเดลจากข้อความได้ ให้ไม่ต้องใส่ {image_url} แล้วจะไม่สร้างภาพก่อน ถ้าใส่ {image_url} จะสร้างภาพด้วยโมเดลภาพของคุณแล้วส่งไปให้
+a model	หนึ่งโมเดล
+Installing {name}	กำลังติดตั้ง {name}
+Windows may ask for permission. This takes a minute or two.	Windows อาจขออนุญาต ใช้เวลาหนึ่งถึงสองนาที
+winget isn't on this computer.	ไม่มี winget ในคอมพิวเตอร์นี้
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	ติดตั้งให้คุณด้วย winget ตัวติดตั้งของ Windows เอง Windows อาจขออนุญาต
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	เครื่องมือจะติดตั้งและค้นหาให้เอง: ไม่ต้องตั้งค่าอะไรที่นี่ เฉพาะเมื่อใช้ของที่ติดตั้งเองเท่านั้นจึงเปิดตัวเลือกขั้นสูง
+Connect your Claude account	เชื่อมต่อบัญชี Claude ของคุณ
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	เมื่อมีการสมัคร Claude (Pro หรือ Max) บิลด์จะใช้แพ็กเกจของคุณแทนการจ่ายตามการใช้งาน สามขั้นตอน:
+Install Claude Code	ติดตั้ง Claude Code
+A window opens with Anthropic's own installer. Close it when it says it's done.	หน้าต่างจะเปิดพร้อมตัวติดตั้งทางการของ Anthropic ปิดเมื่อขึ้นว่าเสร็จแล้ว
+Sign in with your Claude account	ลงชื่อเข้าใช้ด้วยบัญชี Claude ของคุณ
+Sign in to Claude	ลงชื่อเข้าใช้ Claude
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	หน้าต่างจะเปิดแล้วตามด้วยเบราว์เซอร์: ลงชื่อเข้าใช้ที่นั่นด้วยบัญชี Claude ของคุณ Craft Anything ไม่เคยเห็นรหัสผ่านของคุณ
+Look for it and use it	ค้นหาแล้วใช้งาน
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	คอมพิวเตอร์นี้ตั้งค่า ANTHROPIC_API_KEY ไว้: Claude Code จะเรียกเก็บตามการใช้งานจากคีย์ API นี้แทนการใช้การสมัครของคุณ ลบตัวแปรสภาพแวดล้อมนั้นแล้วเริ่ม Craft Anything ใหม่เพื่อบิลด์ด้วยแพ็กเกจของคุณ
+Try it in a safe sandbox	ลองในแซนด์บ็อกซ์ที่ปลอดภัย
+Runs it in a throwaway Windows, cut off from your files and the internet.	รันใน Windows แบบใช้แล้วทิ้ง แยกจากไฟล์ของคุณและอินเทอร์เน็ต
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	โหมดปลอดภัย: หากต้องการลองบิลด์โดยแยกจากไฟล์ของคุณ ให้เปิด "Windows Sandbox" ในฟีเจอร์ของ Windows (Windows Pro) แล้วรีสตาร์ต
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	กำลังเริ่ม Windows Sandbox: บิลด์จะเปิดในนั้น แยกจากไฟล์ของคุณและอินเทอร์เน็ต เมื่อปิดทุกอย่างข้างในจะถูกลบ
+Windows Sandbox didn't start: {error}	Windows Sandbox ไม่เริ่มทำงาน: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	โมเดล 3D ฟรี: AI สร้างด้วย Blender แทนการจ่ายเงินซื้อโมเดลที่สร้างขึ้น
+Ready: {path}	พร้อมแล้ว: {path}
+Install Blender	ติดตั้ง Blender
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	คีย์ API จ่ายตามการใช้งาน: ทุกบิลด์เรียกเก็บจากบัญชีนั้น บิลด์จะหยุดเมื่อโปรเจกต์ถึง {limit} (การตั้งค่า → บิลด์ → วงเงินค่า AI ต่อโปรเจกต์)
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	คีย์ API จ่ายตามการใช้งาน: ทุกบิลด์เรียกเก็บจากบัญชีนั้น ตอนนี้ไม่มีวงเงิน (การตั้งค่า → บิลด์)
+Look for Claude Code again	ค้นหา Claude Code อีกครั้ง

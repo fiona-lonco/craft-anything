@@ -1590,3 +1590,60 @@ ArtCraft Launcher isn't on this computer.	ArtCraft Launcher غير موجود ع
 The Go toolchain (go.dev). Free, no account needed.	أدوات Go (go.dev). مجانية ولا تحتاج إلى حساب.
 Install Go	تثبيت Go
 Download the installer from go.dev and run it, then come back here.	نزّل المثبّت من go.dev وشغّله، ثم عد إلى هنا.
+AI spending limit per project	حد إنفاق الذكاء الاصطناعي لكل مشروع
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	المبلغ الذي يمكن لعمليات بناء المشروع أن تحمّله على مفتاح API للذكاء الاصطناعي قبل أن تتوقف وتسألك. القيمة 0 تلغي الحد. الاشتراكات والنماذج على جهازك لا تكلف شيئًا هنا.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	لا يوجد حد للإنفاق: عملية بناء طويلة بمفتاح API مدفوع حسب الاستخدام قد تكلف كثيرًا قبل أن تلاحظ.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	عند تشغيل الوضع التلقائي، يشغّل الذكاء الاصطناعي الأوامر ويغيّر الملفات على هذا الجهاز دون أن يسألك كل مرة. شغّله فقط إذا كنت تثق بالمشروع ولديك نسخ احتياطية.
+Turn on Auto mode	تشغيل الوضع التلقائي
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	هذه نسخة معدّلة من Fiona & Lonco Developer، وليست النسخة الرسمية. بعض الاختيارات السريعة؛ يمكنك تغييرها لاحقًا من الإعدادات.
+Let the AI act without asking me (Auto mode)	دع الذكاء الاصطناعي يعمل دون أن يسألني (الوضع التلقائي)
+Recommended: the AI asks you before it runs anything on this computer.	موصى به: يسألك الذكاء الاصطناعي قبل تشغيل أي شيء على هذا الجهاز.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). مجاني، دون حساب.
+Python program	برنامج Python
+Install Python	تثبيت Python
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	نزّل المثبّت من python.org، وفعّل "Add python.exe to PATH" وشغّله، ثم عد إلى هنا.
+3D models	نماذج ثلاثية الأبعاد
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	أشياء وشخصيات للألعاب ثلاثية الأبعاد بصيغة GLB. اختر النموذج المدمج من fal.ai أو نموذجك: أي واجهة API على الويب تصنع نماذج ثلاثية الأبعاد، أو برنامجًا على هذا الجهاز.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · نحو {price} للنموذج · يحتاج مفتاح fal.ai الخاص بك
+My own 3D model	نموذجي الخاص ثلاثي الأبعاد
+any web API, another fal.ai model or a program on this computer	أي واجهة API على الويب، أو نموذج آخر من fal.ai، أو برنامج على هذا الجهاز
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	إذا كانت واجهتك تصنع النموذج من الكلمات، فلا تضع {image_url} ولن تُصنع صورة أولًا. مع {image_url} تُصنع صورة بنموذج الصور الخاص بك وتُرسل إليها.
+a model	نموذج
+Installing {name}	جارٍ تثبيت {name}
+Windows may ask for permission. This takes a minute or two.	قد يطلب Windows الإذن. يستغرق ذلك دقيقة أو دقيقتين.
+winget isn't on this computer.	winget غير موجود على هذا الجهاز.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	يُثبَّت لك باستخدام winget، مثبّت Windows نفسه. قد يطلب Windows الإذن.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	تُثبَّت الأدوات ويُعثر عليها تلقائيًا: لا حاجة لضبط أي شيء هنا. افتح الخيارات المتقدمة فقط لتثبيت خاص بك.
+Connect your Claude account	اربط حساب Claude الخاص بك
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	مع اشتراك Claude (Pro أو Max)، تستخدم عمليات البناء خطتك بدلًا من الدفع حسب الاستخدام. ثلاث خطوات:
+Install Claude Code	تثبيت Claude Code
+A window opens with Anthropic's own installer. Close it when it says it's done.	تُفتح نافذة بالمثبّت الرسمي من Anthropic. أغلقها عندما تقول إنها انتهت.
+Sign in with your Claude account	سجّل الدخول بحساب Claude الخاص بك
+Sign in to Claude	تسجيل الدخول إلى Claude
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	تُفتح نافذة ثم متصفحك: سجّل الدخول هناك بحساب Claude الخاص بك. لا يرى Craft Anything كلمة مرورك أبدًا.
+Look for it and use it	ابحث عنه واستخدمه
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	ANTHROPIC_API_KEY مضبوط على هذا الجهاز: يحاسب Claude Code مفتاح API هذا حسب الاستخدام بدلًا من اشتراكك. احذف متغير البيئة هذا وأعد تشغيل Craft Anything لتبني بخطتك.
+Try it in a safe sandbox	جرّبه في بيئة معزولة آمنة
+Runs it in a throwaway Windows, cut off from your files and the internet.	يشغّله في نسخة Windows مؤقتة، معزولة عن ملفاتك والإنترنت.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	الوضع الآمن: لتجربة عمليات البناء معزولة عن ملفاتك، فعّل "Windows Sandbox" من ميزات Windows (Windows Pro) ثم أعد التشغيل.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	يجري تشغيل Windows Sandbox: يُفتح البناء هناك معزولًا عن ملفاتك والإنترنت. إغلاقه يحذف كل ما فيه.
+Windows Sandbox didn't start: {error}	لم يبدأ Windows Sandbox: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	نماذج ثلاثية الأبعاد مجانية: يصنعها الذكاء الاصطناعي باستخدام Blender بدلًا من الدفع مقابل نماذج مولّدة.
+Ready: {path}	جاهز: {path}
+Install Blender	تثبيت Blender
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	مفتاح API يُدفع حسب الاستخدام: كل عملية بناء تُحمَّل على ذلك الحساب. تتوقف عمليات البناء عندما يبلغ المشروع {limit} (الإعدادات ← عمليات البناء ← حد إنفاق الذكاء الاصطناعي لكل مشروع).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	مفتاح API يُدفع حسب الاستخدام: كل عملية بناء تُحمَّل على ذلك الحساب. لا يوجد حد للإنفاق الآن (الإعدادات ← عمليات البناء).
+About	حول
+Choose a model	اختر نموذجًا
+Copy the version	نسخ الإصدار
+Couldn't save your settings.	تعذّر حفظ إعداداتك.
+Default (its own settings)	الافتراضي (إعداداته الخاصة)
+Forget a website sign-in	نسيان تسجيل الدخول إلى موقع
+Sign in to a website	تسجيل الدخول إلى موقع
+Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	تكبير النص أو تصغيره: Ctrl/⌘ + و Ctrl/⌘ −. و Ctrl/⌘ 0 يعيده.
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+This applies once you choose something to recreate above.	ينطبق هذا بعد أن تختار ما تريد إعادة إنشائه في الأعلى.
+This server lists several chat models. Choose one:	يعرض هذا الخادم عدة نماذج للمحادثة. اختر واحدًا:
+To answer one, write your answer in the message box at the bottom and send it.	للإجابة عن أحدها، اكتب إجابتك في مربع الرسائل في الأسفل وأرسلها.
+Look for Claude Code again	ابحث عن Claude Code مرة أخرى

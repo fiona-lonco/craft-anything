@@ -1604,3 +1604,48 @@ Choose a model	Bir model seçin
 
 # Saved-builder notice: reviewed by native Turkish speaker @MacallanTheRoot.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak.
+AI spending limit per project	Proje başına yapay zekâ harcama sınırı
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	Bir projenin derlemelerinin, durup size sormadan önce bir yapay zekâ API anahtarına yansıtabileceği tutar. 0 sınırı kapatır. Abonelikler ve bilgisayarınızdaki modeller burada para tutmaz.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	Harcama sınırı yok: kullandıkça öde API anahtarıyla uzun bir derleme, siz fark etmeden çok tutabilir.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	Otomatik mod açıkken yapay zekâ bu bilgisayarda size her seferinde sormadan komut çalıştırır ve dosyaları değiştirir. Yalnızca projeye güveniyorsanız ve yedekleriniz varsa açın.
+Turn on Auto mode	Otomatik modu aç
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	Bu, Fiona & Lonco Developer tarafından değiştirilmiş bir sürümdür, resmî sürüm değildir. Birkaç hızlı seçim; bunları daha sonra Ayarlar'dan değiştirebilirsiniz.
+Let the AI act without asking me (Auto mode)	Yapay zekânın bana sormadan çalışmasına izin ver (otomatik mod)
+Recommended: the AI asks you before it runs anything on this computer.	Önerilen: Yapay zekâ bu bilgisayarda bir şey çalıştırmadan önce size sorar.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). Ücretsiz, hesap gerekmez.
+Python program	Python programı
+Install Python	Python'u yükle
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	Yükleyiciyi python.org'dan indirin, "Add python.exe to PATH" kutusunu işaretleyip çalıştırın, sonra buraya dönün.
+3D models	3B modeller
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	3B oyunlar için nesneler ve karakterler, GLB dosyası olarak. fal.ai'nin yerleşik modelini veya kendi modelinizi seçin: 3B model yapan herhangi bir web API'si ya da bu bilgisayardaki bir program.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · model başına yaklaşık {price} · fal.ai anahtarınız gerekir
+My own 3D model	Kendi 3B modelim
+any web API, another fal.ai model or a program on this computer	herhangi bir web API'si, başka bir fal.ai modeli veya bu bilgisayardaki bir program
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	API'niz modeli sözcüklerden yapıyorsa {image_url} yazmayın, önce görsel yapılmaz. {image_url} ile görsel modelinizle bir görsel yapılır ve ona gönderilir.
+a model	bir model
+Installing {name}	{name} yükleniyor
+Windows may ask for permission. This takes a minute or two.	Windows izin isteyebilir. Bu bir iki dakika sürer.
+winget isn't on this computer.	Bu bilgisayarda winget yok.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	Windows'un kendi yükleyicisi winget ile sizin için yüklenir. Windows izin isteyebilir.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	Araçlar sizin için yüklenir ve bulunur: burada bir şey ayarlamanız gerekmez. Yalnızca kendi kurulumunuz için gelişmiş seçenekleri açın.
+Connect your Claude account	Claude hesabınızı bağlayın
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	Bir Claude aboneliğiyle (Pro veya Max) derlemeler kullandıkça ödemek yerine planınızı kullanır. Üç adım:
+Install Claude Code	Claude Code'u yükle
+A window opens with Anthropic's own installer. Close it when it says it's done.	Anthropic'in resmî yükleyicisiyle bir pencere açılır. Bittiğini söylediğinde kapatın.
+Sign in with your Claude account	Claude hesabınızla oturum açın
+Sign in to Claude	Claude'da oturum aç
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	Bir pencere, ardından tarayıcınız açılır: orada Claude hesabınızla oturum açın. Craft Anything parolanızı asla görmez.
+Look for it and use it	Bul ve kullan
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	Bu bilgisayarda ANTHROPIC_API_KEY ayarlı: Claude Code aboneliğiniz yerine bu API anahtarından kullandıkça ücret alır. Planınızla derlemek için bu ortam değişkenini kaldırıp Craft Anything'i yeniden başlatın.
+Try it in a safe sandbox	Güvenli bir sanal alanda dene
+Runs it in a throwaway Windows, cut off from your files and the internet.	Dosyalarınızdan ve internetten ayrılmış, kullanıp atılan bir Windows'ta çalıştırır.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	Güvenli mod: derlemeleri dosyalarınızdan ayrı denemek için Windows özelliklerinde "Windows Korumalı Alanı"nı (Windows Sandbox) açın (Windows Pro), sonra yeniden başlatın.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Windows Korumalı Alanı başlıyor: derleme orada, dosyalarınızdan ve internetten ayrı açılır. Kapatınca içindeki her şey silinir.
+Windows Sandbox didn't start: {error}	Windows Korumalı Alanı başlamadı: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	Ücretsiz 3B modeller: yapay zekâ, üretilmiş modellere para ödemek yerine onları Blender ile yapar.
+Ready: {path}	Hazır: {path}
+Install Blender	Blender'ı yükle
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API anahtarı kullandıkça ödenir: her derleme o hesaba yansıtılır. Bir proje {limit} tutarına ulaşınca derlemeler durur (Ayarlar → Derlemeler → Proje başına yapay zekâ harcama sınırı).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API anahtarı kullandıkça ödenir: her derleme o hesaba yansıtılır. Şu anda harcama sınırı yok (Ayarlar → Derlemeler).
+Look for Claude Code again	Claude Code'u yeniden ara

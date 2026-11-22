@@ -1599,3 +1599,51 @@ Choose a model	モデルを選ぶ
 
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+AI spending limit per project	プロジェクトごとの AI 利用上限
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	プロジェクトのビルドが AI の API キーに請求できる金額で、これに達すると止まってあなたに確認します。0 で上限なし。サブスクリプションとこのコンピューター上のモデルはここでは費用がかかりません。
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	利用上限なし：従量課金の API キーで長いビルドをすると、気づく前に高額になることがあります。
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	自動モードがオンだと、AI は毎回確認せずにこのコンピューターでコマンドを実行し、ファイルを変更します。プロジェクトを信頼でき、バックアップがある場合だけオンにしてください。
+Turn on Auto mode	自動モードをオンにする
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	これは Fiona & Lonco Developer による改変版で、公式版ではありません。いくつか簡単に選んでください。あとで設定から変更できます。
+Let the AI act without asking me (Auto mode)	確認なしで AI に操作させる（自動モード）
+Recommended: the AI asks you before it runs anything on this computer.	おすすめ：AI はこのコンピューターで何かを実行する前にあなたに確認します。
+Python 3 (python.org). Free, no account needed.	Python 3（python.org）。無料、アカウント不要。
+Python program	Python プログラム
+Install Python	Python をインストール
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	python.org からインストーラーをダウンロードし、「Add python.exe to PATH」にチェックを入れて実行してから、ここに戻ってください。
+3D models	3D モデル
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	3D ゲーム用の物や登場人物を GLB ファイルで。fal.ai の組み込みモデルか、自分のもの（3D モデルを作る任意の Web API、またはこのコンピューター上のプログラム）を選んでください。
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · 1 モデル約 {price} · fal.ai のキーが必要
+My own 3D model	自分の 3D モデル
+any web API, another fal.ai model or a program on this computer	任意の Web API、別の fal.ai モデル、またはこのコンピューター上のプログラム
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	API が言葉からモデルを作る場合は {image_url} を入れないでください。先に画像は作られません。{image_url} を入れると、画像モデルで画像を作ってそれを送ります。
+a model	モデル
+Installing {name}	{name} をインストールしています
+Windows may ask for permission. This takes a minute or two.	Windows が許可を求めることがあります。1〜2 分かかります。
+winget isn't on this computer.	このコンピューターには winget がありません。
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	Windows 標準のインストーラー winget で自動的にインストールします。Windows が許可を求めることがあります。
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	ツールは自動でインストールされ、見つけられます。ここで設定する必要はありません。自分でインストールしたものを使う場合だけ、詳細オプションを開いてください。
+Connect your Claude account	Claude アカウントを接続
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	Claude のサブスクリプション（Pro または Max）があれば、ビルドは従量課金ではなくプランを使います。3 つの手順：
+Install Claude Code	Claude Code をインストール
+A window opens with Anthropic's own installer. Close it when it says it's done.	Anthropic 公式のインストーラーがウィンドウで開きます。完了と表示されたら閉じてください。
+Sign in with your Claude account	Claude アカウントでサインイン
+Sign in to Claude	Claude にサインイン
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	ウィンドウが開き、続いてブラウザーが開きます。そこで Claude アカウントにサインインしてください。Craft Anything がパスワードを見ることはありません。
+Look for it and use it	探して使う
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	このコンピューターには ANTHROPIC_API_KEY が設定されています。Claude Code はサブスクリプションではなく、この API キーに従量課金します。プランでビルドするには、その環境変数を削除して Craft Anything を再起動してください。
+Try it in a safe sandbox	安全なサンドボックスで試す
+Runs it in a throwaway Windows, cut off from your files and the internet.	使い捨ての Windows で実行します。あなたのファイルやインターネットからは切り離されます。
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	セーフモード：ファイルから切り離してビルドを試すには、Windows の機能で「Windows サンドボックス」をオン（Windows Pro）にして再起動してください。
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Windows サンドボックスを起動しています。ビルドはそこで開き、あなたのファイルやインターネットから切り離されます。閉じると中身はすべて消えます。
+Windows Sandbox didn't start: {error}	Windows サンドボックスが起動しませんでした：{error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	無料の 3D モデル：生成モデルにお金を払う代わりに、AI が Blender で作ります。
+Ready: {path}	準備完了：{path}
+Install Blender	Blender をインストール
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API キーは従量課金です。ビルドごとにそのアカウントへ請求されます。プロジェクトが {limit} に達するとビルドは止まります（設定 → ビルド → プロジェクトごとの AI 利用上限）。
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API キーは従量課金です。ビルドごとにそのアカウントへ請求されます。現在、利用上限はありません（設定 → ビルド）。
+Default (its own settings)	既定（それ自身の設定）
+Forget a website sign-in	Web サイトのサインインを削除
+Sign in to a website	Web サイトにサインイン
+Look for Claude Code again	Claude Code をもう一度探す

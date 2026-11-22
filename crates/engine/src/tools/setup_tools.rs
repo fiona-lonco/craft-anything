@@ -655,10 +655,12 @@ mod tests {
     /// Settings that run programs or send to addresses are the person's to change, not an AI's.
     #[test]
     fn an_ai_cant_change_what_runs_programs() {
-        for key in ["plugins", "plugins.command", "engines.tools.go", "assets", "assets.video", "assets.custom_image.endpoint", " engines "] {
+        // This unofficial version adds Auto mode and the AI spending limit: an AI that could turn
+        // them on or raise them could spend or act without asking.
+        for key in ["plugins", "plugins.command", "engines.tools.go", "assets", "assets.video", "assets.custom_image.endpoint", " engines ", "auto_mode", "build.ai_spend_limit_usd", "assets.model_3d"] {
             assert!(person_only(key), "{key}");
         }
-        for key in ["auto_mode", "assets.budget_usd", "assets.image_model", "deep_mode"] {
+        for key in ["assets.budget_usd", "assets.image_model", "deep_mode"] {
             assert!(!person_only(key), "{key}");
         }
         let e = Engine::new(crate::testing::session());
@@ -707,7 +709,7 @@ mod tests {
         let out = e.call("engines_list", json!({}), CallOptions::new(Caller::Cli)).unwrap().to_json();
         let ids: Vec<&str> = out["result"]["engines"].as_array().unwrap().iter().filter_map(|v| v["id"].as_str()).collect();
         assert!(ids.contains(&"adb") && ids.contains(&"ghidra"), "{ids:?}");
-        assert_eq!(out["result"]["game_engines"].as_array().map(Vec::len), Some(5));
+        assert_eq!(out["result"]["game_engines"].as_array().map(Vec::len), Some(6));
         // Never a real download in tests: an engine nobody knows is refused before any network use.
         // (Unity/Unreal would download and open the vendor's installer on Windows.)
         assert!(e.call("engines_install", json!({"engine": "no-such-engine"}), CallOptions::new(Caller::Cli)).is_err());

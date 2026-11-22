@@ -429,8 +429,21 @@ fn ai(app: &mut CraftApp, ui: &mut Ui) {
     // This unofficial version: connecting a Claude subscription, step by step.
     egui::CollapsingHeader::new(tr("Connect your Claude account"))
         .id_salt("claude-connect")
-        .default_open(!app.backends.iter().any(|b| b.kind == craft_anything_ai::BackendKind::AgentCli))
+        .default_open(false)
         .show(ui, |ui| crate::builders::claude_connect(app, ui));
+    ui.add_space(theme::space::SM);
+    // This unofficial version: API keys are paid per use, so say what stops a build.
+    ui.horizontal_wrapped(|ui| {
+        icons::show(ui, "info", theme::icon::SM, t.text_dim);
+        let words = match app.settings.build.spend_limit() {
+            Some(limit) => trf(
+                "An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).",
+                &[("limit", &format!("${limit:.2}"))],
+            ),
+            None => tr("An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds)."),
+        };
+        ui.label(RichText::new(words).color(t.text_dim).size(theme::CAPTION));
+    });
     ui.add_space(theme::space::SM);
     if app.backends.is_empty() {
         ui.label(RichText::new(tr("No AI is set up yet. The built-in engines still work; an AI adds plain-words answers.")).color(t.text_dim));

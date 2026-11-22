@@ -479,7 +479,9 @@ mod parameter_tests {
         }
         assert_eq!(parse_params::<Defaults>(Value::Null).unwrap(), Defaults::default());
         assert_eq!(parse_params::<Defaults>(json!({"count": 4})).unwrap().count, 4);
-        for input in [json!({"count": -1}), json!({"count": "4"}), json!({"count": u64::MAX})] {
+        // A number sent as text is read as the number (#1825, numbers_sent_as_text_are_read_as_numbers).
+        assert_eq!(parse_params::<Defaults>(json!({"count": "4"})).unwrap().count, 4);
+        for input in [json!({"count": -1}), json!({"count": "four"}), json!({"count": u64::MAX})] {
             let error = parse_params::<Defaults>(input).unwrap_err();
             assert_eq!(error.details.as_ref().unwrap()["parameter_path"], "/count");
         }

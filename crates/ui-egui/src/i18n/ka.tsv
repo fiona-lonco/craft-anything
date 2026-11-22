@@ -1604,3 +1604,48 @@ Choose a model	აირჩიეთ მოდელი
 
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+AI spending limit per project	AI-ის ხარჯის ლიმიტი პროექტზე
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	რამდენის ჩამოჭრა შეუძლიათ პროექტის აწყობებს AI-ის API გასაღებიდან, სანამ შეჩერდებიან და გკითხავენ. 0 ლიმიტს თიშავს. გამოწერები და თქვენს კომპიუტერზე არსებული მოდელები აქ არაფერი ღირს.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	ხარჯის ლიმიტი არ არის: გრძელმა აწყობამ გამოყენებისამებრ გადახდის API გასაღებით შეიძლება ბევრი დაჯდეს, სანამ შეამჩნევთ.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	ავტორეჟიმში AI ამ კომპიუტერზე ბრძანებებს უშვებს და ფაილებს ცვლის ისე, რომ ყოველ ჯერზე არ გეკითხებათ. ჩართეთ მხოლოდ მაშინ, თუ პროექტს ენდობით და სარეზერვო ასლები გაქვთ.
+Turn on Auto mode	ავტორეჟიმის ჩართვა
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	ეს არის Fiona & Lonco Developer-ის მიერ შეცვლილი ვერსია და არა ოფიციალური. რამდენიმე სწრაფი არჩევანი; მოგვიანებით შეგიძლიათ შეცვალოთ პარამეტრებში.
+Let the AI act without asking me (Auto mode)	AI-მ იმოქმედოს ჩემი კითხვის გარეშე (ავტორეჟიმი)
+Recommended: the AI asks you before it runs anything on this computer.	რეკომენდებულია: AI გკითხავთ, სანამ ამ კომპიუტერზე რამეს გაუშვებს.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). უფასო, ანგარიში არ სჭირდება.
+Python program	Python-ის პროგრამა
+Install Python	Python-ის დაყენება
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	ჩამოტვირთეთ ინსტალერი python.org-დან, მონიშნეთ „Add python.exe to PATH“ და გაუშვით, შემდეგ დაბრუნდით აქ.
+3D models	3D მოდელები
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	საგნები და პერსონაჟები 3D თამაშებისთვის, GLB ფაილებად. აირჩიეთ fal.ai-ის ჩაშენებული მოდელი ან საკუთარი: ნებისმიერი ვებ API, რომელიც 3D მოდელებს ქმნის, ან პროგრამა ამ კომპიუტერზე.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · დაახლოებით {price} თითო მოდელზე · საჭიროა თქვენი fal.ai გასაღები
+My own 3D model	ჩემი საკუთარი 3D მოდელი
+any web API, another fal.ai model or a program on this computer	ნებისმიერი ვებ API, სხვა fal.ai მოდელი ან პროგრამა ამ კომპიუტერზე
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	თუ თქვენი API მოდელს სიტყვებიდან ქმნის, არ ჩაწეროთ {image_url} და წინასწარ სურათი არ შეიქმნება. {image_url}-ით სურათი იქმნება თქვენი სურათების მოდელით და ეგზავნება მას.
+a model	მოდელი
+Installing {name}	მიმდინარეობს {name}-ის დაყენება
+Windows may ask for permission. This takes a minute or two.	Windows-მა შეიძლება ნებართვა მოგთხოვოთ. ერთი-ორი წუთი სჭირდება.
+winget isn't on this computer.	ამ კომპიუტერზე winget არ არის.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	დაყენდება თქვენთვის winget-ით, Windows-ის საკუთარი ინსტალერით. Windows-მა შეიძლება ნებართვა მოგთხოვოთ.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	ხელსაწყოები თავად ყენდება და მოიძებნება: აქ არაფრის დაყენება არ გჭირდებათ. მხოლოდ საკუთარი ინსტალაციისთვის გახსენით დამატებითი პარამეტრები.
+Connect your Claude account	დააკავშირეთ თქვენი Claude ანგარიში
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	Claude-ის გამოწერით (Pro ან Max) აწყობები თქვენს გეგმას იყენებს და არა გამოყენებისამებრ გადახდას. სამი ნაბიჯი:
+Install Claude Code	Claude Code-ის დაყენება
+A window opens with Anthropic's own installer. Close it when it says it's done.	გაიხსნება ფანჯარა Anthropic-ის ოფიციალური ინსტალერით. დახურეთ, როცა დაწერს, რომ დასრულდა.
+Sign in with your Claude account	შედით თქვენი Claude ანგარიშით
+Sign in to Claude	Claude-ში შესვლა
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	გაიხსნება ფანჯარა, შემდეგ კი ბრაუზერი: იქ შედით თქვენი Claude ანგარიშით. Craft Anything თქვენს პაროლს ვერასდროს ხედავს.
+Look for it and use it	მოძებნა და გამოყენება
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	ამ კომპიუტერზე დაყენებულია ANTHROPIC_API_KEY: Claude Code თქვენი გამოწერის ნაცვლად ამ API გასაღებიდან იხდის გამოყენებისამებრ. წაშალეთ ეს გარემოს ცვლადი და ხელახლა გაუშვით Craft Anything, რომ თქვენი გეგმით ააწყოთ.
+Try it in a safe sandbox	სცადეთ უსაფრთხო სენდბოქსში
+Runs it in a throwaway Windows, cut off from your files and the internet.	უშვებს ერთჯერად Windows-ში, თქვენი ფაილებისა და ინტერნეტისგან გამოყოფილად.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	უსაფრთხო რეჟიმი: აწყობების თქვენი ფაილებისგან გამოყოფილად საცდელად ჩართეთ „Windows Sandbox“ Windows-ის კომპონენტებში (Windows Pro) და გადატვირთეთ.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Windows Sandbox ეშვება: აწყობა იქ გაიხსნება, თქვენი ფაილებისა და ინტერნეტისგან გამოყოფილად. დახურვისას შიგნით ყველაფერი წაიშლება.
+Windows Sandbox didn't start: {error}	Windows Sandbox არ გაეშვა: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	უფასო 3D მოდელები: AI მათ Blender-ით ქმნის, გენერირებულში ფულის გადახდის ნაცვლად.
+Ready: {path}	მზადაა: {path}
+Install Blender	Blender-ის დაყენება
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API გასაღები გამოყენებისამებრ იხდება: ყოველი აწყობა ამ ანგარიშს ერიცხება. აწყობები ჩერდება, როცა პროექტი {limit}-ს მიაღწევს (პარამეტრები → აწყობები → AI-ის ხარჯის ლიმიტი პროექტზე).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API გასაღები გამოყენებისამებრ იხდება: ყოველი აწყობა ამ ანგარიშს ერიცხება. ახლა ხარჯის ლიმიტი არ არის (პარამეტრები → აწყობები).
+Look for Claude Code again	Claude Code-ის ხელახლა მოძებნა

@@ -1604,3 +1604,48 @@ Choose a model	Elige un modelo
 
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+AI spending limit per project	Límite de gasto de IA por proyecto
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	Lo que las construcciones de un proyecto pueden cobrar a una clave de API de IA antes de detenerse y preguntarte. 0 desactiva el límite. Las suscripciones y los modelos en tu computadora no cuestan nada aquí.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	Sin límite de gasto: una construcción larga con una clave de API de pago por uso puede costar mucho antes de que te des cuenta.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	Con el modo automático activado, la IA ejecuta comandos y cambia archivos en esta computadora sin preguntarte cada vez. Actívalo solo si confías en el proyecto y tienes copias de seguridad.
+Turn on Auto mode	Activar el modo automático
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	Esta es una versión modificada por Fiona & Lonco Developer, no la oficial. Unas pocas elecciones rápidas; puedes cambiarlas después en Configuración.
+Let the AI act without asking me (Auto mode)	Dejar que la IA actúe sin preguntarme (modo automático)
+Recommended: the AI asks you before it runs anything on this computer.	Recomendado: la IA te pregunta antes de ejecutar cualquier cosa en esta computadora.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). Gratis, sin cuenta.
+Python program	Programa de Python
+Install Python	Instalar Python
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	Descarga el instalador desde python.org, marca "Add python.exe to PATH" y ejecútalo; luego vuelve aquí.
+3D models	Modelos 3D
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	Objetos y personajes para juegos 3D, como archivos GLB. Elige el modelo incluido de fal.ai o uno propio: cualquier API web que haga modelos 3D, o un programa en esta computadora.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · unos {price} por modelo · necesita tu clave de fal.ai
+My own 3D model	Mi propio modelo 3D
+any web API, another fal.ai model or a program on this computer	cualquier API web, otro modelo de fal.ai o un programa en esta computadora
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	Si tu API hace el modelo a partir de palabras, no pongas {image_url} y no se hará antes una imagen. Con {image_url}, se hace una imagen con tu modelo de imágenes y se le envía.
+a model	un modelo
+Installing {name}	Instalando {name}
+Windows may ask for permission. This takes a minute or two.	Puede que Windows pida permiso. Tarda uno o dos minutos.
+winget isn't on this computer.	winget no está en esta computadora.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	Se instala por ti con winget, el instalador propio de Windows. Puede que Windows pida permiso.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	Las herramientas se instalan y se encuentran solas: no hace falta configurar nada aquí. Solo para una instalación propia, abre las opciones avanzadas.
+Connect your Claude account	Conecta tu cuenta de Claude
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	Con una suscripción de Claude (Pro o Max), las construcciones usan tu plan en vez de pagar por uso. Tres pasos:
+Install Claude Code	Instalar Claude Code
+A window opens with Anthropic's own installer. Close it when it says it's done.	Se abre una ventana con el instalador oficial de Anthropic. Ciérrala cuando diga que terminó.
+Sign in with your Claude account	Inicia sesión con tu cuenta de Claude
+Sign in to Claude	Iniciar sesión en Claude
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	Se abre una ventana y luego tu navegador: inicia sesión allí con tu cuenta de Claude. Craft Anything nunca ve tu contraseña.
+Look for it and use it	Buscarlo y usarlo
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	ANTHROPIC_API_KEY está configurada en esta computadora: Claude Code cobra por uso a esa clave de API en vez de usar tu suscripción. Quita esa variable de entorno y reinicia Craft Anything para construir con tu plan.
+Try it in a safe sandbox	Probarlo en un sandbox seguro
+Runs it in a throwaway Windows, cut off from your files and the internet.	Lo ejecuta en un Windows desechable, aislado de tus archivos y de internet.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	Modo seguro: para probar construcciones aisladas de tus archivos, activa "Espacio aislado de Windows" (Windows Sandbox) en las características de Windows (Windows Pro) y reinicia.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Windows Sandbox se está iniciando: la construcción se abre allí, aislada de tus archivos y de internet. Al cerrarlo se borra todo lo que contiene.
+Windows Sandbox didn't start: {error}	Windows Sandbox no se inició: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	Modelos 3D gratis: la IA los hace con Blender en vez de pagar por modelos generados.
+Ready: {path}	Listo: {path}
+Install Blender	Instalar Blender
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Una clave de API se paga por uso: cada construcción se cobra a esa cuenta. Las construcciones se detienen cuando un proyecto llega a {limit} (Configuración → Construcciones → Límite de gasto de IA por proyecto).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Una clave de API se paga por uso: cada construcción se cobra a esa cuenta. Ahora no hay límite de gasto (Configuración → Construcciones).
+Look for Claude Code again	Buscar Claude Code otra vez

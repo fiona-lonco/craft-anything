@@ -631,7 +631,10 @@ impl AgentLoop {
                 }
                 StopReason::ToolUse if !uses.is_empty() => {
                     let signature = calls_signature(&uses);
-                    repeats = if signature == last_calls { repeats + 1 } else { 1 };
+                    // A build command run again is watched by the failed-build limit instead: the
+                    // files may have changed between runs.
+                    let builds_only = uses.iter().all(|(_, name, _)| name == BUILD_COMMAND_TOOL);
+                    repeats = if signature == last_calls && !builds_only { repeats + 1 } else { 1 };
                     last_calls = signature;
                     if repeats >= REPEAT_STOP {
                         self.record_unrun_tools(&uses);

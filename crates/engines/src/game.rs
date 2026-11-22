@@ -105,7 +105,7 @@ impl Builder {
             Builder::Godot => "Godot",
             Builder::Rust => "Rust + macroquad",
             Builder::Go => "Go",
-            Builder::Python => "Python",
+            Builder::Python => "Python + pygame",
         }
     }
 

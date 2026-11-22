@@ -580,7 +580,7 @@ pub fn claude_connect(app: &mut CraftApp, ui: &mut Ui) {
         });
         step(ui, "3", found, "Look for it and use it");
         ui.horizontal_wrapped(|ui| {
-            if !app.detecting && widgets::primary_icon(ui, Some("radar"), "Look again", true).clicked() {
+            if !app.detecting && widgets::primary_icon(ui, Some("radar"), "Look for Claude Code again", true).clicked() {
                 app.detect_backends();
             }
             if app.detecting {

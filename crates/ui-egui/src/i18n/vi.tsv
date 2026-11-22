@@ -1604,3 +1604,48 @@ Choose a model	Chọn mô hình
 
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+AI spending limit per project	Hạn mức chi tiêu AI cho mỗi dự án
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	Số tiền các lượt xây dựng của một dự án được tính vào khóa API AI trước khi dừng lại và hỏi bạn. 0 là tắt hạn mức. Gói đăng ký và mô hình trên máy tính của bạn không tốn tiền ở đây.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	Không có hạn mức chi tiêu: một lượt xây dựng dài với khóa API trả theo mức dùng có thể tốn rất nhiều trước khi bạn nhận ra.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	Khi bật chế độ tự động, AI chạy lệnh và thay đổi tệp trên máy tính này mà không hỏi bạn mỗi lần. Chỉ bật nếu bạn tin dự án và có bản sao lưu.
+Turn on Auto mode	Bật chế độ tự động
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	Đây là phiên bản do Fiona & Lonco Developer chỉnh sửa, không phải bản chính thức. Vài lựa chọn nhanh; bạn có thể đổi sau trong Cài đặt.
+Let the AI act without asking me (Auto mode)	Để AI làm mà không hỏi tôi (chế độ tự động)
+Recommended: the AI asks you before it runs anything on this computer.	Khuyên dùng: AI hỏi bạn trước khi chạy bất cứ thứ gì trên máy tính này.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). Miễn phí, không cần tài khoản.
+Python program	Chương trình Python
+Install Python	Cài Python
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	Tải trình cài đặt từ python.org, đánh dấu "Add python.exe to PATH" rồi chạy, sau đó quay lại đây.
+3D models	Mô hình 3D
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	Đồ vật và nhân vật cho trò chơi 3D, dạng tệp GLB. Chọn mô hình có sẵn của fal.ai, hoặc của riêng bạn: bất kỳ API web nào tạo mô hình 3D, hoặc một chương trình trên máy tính này.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · khoảng {price} một mô hình · cần khóa fal.ai của bạn
+My own 3D model	Mô hình 3D của riêng tôi
+any web API, another fal.ai model or a program on this computer	bất kỳ API web nào, một mô hình fal.ai khác hoặc một chương trình trên máy tính này
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	Nếu API của bạn tạo mô hình từ lời mô tả, hãy bỏ {image_url} và sẽ không tạo ảnh trước. Có {image_url} thì một ảnh được tạo bằng mô hình ảnh của bạn rồi gửi cho nó.
+a model	một mô hình
+Installing {name}	Đang cài {name}
+Windows may ask for permission. This takes a minute or two.	Windows có thể xin quyền. Mất một hai phút.
+winget isn't on this computer.	Máy tính này không có winget.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	Được cài cho bạn bằng winget, trình cài đặt của chính Windows. Windows có thể xin quyền.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	Công cụ được cài và tìm giúp bạn: không cần đặt gì ở đây. Chỉ khi dùng bản cài của riêng bạn mới mở tùy chọn nâng cao.
+Connect your Claude account	Kết nối tài khoản Claude của bạn
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	Với gói Claude (Pro hoặc Max), các lượt xây dựng dùng gói của bạn thay vì trả theo mức dùng. Ba bước:
+Install Claude Code	Cài Claude Code
+A window opens with Anthropic's own installer. Close it when it says it's done.	Một cửa sổ mở ra với trình cài đặt chính thức của Anthropic. Đóng nó khi báo đã xong.
+Sign in with your Claude account	Đăng nhập bằng tài khoản Claude của bạn
+Sign in to Claude	Đăng nhập Claude
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	Một cửa sổ mở ra rồi đến trình duyệt: đăng nhập ở đó bằng tài khoản Claude của bạn. Craft Anything không bao giờ thấy mật khẩu của bạn.
+Look for it and use it	Tìm và dùng
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	ANTHROPIC_API_KEY đang được đặt trên máy tính này: Claude Code tính tiền theo mức dùng vào khóa API đó thay vì dùng gói của bạn. Xóa biến môi trường đó và khởi động lại Craft Anything để xây dựng bằng gói của bạn.
+Try it in a safe sandbox	Thử trong hộp cát an toàn
+Runs it in a throwaway Windows, cut off from your files and the internet.	Chạy nó trong một Windows dùng một lần, tách khỏi tệp của bạn và internet.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	Chế độ an toàn: để thử các bản xây dựng tách khỏi tệp của bạn, bật "Windows Sandbox" trong tính năng Windows (Windows Pro), rồi khởi động lại.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Windows Sandbox đang khởi động: bản xây dựng mở trong đó, tách khỏi tệp của bạn và internet. Đóng nó sẽ xóa mọi thứ bên trong.
+Windows Sandbox didn't start: {error}	Windows Sandbox không khởi động: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	Mô hình 3D miễn phí: AI tạo chúng bằng Blender thay vì trả tiền cho mô hình được tạo.
+Ready: {path}	Sẵn sàng: {path}
+Install Blender	Cài Blender
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Khóa API trả theo mức dùng: mỗi lượt xây dựng được tính vào tài khoản đó. Các lượt xây dựng dừng khi dự án đạt {limit} (Cài đặt → Các lượt xây dựng → Hạn mức chi tiêu AI cho mỗi dự án).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Khóa API trả theo mức dùng: mỗi lượt xây dựng được tính vào tài khoản đó. Hiện không có hạn mức chi tiêu (Cài đặt → Các lượt xây dựng).
+Look for Claude Code again	Tìm lại Claude Code

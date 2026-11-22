@@ -55,11 +55,16 @@ steps = "Use Next.js (App Router) + React + TypeScript, exported as a static sit
 
 [[stack]]
 name = "Python"
-program = "python"
-program_from = "Install Python 3 from https://www.python.org/downloads (tick \"Add python.exe to PATH\")"
 asked_by = [" in python", " with python", " using python", " use python", " en python", " con python", " usando python"]
 found_by = ["pyproject.toml", "requirements.txt", "setup.py"]
 steps = "Use Python 3. Put the code in app/ itself with a requirements.txt listing every package (pinned versions) and a short app/README.md saying how to run it. Make a virtual environment in app/.venv (`python -m venv .venv`) and install the packages into it, never into the system's Python. For a game, use pygame-ce; for a desktop window, tkinter (built in) or PySide6; for a website's server, Flask or FastAPI. Keep the main loop light: no work per frame that could be done once, and cap a game at 60 frames per second. Check it with `python -m py_compile` on every file and run it once to see it start without errors."
+
+[[stack]]
+name = "Python + pygame"
+program = "python"
+program_from = "Install Python 3 from https://www.python.org/downloads (tick \"Add python.exe to PATH\")"
+asked_by = [" pygame", " with pygame", " con pygame"]
+steps = "Use Python 3 with pygame-ce for the game. Put the code in app/ itself with a requirements.txt (pygame-ce pinned) and a short app/README.md saying how to run it. Make a virtual environment in app/.venv (`python -m venv .venv`) and install the packages into it, never into the system's Python. Keep the main loop light: load images and sounds once, cap it at 60 frames per second with pygame.time.Clock, and draw only what changed when you can. Check every file with `python -m py_compile` and run it once to see it start without errors."
 
 [[stack]]
 name = "Go"

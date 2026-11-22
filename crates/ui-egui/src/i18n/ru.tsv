@@ -1604,3 +1604,48 @@ Choose a model	Выберите модель
 
 # Saved-builder notice: English until native-speaker review.
 The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+AI spending limit per project	Лимит расходов на ИИ для проекта
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	Сколько сборки проекта могут списать с ключа API ИИ, прежде чем остановиться и спросить вас. 0 отключает лимит. Подписки и модели на вашем компьютере здесь ничего не стоят.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	Без лимита расходов: долгая сборка с ключом API с оплатой за использование может стоить много, прежде чем вы заметите.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	В авторежиме ИИ выполняет команды и меняет файлы на этом компьютере, не спрашивая вас каждый раз. Включайте его, только если доверяете проекту и у вас есть резервные копии.
+Turn on Auto mode	Включить авторежим
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	Это версия, изменённая Fiona & Lonco Developer, а не официальная. Несколько быстрых решений; позже их можно изменить в настройках.
+Let the AI act without asking me (Auto mode)	Разрешить ИИ действовать без вопросов (авторежим)
+Recommended: the AI asks you before it runs anything on this computer.	Рекомендуется: ИИ спрашивает вас, прежде чем что-либо запускать на этом компьютере.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). Бесплатно, без учётной записи.
+Python program	Программа Python
+Install Python	Установить Python
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	Скачайте установщик с python.org, отметьте «Add python.exe to PATH» и запустите его, затем вернитесь сюда.
+3D models	3D-модели
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	Предметы и персонажи для 3D-игр в виде файлов GLB. Выберите встроенную модель fal.ai или свою: любой веб-API, создающий 3D-модели, или программу на этом компьютере.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · около {price} за модель · нужен ваш ключ fal.ai
+My own 3D model	Своя 3D-модель
+any web API, another fal.ai model or a program on this computer	любой веб-API, другая модель fal.ai или программа на этом компьютере
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	Если ваш API создаёт модель по словам, не указывайте {image_url}, и картинка заранее не создаётся. С {image_url} картинка создаётся вашей моделью изображений и отправляется ему.
+a model	модель
+Installing {name}	Установка {name}
+Windows may ask for permission. This takes a minute or two.	Windows может запросить разрешение. Это займёт минуту-две.
+winget isn't on this computer.	winget нет на этом компьютере.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	Устанавливается для вас через winget, установщик самой Windows. Windows может запросить разрешение.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	Инструменты устанавливаются и находятся сами: здесь ничего настраивать не нужно. Только для своей установки откройте расширенные настройки.
+Connect your Claude account	Подключите свою учётную запись Claude
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	С подпиской Claude (Pro или Max) сборки используют ваш тариф, а не оплату за использование. Три шага:
+Install Claude Code	Установить Claude Code
+A window opens with Anthropic's own installer. Close it when it says it's done.	Откроется окно с официальным установщиком Anthropic. Закройте его, когда он сообщит, что всё готово.
+Sign in with your Claude account	Войдите в свою учётную запись Claude
+Sign in to Claude	Войти в Claude
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	Откроется окно, а затем браузер: войдите там в свою учётную запись Claude. Craft Anything никогда не видит ваш пароль.
+Look for it and use it	Найти и использовать
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	На этом компьютере задана ANTHROPIC_API_KEY: Claude Code списывает оплату за использование с этого ключа API вместо вашей подписки. Удалите эту переменную среды и перезапустите Craft Anything, чтобы собирать по своему тарифу.
+Try it in a safe sandbox	Попробовать в безопасной песочнице
+Runs it in a throwaway Windows, cut off from your files and the internet.	Запускает её в одноразовой Windows, отрезанной от ваших файлов и интернета.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	Безопасный режим: чтобы пробовать сборки отдельно от ваших файлов, включите «Песочницу Windows» в компонентах Windows (Windows Pro) и перезагрузите компьютер.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Песочница Windows запускается: сборка откроется там, отрезанная от ваших файлов и интернета. При закрытии всё внутри удаляется.
+Windows Sandbox didn't start: {error}	Песочница Windows не запустилась: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	Бесплатные 3D-модели: ИИ создаёт их в Blender, а не платит за сгенерированные.
+Ready: {path}	Готово: {path}
+Install Blender	Установить Blender
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Ключ API оплачивается за использование: каждая сборка списывается с этого аккаунта. Сборки останавливаются, когда проект достигает {limit} (Настройки → Сборки → Лимит расходов на ИИ для проекта).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Ключ API оплачивается за использование: каждая сборка списывается с этого аккаунта. Сейчас лимита расходов нет (Настройки → Сборки).
+Look for Claude Code again	Искать Claude Code снова

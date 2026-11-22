@@ -1588,3 +1588,60 @@ ArtCraft Launcher isn't on this computer.	ArtCraft Launcher tidak ada di kompute
 The Go toolchain (go.dev). Free, no account needed.	Toolchain Go (go.dev). Gratis, tanpa akun.
 Install Go	Instal Go
 Download the installer from go.dev and run it, then come back here.	Unduh penginstal dari go.dev dan jalankan, lalu kembali ke sini.
+AI spending limit per project	Batas biaya AI per proyek
+What a project's builds may charge to an AI API key before they stop and ask you. 0 turns the limit off. Subscriptions and models on your computer cost nothing here.	Berapa banyak build sebuah proyek boleh menagih kunci API AI sebelum berhenti dan bertanya kepada Anda. 0 mematikan batas. Langganan dan model di komputer Anda tidak memakan biaya di sini.
+No spending limit: a long build with a pay-per-use API key can cost a lot before you notice.	Tanpa batas biaya: build panjang dengan kunci API bayar per pemakaian bisa memakan banyak biaya sebelum Anda sadar.
+With Auto mode on, the AI runs commands and changes files on this computer without asking you each time. Only turn it on if you trust the project and keep backups.	Dengan mode otomatis, AI menjalankan perintah dan mengubah file di komputer ini tanpa bertanya setiap kali. Nyalakan hanya jika Anda memercayai proyeknya dan punya cadangan.
+Turn on Auto mode	Nyalakan mode otomatis
+This is a modified version by Fiona & Lonco Developer, not the official one. A few quick choices; you can change them later in Settings.	Ini versi yang dimodifikasi oleh Fiona & Lonco Developer, bukan versi resmi. Beberapa pilihan singkat; Anda bisa mengubahnya nanti di Pengaturan.
+Let the AI act without asking me (Auto mode)	Biarkan AI bertindak tanpa bertanya kepada saya (mode otomatis)
+Recommended: the AI asks you before it runs anything on this computer.	Disarankan: AI bertanya kepada Anda sebelum menjalankan apa pun di komputer ini.
+Python 3 (python.org). Free, no account needed.	Python 3 (python.org). Gratis, tanpa akun.
+Python program	Program Python
+Install Python	Pasang Python
+Download the installer from python.org, tick "Add python.exe to PATH" and run it, then come back here.	Unduh penginstal dari python.org, centang "Add python.exe to PATH" lalu jalankan, lalu kembali ke sini.
+3D models	Model 3D
+Objects and characters for 3D games, as GLB files. Choose fal.ai's built-in model, or your own: any web API that makes 3D models, or a program on this computer.	Benda dan karakter untuk game 3D, sebagai file GLB. Pilih model bawaan fal.ai, atau milik Anda: API web apa pun yang membuat model 3D, atau program di komputer ini.
+fal.ai · about {price} a model · needs your fal.ai key	fal.ai · sekitar {price} per model · perlu kunci fal.ai Anda
+My own 3D model	Model 3D saya sendiri
+any web API, another fal.ai model or a program on this computer	API web apa pun, model fal.ai lain, atau program di komputer ini
+If your API makes the model from words, leave {image_url} out and no picture is made first. With {image_url}, a picture is made with your picture model and sent to it.	Jika API Anda membuat model dari kata-kata, jangan cantumkan {image_url} dan tidak ada gambar yang dibuat lebih dulu. Dengan {image_url}, gambar dibuat dengan model gambar Anda lalu dikirim ke sana.
+a model	satu model
+Installing {name}	Memasang {name}
+Windows may ask for permission. This takes a minute or two.	Windows mungkin meminta izin. Ini butuh satu atau dua menit.
+winget isn't on this computer.	winget tidak ada di komputer ini.
+Installed for you with winget, Windows' own installer. Windows may ask for permission.	Dipasang untuk Anda dengan winget, penginstal bawaan Windows. Windows mungkin meminta izin.
+Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.	Alat dipasang dan ditemukan sendiri: tidak ada yang perlu diatur di sini. Hanya untuk pemasangan milik Anda sendiri, buka opsi lanjutan.
+Connect your Claude account	Hubungkan akun Claude Anda
+With a Claude subscription (Pro or Max), builds use your plan instead of paying per use. Three steps:	Dengan langganan Claude (Pro atau Max), build memakai paket Anda alih-alih bayar per pemakaian. Tiga langkah:
+Install Claude Code	Pasang Claude Code
+A window opens with Anthropic's own installer. Close it when it says it's done.	Jendela terbuka dengan penginstal resmi dari Anthropic. Tutup saat ia bilang sudah selesai.
+Sign in with your Claude account	Masuk dengan akun Claude Anda
+Sign in to Claude	Masuk ke Claude
+A window opens and then your browser: sign in there with your Claude account. Craft Anything never sees your password.	Jendela terbuka lalu browser Anda: masuk di sana dengan akun Claude Anda. Craft Anything tidak pernah melihat kata sandi Anda.
+Look for it and use it	Cari dan gunakan
+ANTHROPIC_API_KEY is set on this computer: Claude Code charges that API key per use instead of your subscription. Remove that environment variable and restart Craft Anything to build on your plan.	ANTHROPIC_API_KEY diatur di komputer ini: Claude Code menagih kunci API itu per pemakaian alih-alih memakai langganan Anda. Hapus variabel lingkungan itu dan mulai ulang Craft Anything agar build memakai paket Anda.
+Try it in a safe sandbox	Coba di sandbox yang aman
+Runs it in a throwaway Windows, cut off from your files and the internet.	Menjalankannya di Windows sekali pakai, terpisah dari file Anda dan internet.
+Safe mode: to try builds cut off from your files, turn on "Windows Sandbox" in Windows features (Windows Pro), then restart.	Mode aman: untuk mencoba build yang terpisah dari file Anda, nyalakan "Windows Sandbox" di fitur Windows (Windows Pro), lalu mulai ulang.
+Windows Sandbox is starting: the build opens there, cut off from your files and the internet. Closing it deletes everything in it.	Windows Sandbox sedang dimulai: build terbuka di sana, terpisah dari file Anda dan internet. Menutupnya menghapus semua isinya.
+Windows Sandbox didn't start: {error}	Windows Sandbox tidak dimulai: {error}
+Blender	Blender
+Free 3D models: the AI makes them with Blender instead of paying for generated ones.	Model 3D gratis: AI membuatnya dengan Blender alih-alih membayar model yang dibuat.
+Ready: {path}	Siap: {path}
+Install Blender	Pasang Blender
+An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Kunci API dibayar per pemakaian: setiap build ditagihkan ke akun itu. Build berhenti saat proyek mencapai {limit} (Pengaturan → Build → Batas biaya AI per proyek).
+An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Kunci API dibayar per pemakaian: setiap build ditagihkan ke akun itu. Saat ini tidak ada batas biaya (Pengaturan → Build).
+About	Tentang
+Choose a model	Pilih model
+Copy the version	Salin versi
+Couldn't save your settings.	Pengaturan Anda tidak bisa disimpan.
+Default (its own settings)	Bawaan (pengaturannya sendiri)
+Forget a website sign-in	Lupakan login situs web
+Sign in to a website	Masuk ke situs web
+Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	Teks lebih besar atau lebih kecil: Ctrl/⌘ + dan Ctrl/⌘ −. Ctrl/⌘ 0 mengembalikannya.
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+This applies once you choose something to recreate above.	Ini berlaku setelah Anda memilih sesuatu untuk dibuat ulang di atas.
+This server lists several chat models. Choose one:	Server ini mencantumkan beberapa model obrolan. Pilih satu:
+To answer one, write your answer in the message box at the bottom and send it.	Untuk menjawab salah satunya, tulis jawaban Anda di kotak pesan di bagian bawah lalu kirim.
+Look for Claude Code again	Cari Claude Code lagi
