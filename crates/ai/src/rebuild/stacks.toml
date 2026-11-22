@@ -75,6 +75,50 @@ found_by = ["go.mod"]
 steps = "Use Go. Create the module in app/ itself (app/go.mod, made with `go mod init`, and the code beside it, not in a folder inside app/), keep to the standard library unless a package really helps, and add packages with `go get` so go.sum stays right. For a console program, read its arguments with the flag package, print to standard output and standard error the way the original does and exit with its exit codes. For a game, use Ebitengine (github.com/hajimehoshi/ebiten/v2); for a desktop window, Fyne (fyne.io/fyne/v2). Run `gofmt -w .`, then `go vet ./...` and `go build ./...` from app/ until they succeed, and `go test ./...` when there are tests."
 
 [[stack]]
+name = "C++ + raylib"
+program = "gcc"
+program_from = "Install the C and C++ compiler from Settings → Engines in the app (or GCC from https://winlibs.com and CMake from https://cmake.org)"
+asked_by = [" cpp ", " cplusplus ", " c plus plus "]
+steps = "Use C++17 with raylib 5.5 for the game (for a console program, the standard library only; for a desktop window, raylib with raygui). Put CMakeLists.txt in app/ itself, with the code in app/src/, and get raylib with CMake's FetchContent from its release archive (https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz), so nothing has to be installed by hand. Build with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-G \"MinGW Makefiles\"` when the compiler is GCC on Windows, or `-G Ninja` when ninja is there) and `cmake --build build`, from app/, until it succeeds with no warnings you can fix. Load textures, models and sounds once at start, call SetTargetFPS(60), and free what you load. If gcc or cmake isn't found on PATH, run it by the full path given below."
+
+[[stack]]
+name = "C + raylib"
+program = "gcc"
+program_from = "Install the C and C++ compiler from Settings → Engines in the app (or GCC from https://winlibs.com and CMake from https://cmake.org)"
+asked_by = [" in c ", " en c ", " with c ", " con c ", " using c ", " usando c ", " c language ", " lenguaje c ", " ansi c "]
+steps = "Use C (C11) with raylib 5.5 for the game (for a console program, the standard library only). Put CMakeLists.txt in app/ itself, with the code in app/src/, and get raylib with CMake's FetchContent from its release archive (https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz). Build with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-G \"MinGW Makefiles\"` when the compiler is GCC on Windows, or `-G Ninja` when ninja is there) and `cmake --build build`, from app/, until it succeeds. Check every allocation, free what you allocate, and never read past a buffer's end. Load textures and sounds once at start and call SetTargetFPS(60). If gcc or cmake isn't found on PATH, run it by the full path given below."
+
+[[stack]]
+name = "C# + Raylib-cs"
+program = "dotnet"
+program_from = "Install the .NET SDK from Settings → Engines in the app, or from https://dotnet.microsoft.com/download"
+asked_by = [" csharp ", " dotnet ", " net core "]
+found_by = ["*.csproj"]
+steps = "Use C# on .NET with Raylib-cs for the game (for a desktop window, Avalonia; for a console program, .NET alone). Create the project in app/ itself with `dotnet new console` (the .csproj in app/, not in a folder inside it), add packages with `dotnet add package`, keep nullable reference types on, and build with `dotnet build -c Release` from app/ until it succeeds with no warnings you can fix. Load textures and sounds once, and call Raylib.SetTargetFPS(60). If `dotnet` isn't found on PATH, run it by the full path given below."
+
+[[stack]]
+name = "Java"
+program = "javac"
+program_from = "Install a Java JDK from Settings → Engines in the app, or from https://adoptium.net"
+asked_by = [" in java ", " en java ", " with java ", " con java ", " using java ", " usando java "]
+steps = "Use Java with only the JDK (check its version with `javac -version` and write for it: no newer language features than it has): Swing and Java2D for windows and games (a javax.swing.Timer or a game loop capped at 60 frames per second), the standard library for everything else, so no build tool has to be downloaded. Put the code in app/src/ with a package folder, and a build script in app/ (build.bat and build.sh) that compiles with `javac -d out` and packs a runnable jar with `jar cfe app.jar <main class> -C out .` (this form works on every JDK). Run it until it compiles with no errors, and start the jar once to see it open. Load pictures and sounds once. If `javac` isn't found on PATH, run it by the full path given below (`jar` and `java` are beside it)."
+
+[[stack]]
+name = "Lua + LÖVE"
+program = "love"
+program_from = "Install LÖVE from Settings → Engines in the app, or from https://love2d.org"
+asked_by = [" lua ", " love2d ", " löve "]
+found_by = ["conf.lua"]
+steps = "Use Lua with LÖVE 11 for the game. Put main.lua and conf.lua in app/ itself, with the rest in modules beside them (require them by name), pictures in app/assets/ and no C libraries. Load images, fonts and sounds once in love.load, keep love.update and love.draw light, and turn vsync on in conf.lua. Check it by running `love app` (or `love .` from app/) once and seeing it start without errors; `luac -p` checks a file's syntax when Lua is installed. If `love` isn't found on PATH, run it by the full path given below."
+
+[[stack]]
+name = "JavaScript (Node.js)"
+program = "node"
+program_from = "Install Node.js from Settings → Engines in the app, or from https://nodejs.org"
+asked_by = [" nodejs ", " node js ", " in node ", " en node ", " with node ", " con node "]
+steps = "Use JavaScript on Node.js, for a program run from the console, a tool or a server (for a game in the browser, Phaser; for a website, use a website stack). Put package.json in app/ itself with \"type\": \"module\" and a \"start\" script, keep to Node's own modules unless a package really helps, and add packages with `npm install` so package-lock.json stays right. Check every file with `node --check` and run it once with `npm start` to see it work. If `node` isn't found on PATH, run it by the full path given below."
+
+[[stack]]
 name = "React + TypeScript (Vite)"
 site = true
 asked_by = [" in typescript", " in react", " with react", " in javascript", " vite "]

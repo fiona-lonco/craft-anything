@@ -161,15 +161,14 @@ pub(super) fn brief(kind: &dyn TargetKind, cx: &BriefCx, extra: Option<&str>) ->
     for section in kind.brief_sections(cx) {
         s.push_str(&format!("\n\n{section}"));
     }
-    s.push_str(&format!("
-
-{PERFORMANCE_NOTE}"));
+    s.push_str(&format!("\n\n{PERFORMANCE_NOTE}"));
     if let Some(note) = blender_note(cx.blender) {
-        s.push_str(&format!("
-
-{note}"));
+        s.push_str(&format!("\n\n{note}"));
     }
     if let Some(note) = go_note(cx.go) {
+        s.push_str(&format!("\n\n{note}"));
+    }
+    if let Some(note) = tools_note(cx.tools) {
         s.push_str(&format!("\n\n{note}"));
     }
     if let Some(note) = pictures_note(ws, kind, sees) {
@@ -191,6 +190,31 @@ pub(super) fn go_note(go: Option<&Path>) -> Option<String> {
         "Go is installed on this computer ({}), so you can use it as an engine: build with Go when their request asks for it, and use it for helper programs the build needs (a tool, a server, a converter). Use the go command for everything (go mod init, go get, go vet, go build, go test); if `go` isn't found on PATH, run it by that full path.",
         go.display()
     ))
+}
+
+/// Programs on this computer the build may use (this unofficial version): a language's compiler,
+/// and what a big game or program is made with (models, pictures, sounds, maps, versions).
+pub(super) fn tools_note(tools: &[(&'static str, std::path::PathBuf)]) -> Option<String> {
+    let lines: Vec<String> = tools
+        .iter()
+        .filter_map(|(id, path)| craft_anything_engines::engine(id).map(|e| format!("- {} ({}): {}", e.name, e.needed_for.to_lowercase(), path.display())))
+        .collect();
+    if lines.is_empty() {
+        return None;
+    }
+    Some(format!(
+        "These programs are installed on this computer and you may use them for the build; run each by the full path shown if it isn't found on PATH. Use the ones that help (a picture, sound or model tool from the command line to make or convert assets, Git to keep versions), never install others without asking, and keep the commands that made an asset in app/tools/ so it can be made again.\n{}",
+        lines.join("\n")
+    ))
+}
+
+/// The person changed the project's stack since its last build (this unofficial version): the
+/// builder moves the app over, keeping what it does.
+pub(super) fn stack_change_note(from: &str, to: &str) -> String {
+    let steps = super::stacks::get(to).and_then(|s| s.steps.clone()).unwrap_or_default();
+    format!(
+        "The person changed what this project is built with: from {from} to {to}. Move the app in app/ to {to} now, keeping everything it does and looks like (screens, rules, pictures, sounds, saved data). Rewrite the code for {to}, reuse the assets, and delete what only {from} needed once the new build works. {steps}"
+    )
 }
 
 /// What every build must check before it's done (this unofficial version): people found rebuilds
@@ -246,7 +270,8 @@ pub(super) fn assets_note(
     let spent = ws.assets_spent();
     let table = Catalogue::built_in();
     // An unknown picture model is reported by the tool itself; the note quotes the default's price.
-    let picture = table.picture_model(image_model, custom_image).or_else(|_| table.image_model(None).map(std::borrow::Cow::Borrowed)).map(|m| m.cost(Shape::Square));
+    let picture =
+        table.picture_model(image_model, custom_image).or_else(|_| table.image_model(None).map(std::borrow::Cow::Borrowed)).map(|m| m.cost(Shape::Square));
     // A video model the person chose: what it is and what a video costs.
     let video = video.filter(|v| v.problem().is_none()).map(|v| {
         format!(

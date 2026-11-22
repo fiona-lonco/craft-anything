@@ -475,6 +475,10 @@ pub struct Manifest {
     /// saves, which costs at most one more reminder, so the format version stays.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub decompiled: bool,
+    /// The stack the person moved this project away from, until the next build moves the app to
+    /// `stack` (this unofficial version: the engine can always be changed).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stack_changed_from: Option<String>,
 }
 
 fn is_zero(n: &u32) -> bool {
@@ -517,6 +521,7 @@ impl Manifest {
             awaiting_check: false,
             not_working_checks: 0,
             decompiled: false,
+            stack_changed_from: None,
         }
     }
 

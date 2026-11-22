@@ -88,19 +88,10 @@ impl CraftApp {
             }
             // Go and Python install themselves through winget, Windows' own installer (this
             // unofficial version); without it, their download page opens.
-            Builder::Go | Builder::Python if winget_package(b).is_some() => {
-                let package = winget_package(b).unwrap_or_default();
+            _ if winget_package(b).is_some() => {
+                let tool = b.tool().unwrap_or_default();
                 self.jobs.spawn(trf("Installing {name}", &[("name", b.name())]), true, move |j| {
-                    j.report(craft_anything_engine::Progress { fraction: None, message: tr("Windows may ask for permission. This takes a minute or two.") });
-                    let winget = craft_anything_platform::which("winget").ok_or_else(|| tr("winget isn't on this computer."))?;
-                    let args = ["install", "--exact", "--id", package, "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"];
-                    craft_anything_platform::Process::new(winget)
-                        .args(args)
-                        .timeout(std::time::Duration::from_secs(20 * 60))
-                        .label("winget")
-                        .remediation("Install it from its download page instead.")
-                        .run_checked()
-                        .map_err(|e| e.for_people())?;
+                    install(&engine, tool, j)?;
                     Ok(Done::EngineGot { builder: b, installer: false })
                 })
             }
@@ -123,6 +114,7 @@ impl CraftApp {
             self.toast(trf("{name} is ready.", &[("name", b.name())]), false);
         }
         self.refresh_game_engines();
+        self.tools.forget();
         // A program installed just now isn't on this app's PATH yet: remember where it went, so
         // builds find it without a restart.
         if matches!(b, Builder::Go | Builder::Python) {
@@ -670,12 +662,19 @@ pub fn build_with(app: &mut CraftApp, ui: &mut Ui) {
     }
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Build with")).size(theme::BODY).color(t.text_dim));
-        let names: Vec<&str> = Builder::ALL.iter().map(|b| b.name()).collect();
+        // A list, not a row of buttons: there are a dozen ways to build (this unofficial version).
         // Nothing is selected while the request names another way to build.
-        let sel = b.and_then(|b| Builder::ALL.iter().position(|x| *x == b)).unwrap_or(usize::MAX);
-        if let Some(i) = widgets::segmented(ui, &names, sel, theme::ControlSize::Medium) {
-            app.state.make.builder = Builder::ALL.get(i).copied();
-        }
+        let shown = b.map_or_else(|| tr("As the request says"), |b| b.name().to_string());
+        let r = widgets::dropdown("build-with").selected_text(shown).show_ui(ui, |ui| {
+            for x in Builder::ALL {
+                let ready = app.game_engines.as_ref().is_some_and(|inv| inv.ready(x));
+                let label = if ready { trf("{name} (on this computer)", &[("name", x.name())]) } else { x.name().to_string() };
+                if ui.selectable_label(b == Some(x), label).clicked() {
+                    app.state.make.builder = Some(x);
+                }
+            }
+        });
+        widgets::named(r.response, "Build with");
     });
     ui.add_space(theme::space::SM);
     match b {
@@ -760,14 +759,9 @@ struct Step {
     action: Option<Action>,
 }
 
-/// The winget package that installs `b`, when winget is on this computer (Windows).
-fn winget_package(b: Builder) -> Option<&'static str> {
-    let id = match b {
-        Builder::Go => "GoLang.Go",
-        Builder::Python => "Python.Python.3.13",
-        _ => return None,
-    };
-    (cfg!(windows) && craft_anything_platform::which("winget").is_some()).then_some(id)
+/// The winget packages that install `b`'s language, when winget is on this computer (Windows).
+fn winget_package(b: Builder) -> Option<Vec<&'static str>> {
+    crate::tool_get::winget_packages(b.tool()?)
 }
 
 enum Action {
@@ -790,13 +784,21 @@ fn steps(app: &CraftApp, b: Builder, inv: &Inventory) -> Vec<Step> {
         Builder::Rust => {
             vec![step("Install Rust", "Follow the steps on rustup.rs, then come back here.", inv.ready(b), Some(Action::OpenPage(game::download_page(b))))]
         }
-        Builder::Go | Builder::Python if winget_package(b).is_some() => {
-            vec![step(
-                if b == Builder::Go { "Install Go" } else { "Install Python" },
-                "Installed for you with winget, Windows' own installer. Windows may ask for permission.",
-                inv.ready(b),
-                Some(Action::Download),
-            )]
+        _ if winget_package(b).is_some() => {
+            vec![Step {
+                title: trf("Install {name}", &[("name", b.name())]),
+                detail: tr("Installed for you with winget, Windows' own installer. Windows may ask for permission."),
+                done: inv.ready(b),
+                action: Some(Action::Download),
+            }]
+        }
+        Builder::C | Builder::Cpp | Builder::CSharp | Builder::Java | Builder::Lua | Builder::JavaScript => {
+            vec![Step {
+                title: trf("Install {name}", &[("name", b.name())]),
+                detail: tr("Download it from its page and install it, then come back here."),
+                done: inv.ready(b),
+                action: Some(Action::OpenPage(game::download_page(b))),
+            }]
         }
         Builder::Go => {
             vec![step(

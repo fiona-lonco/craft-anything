@@ -91,6 +91,9 @@ pub struct BriefCx<'a> {
     pub go: Option<&'a Path>,
     /// Blender on this computer (this unofficial version): free 3D models, made by script.
     pub blender: Option<&'a Path>,
+    /// Other programs found on this computer (this unofficial version), by engine id: the
+    /// languages' tools and the ones a game's models, pictures and sounds are made with.
+    pub tools: &'a [(&'static str, std::path::PathBuf)],
 }
 
 /// The words the app uses for a kind's result.

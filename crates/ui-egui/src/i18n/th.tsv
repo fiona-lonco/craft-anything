@@ -1649,3 +1649,62 @@ Install Blender	ติดตั้ง Blender
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	คีย์ API จ่ายตามการใช้งาน: ทุกบิลด์เรียกเก็บจากบัญชีนั้น บิลด์จะหยุดเมื่อโปรเจกต์ถึง {limit} (การตั้งค่า → บิลด์ → วงเงินค่า AI ต่อโปรเจกต์)
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	คีย์ API จ่ายตามการใช้งาน: ทุกบิลด์เรียกเก็บจากบัญชีนั้น ตอนนี้ไม่มีวงเงิน (การตั้งค่า → บิลด์)
 Look for Claude Code again	ค้นหา Claude Code อีกครั้ง
+As the request says	ตามที่คำขอบอก
+{name} (on this computer)	{name} (อยู่ในคอมพิวเตอร์นี้)
+The next build moves it over. Send a message to start it.	การสร้างครั้งถัดไปจะย้ายไปให้ ส่งข้อความเพื่อเริ่ม
+Change what it's built with	เปลี่ยนสิ่งที่ใช้สร้าง
+Now built with {stack}. The next build moves it over.	ตอนนี้สร้างด้วย {stack} การสร้างครั้งถัดไปจะย้ายไปให้
+Install {name}	ติดตั้ง {name}
+Download it from its page and install it, then come back here.	ดาวน์โหลดจากหน้าของโปรแกรมแล้วติดตั้ง จากนั้นกลับมาที่นี่
+Each tool says whether it's on this computer; Install gets it for you.	แต่ละเครื่องมือจะบอกว่ามีอยู่ในคอมพิวเตอร์นี้หรือไม่ ปุ่มติดตั้งจะหามาให้คุณ
+Installing…	กำลังติดตั้ง…
+Install	ติดตั้ง
+Download page	หน้าดาวน์โหลด
+Not found	ไม่พบ
+{name} was installed. If it isn't found yet, restart Craft Anything.	ติดตั้ง {name} แล้ว หากยังหาไม่พบ ให้เริ่ม Craft Anything ใหม่
+Installed by ArtCraft Launcher in {path}	ติดตั้งโดย ArtCraft Launcher ใน {path}
+In Windows' list of installed apps	อยู่ในรายการแอปที่ติดตั้งของ Windows
+unknown version	ไม่ทราบเวอร์ชัน
+Look for the official Craft Anything	ค้นหา Craft Anything ทางการ
+The official Craft Anything is also installed	มี Craft Anything ทางการติดตั้งอยู่ด้วย
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	ต้องการถอนการติดตั้งและใช้เฉพาะเวอร์ชันนี้หรือไม่ โปรเจกต์และการตั้งค่าของคุณยังอยู่ ทั้งสองเวอร์ชันใช้ชุดเดียวกัน
+Version {version}	เวอร์ชัน {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	ตัวถอนการติดตั้งของ Windows จะลบสำเนาที่ติดตั้งไว้และอาจขออนุญาต สำเนาของตัวเปิดจะไปที่ถังรีไซเคิล คุณจึงกู้คืนได้
+Uninstalling…	กำลังถอนการติดตั้ง…
+Uninstall the official version	ถอนการติดตั้งเวอร์ชันทางการ
+Keep both	เก็บไว้ทั้งสอง
+Uninstall the official Craft Anything	ถอนการติดตั้ง Craft Anything ทางการ
+The official version was uninstalled. You're using this version.	ถอนการติดตั้งเวอร์ชันทางการแล้ว คุณกำลังใช้เวอร์ชันนี้
+It couldn't be uninstalled:	ถอนการติดตั้งไม่ได้:
+Install it from its download page instead.	ติดตั้งจากหน้าดาวน์โหลดแทน
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	คอมไพเลอร์ C และ C++ (GCC) และ CMake ฟรี ไม่ต้องมีบัญชี
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com) ฟรี ไม่ต้องมีบัญชี
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net) ฟรี ไม่ต้องมีบัญชี
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org) ที่ใช้เล่นเกม Lua ฟรี ไม่ต้องมีบัญชี
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org) ฟรี ไม่ต้องมีบัญชี
+C and C++ compiler (GCC)	คอมไพเลอร์ C และ C++ (GCC)
+Building projects written in C or C++	สร้างโปรเจกต์ที่เขียนด้วย C หรือ C++
+Building C and C++ projects with their libraries	สร้างโปรเจกต์ C และ C++ พร้อมไลบรารี
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	สร้างโปรเจกต์ที่เขียนด้วย C#
+Java JDK	Java JDK
+Building projects written in Java	สร้างโปรเจกต์ที่เขียนด้วย Java
+Building projects written in JavaScript, and web tools	สร้างโปรเจกต์ที่เขียนด้วย JavaScript และเครื่องมือเว็บ
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	สร้างเกมที่เขียนด้วย Lua
+Running Lua scripts and programs	รันสคริปต์และโปรแกรม Lua
+Keeping every version of a project	เก็บทุกเวอร์ชันของโปรเจกต์
+Keeping big files (models, sounds) in a project's versions	เก็บไฟล์ขนาดใหญ่ (โมเดล เสียง) ในเวอร์ชันของโปรเจกต์
+Faster C and C++ builds	สร้าง C และ C++ ได้เร็วขึ้น
+Converting and cutting video and sound	แปลงและตัดวิดีโอและเสียง
+Resizing and converting pictures and textures	ปรับขนาดและแปลงรูปภาพและเท็กซ์เจอร์
+Painting textures, sprites and concept art	วาดเท็กซ์เจอร์ สไปรต์ และคอนเซปต์อาร์ต
+Editing pictures and textures	แก้ไขรูปภาพและเท็กซ์เจอร์
+Drawing icons, logos and vector art	วาดไอคอน โลโก้ และภาพเวกเตอร์
+Recording and editing sound effects	บันทึกและแก้ไขเสียงเอฟเฟกต์
+Making music for games	ทำเพลงสำหรับเกม
+Drawing 2D game maps and levels	วาดแผนที่และด่านเกม 2D
+Cleaning, repairing and simplifying 3D meshes	ทำความสะอาด ซ่อม และลดรายละเอียดเมช 3D
+Making low-poly and voxel-style 3D models	สร้างโมเดล 3D แบบโลว์โพลีและสไตล์วอกเซล
+Drawing pixel art and sprite animations	วาดพิกเซลอาร์ตและแอนิเมชันสไปรต์
+Packing and unpacking archives	บีบอัดและแตกไฟล์

@@ -76,6 +76,17 @@ pub fn specs() -> Vec<ToolSpec> {
             run: project_preview,
         },
         ToolSpec {
+            id: "project_try_sandbox",
+            title: "Try a build in a safe sandbox",
+            summary: "This unofficial version's safe mode: start Windows Sandbox with the project's app/ folder shared read-only and the network off; a program built there starts by itself, anything else opens the folder. Everything in the sandbox is gone when it closes. Windows 10/11 Pro with Windows Sandbox turned on.",
+            beginner: "Opens what was built in a sealed-off Windows, so it can't touch your files.",
+            toolset: Toolset::Projects,
+            effects: Effects::LAUNCHES_PROCESS.union(Effects::WRITES_FILESYSTEM).union(Effects::EXECUTES_FOREIGN_CODE),
+            requires: Requires::Nothing,
+            input_schema: schema_of::<ProjectParams>,
+            run: project_try_sandbox,
+        },
+        ToolSpec {
             id: "project_open_folder",
             title: "Open a project's folder",
             summary: "Open the project's folder (or its app/ folder) in the file manager, or one of its pinned builds' folders.",
@@ -671,6 +682,58 @@ fn project_open_folder(_ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
     Ok(ToolOutput::Value(json!({"opened": dir.display().to_string()})))
 }
 
+// This unofficial version's safe mode: a build tried in Windows Sandbox.
+/// Windows Sandbox (Windows 10/11 Pro and Enterprise, once turned on in Windows features): a
+/// throwaway Windows where a build can be tried without reaching this computer's files.
+pub fn sandbox_program() -> Option<PathBuf> {
+    if !cfg!(windows) {
+        return None;
+    }
+    let windir = std::env::var_os("WINDIR").map(PathBuf::from)?;
+    Some(windir.join("System32").join("WindowsSandbox.exe")).filter(|p| p.is_file())
+}
+
+/// The Windows Sandbox setup that tries a build (this unofficial version): its folder is shared
+/// read-only, the network is off, and the program starts by itself when it's one that runs on a
+/// fresh Windows (else its folder opens there). Everything in the sandbox is gone when it closes.
+fn sandbox_config(app_dir: &std::path::Path, program: Option<(&std::path::Path, &[String])>) -> String {
+    const INSIDE: &str = r"C:\Users\WDAGUtilityAccount\Desktop\build";
+    let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;");
+    // A program inside the build's folder starts by itself; anything else (an interpreter, an
+    // editor) isn't in a fresh Windows, so the folder opens instead.
+    let start = program
+        .and_then(|(exe, args)| {
+            let rel = exe.strip_prefix(app_dir).ok()?;
+            let is_exe = exe.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"));
+            is_exe.then(|| {
+                let quoted: Vec<String> = args.iter().map(|a| format!("\"{a}\"")).collect();
+                format!(r#"cmd /c start "" /d "{INSIDE}" "{INSIDE}\{}" {}"#, rel.display(), quoted.join(" "))
+            })
+        })
+        .unwrap_or_else(|| format!("explorer.exe \"{INSIDE}\""));
+    format!(
+        "<Configuration>\n  <Networking>Disable</Networking>\n  <ClipboardRedirection>Disable</ClipboardRedirection>\n  <PrinterRedirection>Disable</PrinterRedirection>\n  <MappedFolders>\n    <MappedFolder>\n      <HostFolder>{}</HostFolder>\n      <SandboxFolder>{INSIDE}</SandboxFolder>\n      <ReadOnly>true</ReadOnly>\n    </MappedFolder>\n  </MappedFolders>\n  <LogonCommand>\n    <Command>{}</Command>\n  </LogonCommand>\n</Configuration>\n",
+        esc(&app_dir.display().to_string()),
+        esc(&start)
+    )
+}
+
+fn project_try_sandbox(_ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
+    let p: ProjectParams = parse_params(params)?;
+    let ws = open(&p.project)?;
+    let sandbox = sandbox_program().ok_or_else(|| {
+        ToolError::new(ErrorCode::NotSupported, "Windows Sandbox isn't on this computer.")
+            .with_remediation("Turn it on in Windows Features (Windows 10 or 11 Pro), restart, and try again.")
+    })?;
+    let app_dir = std::path::absolute(ws.app_dir()).unwrap_or_else(|_| ws.app_dir());
+    let launch = crate::outputs::launch(&app_dir, None);
+    let config = sandbox_config(&app_dir, launch.as_ref().map(|(p, a)| (p.as_path(), a.as_slice())));
+    let file = ws.root.join("safe-try.wsb");
+    std::fs::write(&file, config).map_err(|e| ToolError::io(file.display(), e))?;
+    craft_anything_platform::Process::new(&sandbox).arg(&file).label("Windows Sandbox").spawn()?;
+    Ok(ToolOutput::Value(json!({"started": true, "config": file.display().to_string()})))
+}
+
 /// The folder `project_open_folder` opens: the project, its app, or a pinned build's copy.
 fn folder_to_open(ws: &Workspace, app: bool, pin: Option<u32>) -> Result<PathBuf, ToolError> {
     Ok(match (pin, app) {
@@ -686,6 +749,23 @@ fn folder_to_open(ws: &Workspace, app: bool, pin: Option<u32>) -> Result<PathBuf
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Safe mode's sandbox: the build's folder is read-only, the network off, and a program in the
+    /// folder starts by itself; anything else opens the folder.
+    #[test]
+    fn the_sandbox_is_cut_off_and_starts_the_program() {
+        use std::path::Path;
+        let app = Path::new(r"C:\p\app");
+        let exe = app.join("target").join("game.exe");
+        let args = vec!["--full".to_string()];
+        let c = sandbox_config(app, Some((&exe, &args)));
+        assert!(c.contains("<Networking>Disable</Networking>") && c.contains("<ReadOnly>true</ReadOnly>"), "{c}");
+        assert!(c.contains(r"<HostFolder>C:\p\app</HostFolder>"), "{c}");
+        assert!(c.contains(r"Desktop\build\target\game.exe") && c.contains("&quot;--full&quot;"), "{c}");
+        let other = sandbox_config(app, Some((Path::new("godot.exe"), &[])));
+        assert!(other.contains("explorer.exe"), "{other}");
+        assert!(sandbox_config(app, None).contains("explorer.exe"));
+    }
     use crate::inbox::RequestKind;
     use crate::workspace::TargetRef;
     use crate::{CallOptions, Caller, Engine};

@@ -1649,3 +1649,62 @@ Install Blender	Blender installieren
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Ein API-Schlüssel wird pro Nutzung bezahlt: Jeder Build wird diesem Konto berechnet. Builds halten an, wenn ein Projekt {limit} erreicht (Einstellungen → Builds → KI-Ausgabenlimit pro Projekt).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Ein API-Schlüssel wird pro Nutzung bezahlt: Jeder Build wird diesem Konto berechnet. Gerade gibt es kein Ausgabenlimit (Einstellungen → Builds).
 Look for Claude Code again	Erneut nach Claude Code suchen
+As the request says	Wie es die Anfrage sagt
+{name} (on this computer)	{name} (auf diesem Computer)
+The next build moves it over. Send a message to start it.	Der nächste Build stellt es um. Schick eine Nachricht, um ihn zu starten.
+Change what it's built with	Ändern, womit es gebaut wird
+Now built with {stack}. The next build moves it over.	Jetzt mit {stack} gebaut. Der nächste Build stellt es um.
+Install {name}	{name} installieren
+Download it from its page and install it, then come back here.	Lade es von seiner Seite herunter und installiere es, dann komm hierher zurück.
+Each tool says whether it's on this computer; Install gets it for you.	Jedes Werkzeug zeigt, ob es auf diesem Computer ist; Installieren holt es für dich.
+Installing…	Wird installiert…
+Install	Installieren
+Download page	Downloadseite
+Not found	Nicht gefunden
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} wurde installiert. Falls es noch nicht gefunden wird, starte Craft Anything neu.
+Installed by ArtCraft Launcher in {path}	Von ArtCraft Launcher installiert in {path}
+In Windows' list of installed apps	In der Windows-Liste installierter Apps
+unknown version	unbekannte Version
+Look for the official Craft Anything	Nach dem offiziellen Craft Anything suchen
+The official Craft Anything is also installed	Das offizielle Craft Anything ist auch installiert
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Möchtest du es deinstallieren und nur diese Version verwenden? Deine Projekte und Einstellungen bleiben: Beide Versionen nutzen dieselben.
+Version {version}	Version {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Das Windows-eigene Deinstallationsprogramm entfernt eine installierte Kopie und fragt eventuell nach Erlaubnis. Die Kopie des Launchers kommt in den Papierkorb, du kannst sie also zurückholen.
+Uninstalling…	Wird deinstalliert…
+Uninstall the official version	Offizielle Version deinstallieren
+Keep both	Beide behalten
+Uninstall the official Craft Anything	Das offizielle Craft Anything deinstallieren
+The official version was uninstalled. You're using this version.	Die offizielle Version wurde deinstalliert. Du verwendest diese Version.
+It couldn't be uninstalled:	Es konnte nicht deinstalliert werden:
+Install it from its download page instead.	Installiere es stattdessen von seiner Downloadseite.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Ein C- und C++-Compiler (GCC) und CMake. Kostenlos, kein Konto nötig.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	Das .NET SDK (dotnet.microsoft.com). Kostenlos, kein Konto nötig.
+A Java JDK (adoptium.net). Free, no account needed.	Ein Java-JDK (adoptium.net). Kostenlos, kein Konto nötig.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), das Lua-Spiele ausführt. Kostenlos, kein Konto nötig.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Kostenlos, kein Konto nötig.
+C and C++ compiler (GCC)	C- und C++-Compiler (GCC)
+Building projects written in C or C++	Projekte in C oder C++ bauen
+Building C and C++ projects with their libraries	C- und C++-Projekte mit ihren Bibliotheken bauen
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Projekte in C# bauen
+Java JDK	Java-JDK
+Building projects written in Java	Projekte in Java bauen
+Building projects written in JavaScript, and web tools	Projekte in JavaScript bauen, und Web-Werkzeuge
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Spiele in Lua bauen
+Running Lua scripts and programs	Lua-Skripte und -Programme ausführen
+Keeping every version of a project	Jede Version eines Projekts aufbewahren
+Keeping big files (models, sounds) in a project's versions	Große Dateien (Modelle, Sounds) in den Versionen eines Projekts aufbewahren
+Faster C and C++ builds	Schnellere C- und C++-Builds
+Converting and cutting video and sound	Video und Ton umwandeln und schneiden
+Resizing and converting pictures and textures	Bilder und Texturen skalieren und umwandeln
+Painting textures, sprites and concept art	Texturen, Sprites und Konzeptkunst malen
+Editing pictures and textures	Bilder und Texturen bearbeiten
+Drawing icons, logos and vector art	Symbole, Logos und Vektorgrafiken zeichnen
+Recording and editing sound effects	Soundeffekte aufnehmen und bearbeiten
+Making music for games	Musik für Spiele machen
+Drawing 2D game maps and levels	2D-Spielkarten und Level zeichnen
+Cleaning, repairing and simplifying 3D meshes	3D-Meshes säubern, reparieren und vereinfachen
+Making low-poly and voxel-style 3D models	Low-Poly- und Voxel-3D-Modelle erstellen
+Drawing pixel art and sprite animations	Pixel-Art und Sprite-Animationen zeichnen
+Packing and unpacking archives	Archive packen und entpacken

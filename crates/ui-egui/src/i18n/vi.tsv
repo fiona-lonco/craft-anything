@@ -1649,3 +1649,62 @@ Install Blender	Cài Blender
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Khóa API trả theo mức dùng: mỗi lượt xây dựng được tính vào tài khoản đó. Các lượt xây dựng dừng khi dự án đạt {limit} (Cài đặt → Các lượt xây dựng → Hạn mức chi tiêu AI cho mỗi dự án).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Khóa API trả theo mức dùng: mỗi lượt xây dựng được tính vào tài khoản đó. Hiện không có hạn mức chi tiêu (Cài đặt → Các lượt xây dựng).
 Look for Claude Code again	Tìm lại Claude Code
+As the request says	Như yêu cầu nói
+{name} (on this computer)	{name} (trên máy này)
+The next build moves it over. Send a message to start it.	Lần dựng tới sẽ chuyển sang. Gửi một tin nhắn để bắt đầu.
+Change what it's built with	Đổi thứ dùng để dựng
+Now built with {stack}. The next build moves it over.	Giờ dựng bằng {stack}. Lần dựng tới sẽ chuyển sang.
+Install {name}	Cài {name}
+Download it from its page and install it, then come back here.	Tải về từ trang của nó và cài đặt, rồi quay lại đây.
+Each tool says whether it's on this computer; Install gets it for you.	Mỗi công cụ cho biết nó có trên máy này không; nút Cài sẽ lấy nó cho bạn.
+Installing…	Đang cài…
+Install	Cài
+Download page	Trang tải về
+Not found	Không tìm thấy
+{name} was installed. If it isn't found yet, restart Craft Anything.	Đã cài {name}. Nếu vẫn chưa thấy, hãy khởi động lại Craft Anything.
+Installed by ArtCraft Launcher in {path}	Được ArtCraft Launcher cài ở {path}
+In Windows' list of installed apps	Trong danh sách ứng dụng đã cài của Windows
+unknown version	phiên bản không rõ
+Look for the official Craft Anything	Tìm Craft Anything chính thức
+The official Craft Anything is also installed	Craft Anything chính thức cũng đã được cài
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Bạn có muốn gỡ nó và chỉ dùng phiên bản này không? Dự án và cài đặt của bạn vẫn giữ nguyên: cả hai phiên bản dùng chung.
+Version {version}	Phiên bản {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Trình gỡ cài đặt của Windows sẽ xóa bản đã cài và có thể xin quyền. Bản của launcher sẽ vào Thùng rác, nên bạn có thể khôi phục.
+Uninstalling…	Đang gỡ…
+Uninstall the official version	Gỡ phiên bản chính thức
+Keep both	Giữ cả hai
+Uninstall the official Craft Anything	Gỡ Craft Anything chính thức
+The official version was uninstalled. You're using this version.	Đã gỡ phiên bản chính thức. Bạn đang dùng phiên bản này.
+It couldn't be uninstalled:	Không gỡ được:
+Install it from its download page instead.	Hãy cài nó từ trang tải về.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Trình biên dịch C và C++ (GCC) và CMake. Miễn phí, không cần tài khoản.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Miễn phí, không cần tài khoản.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Miễn phí, không cần tài khoản.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), chạy trò chơi Lua. Miễn phí, không cần tài khoản.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Miễn phí, không cần tài khoản.
+C and C++ compiler (GCC)	Trình biên dịch C và C++ (GCC)
+Building projects written in C or C++	Dựng dự án viết bằng C hoặc C++
+Building C and C++ projects with their libraries	Dựng dự án C và C++ cùng thư viện của chúng
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Dựng dự án viết bằng C#
+Java JDK	Java JDK
+Building projects written in Java	Dựng dự án viết bằng Java
+Building projects written in JavaScript, and web tools	Dựng dự án viết bằng JavaScript, và công cụ web
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Dựng trò chơi viết bằng Lua
+Running Lua scripts and programs	Chạy script và chương trình Lua
+Keeping every version of a project	Giữ mọi phiên bản của dự án
+Keeping big files (models, sounds) in a project's versions	Giữ tệp lớn (mô hình, âm thanh) trong các phiên bản của dự án
+Faster C and C++ builds	Dựng C và C++ nhanh hơn
+Converting and cutting video and sound	Chuyển đổi và cắt video, âm thanh
+Resizing and converting pictures and textures	Đổi kích thước và chuyển đổi ảnh, texture
+Painting textures, sprites and concept art	Vẽ texture, sprite và concept art
+Editing pictures and textures	Chỉnh sửa ảnh và texture
+Drawing icons, logos and vector art	Vẽ biểu tượng, logo và hình vector
+Recording and editing sound effects	Thu và chỉnh hiệu ứng âm thanh
+Making music for games	Làm nhạc cho trò chơi
+Drawing 2D game maps and levels	Vẽ bản đồ và màn chơi 2D
+Cleaning, repairing and simplifying 3D meshes	Dọn dẹp, sửa và đơn giản hóa lưới 3D
+Making low-poly and voxel-style 3D models	Làm mô hình 3D low-poly và kiểu voxel
+Drawing pixel art and sprite animations	Vẽ pixel art và hoạt ảnh sprite
+Packing and unpacking archives	Nén và giải nén tệp lưu trữ

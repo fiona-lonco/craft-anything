@@ -3460,12 +3460,7 @@ echo '{"type":"turn.completed","usage":{"input_tokens":1,"output_tokens":1}}'
         ] {
             assert!(terminal_question(line).is_some(), "{line:?}");
         }
-        for line in [
-            "",
-            r#"{"type":"text","text":"Reply [Y/n] to confirm"}"#,
-            "Loaded cached credentials.",
-            "Building the first version...",
-        ] {
+        for line in ["", r#"{"type":"text","text":"Reply [Y/n] to confirm"}"#, "Loaded cached credentials.", "Building the first version..."] {
             assert!(terminal_question(line).is_none(), "{line:?}");
         }
         let long = format!("Continue? [Y/n] {}", "x".repeat(500));

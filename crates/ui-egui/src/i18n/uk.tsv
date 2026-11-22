@@ -1645,3 +1645,62 @@ This applies once you choose something to recreate above.	Це спрацює, �
 This server lists several chat models. Choose one:	Цей сервер має кілька моделей для чату. Виберіть одну:
 To answer one, write your answer in the message box at the bottom and send it.	Щоб відповісти на одне з них, напишіть відповідь у полі повідомлення внизу й надішліть її.
 Look for Claude Code again	Шукати Claude Code знову
+As the request says	Як сказано в запиті
+{name} (on this computer)	{name} (на цьому комп'ютері)
+The next build moves it over. Send a message to start it.	Наступна збірка перенесе його. Надішліть повідомлення, щоб почати.
+Change what it's built with	Змінити, на чому збирається
+Now built with {stack}. The next build moves it over.	Тепер збирається на {stack}. Наступна збірка перенесе його.
+Install {name}	Встановити {name}
+Download it from its page and install it, then come back here.	Завантажте зі сторінки програми та встановіть, потім поверніться сюди.
+Each tool says whether it's on this computer; Install gets it for you.	Для кожного інструмента видно, чи є він на цьому комп'ютері; «Встановити» отримає його за вас.
+Installing…	Встановлення…
+Install	Встановити
+Download page	Сторінка завантаження
+Not found	Не знайдено
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} встановлено. Якщо його ще не знайдено, перезапустіть Craft Anything.
+Installed by ArtCraft Launcher in {path}	Встановлено ArtCraft Launcher у {path}
+In Windows' list of installed apps	У списку встановлених застосунків Windows
+unknown version	невідома версія
+Look for the official Craft Anything	Шукати офіційний Craft Anything
+The official Craft Anything is also installed	Офіційний Craft Anything теж встановлено
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Видалити його й користуватися лише цією версією? Ваші проєкти й налаштування залишаться: обидві версії використовують ті самі.
+Version {version}	Версія {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Власний деінсталятор Windows видаляє встановлену копію і може попросити дозвіл. Копія лаунчера йде до Кошика, тож її можна повернути.
+Uninstalling…	Видалення…
+Uninstall the official version	Видалити офіційну версію
+Keep both	Залишити обидві
+Uninstall the official Craft Anything	Видалити офіційний Craft Anything
+The official version was uninstalled. You're using this version.	Офіційну версію видалено. Ви користуєтеся цією версією.
+It couldn't be uninstalled:	Не вдалося видалити:
+Install it from its download page instead.	Встановіть його зі сторінки завантаження.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Компілятор C і C++ (GCC) і CMake. Безкоштовно, без облікового запису.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Безкоштовно, без облікового запису.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Безкоштовно, без облікового запису.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), що запускає ігри на Lua. Безкоштовно, без облікового запису.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Безкоштовно, без облікового запису.
+C and C++ compiler (GCC)	Компілятор C і C++ (GCC)
+Building projects written in C or C++	Збирання проєктів на C або C++
+Building C and C++ projects with their libraries	Збирання проєктів на C і C++ з їхніми бібліотеками
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Збирання проєктів на C#
+Java JDK	Java JDK
+Building projects written in Java	Збирання проєктів на Java
+Building projects written in JavaScript, and web tools	Збирання проєктів на JavaScript і вебінструменти
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Збирання ігор на Lua
+Running Lua scripts and programs	Запуск скриптів і програм на Lua
+Keeping every version of a project	Зберігання кожної версії проєкту
+Keeping big files (models, sounds) in a project's versions	Зберігання великих файлів (моделей, звуків) у версіях проєкту
+Faster C and C++ builds	Швидші збірки C і C++
+Converting and cutting video and sound	Конвертування й нарізання відео та звуку
+Resizing and converting pictures and textures	Зміна розміру й конвертування зображень і текстур
+Painting textures, sprites and concept art	Малювання текстур, спрайтів і концепт-арту
+Editing pictures and textures	Редагування зображень і текстур
+Drawing icons, logos and vector art	Малювання іконок, логотипів і векторної графіки
+Recording and editing sound effects	Запис і редагування звукових ефектів
+Making music for games	Створення музики для ігор
+Drawing 2D game maps and levels	Малювання мап і рівнів 2D-ігор
+Cleaning, repairing and simplifying 3D meshes	Очищення, ремонт і спрощення 3D-сіток
+Making low-poly and voxel-style 3D models	Створення low-poly і воксельних 3D-моделей
+Drawing pixel art and sprite animations	Малювання піксель-арту й анімацій спрайтів
+Packing and unpacking archives	Пакування й розпакування архівів

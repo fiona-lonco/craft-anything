@@ -808,7 +808,10 @@ mod tests {
         };
         assert_eq!(f("Contar palabras ñ!", "wc").id(), "contar_palabras_n");
         let t = f(" Contar palabras ", " C:/tools/wc.exe ").tool().unwrap();
-        assert_eq!((t.id.as_str(), t.command.as_str(), t.args.as_slice()), ("contar_palabras", "C:/tools/wc.exe", ["--texto".to_string(), "{input}".into()].as_slice()));
+        assert_eq!(
+            (t.id.as_str(), t.command.as_str(), t.args.as_slice()),
+            ("contar_palabras", "C:/tools/wc.exe", ["--texto".to_string(), "{input}".into()].as_slice())
+        );
         assert_eq!(t.tool_id(), "my_contar_palabras");
         assert!(f("", "wc").tool().is_none(), "no name");
         assert!(f("Algo", "").tool().is_none(), "no command");
@@ -839,14 +842,17 @@ mod tests {
             name: " GitHub ".into(),
             env: "GITHUB_TOKEN = ghp_1
 
-  MODE=read  ".into(),
+  MODE=read  "
+                .into(),
             cwd: " C:/work ".into(),
             no_asking: true,
             ..Default::default()
         };
         assert_eq!(
             full.params(),
-            Some(serde_json::json!({"id": "gh", "command": "npx", "args": ["-y", "server"], "env": {"GITHUB_TOKEN": "ghp_1", "MODE": "read"}, "cwd": "C:/work", "name": "GitHub", "ask_first": false}))
+            Some(
+                serde_json::json!({"id": "gh", "command": "npx", "args": ["-y", "server"], "env": {"GITHUB_TOKEN": "ghp_1", "MODE": "read"}, "cwd": "C:/work", "name": "GitHub", "ask_first": false})
+            )
         );
         let remote = PluginForm { id: "docs".into(), place: "https://x/mcp".into(), headers: "Authorization: Bearer t".into(), ..Default::default() };
         assert_eq!(remote.params(), Some(serde_json::json!({"id": "docs", "url": "https://x/mcp", "headers": {"Authorization": "Bearer t"}})));

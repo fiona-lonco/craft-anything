@@ -1649,3 +1649,62 @@ Install Blender	Blender'ı yükle
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API anahtarı kullandıkça ödenir: her derleme o hesaba yansıtılır. Bir proje {limit} tutarına ulaşınca derlemeler durur (Ayarlar → Derlemeler → Proje başına yapay zekâ harcama sınırı).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API anahtarı kullandıkça ödenir: her derleme o hesaba yansıtılır. Şu anda harcama sınırı yok (Ayarlar → Derlemeler).
 Look for Claude Code again	Claude Code'u yeniden ara
+As the request says	İstekte dendiği gibi
+{name} (on this computer)	{name} (bu bilgisayarda)
+The next build moves it over. Send a message to start it.	Sonraki derleme taşıyacak. Başlatmak için bir mesaj gönder.
+Change what it's built with	Neyle derlendiğini değiştir
+Now built with {stack}. The next build moves it over.	Artık {stack} ile derleniyor. Sonraki derleme taşıyacak.
+Install {name}	{name} kur
+Download it from its page and install it, then come back here.	Kendi sayfasından indirip kur, sonra buraya dön.
+Each tool says whether it's on this computer; Install gets it for you.	Her araç bu bilgisayarda olup olmadığını gösterir; Kur onu senin için getirir.
+Installing…	Kuruluyor…
+Install	Kur
+Download page	İndirme sayfası
+Not found	Bulunamadı
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} kuruldu. Hâlâ bulunamıyorsa Craft Anything'i yeniden başlat.
+Installed by ArtCraft Launcher in {path}	ArtCraft Launcher tarafından {path} konumuna kuruldu
+In Windows' list of installed apps	Windows'un yüklü uygulamalar listesinde
+unknown version	bilinmeyen sürüm
+Look for the official Craft Anything	Resmî Craft Anything'i ara
+The official Craft Anything is also installed	Resmî Craft Anything de yüklü
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Onu kaldırıp yalnızca bu sürümü kullanmak ister misin? Projelerin ve ayarların kalır: iki sürüm de aynılarını kullanır.
+Version {version}	Sürüm {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Windows'un kendi kaldırıcısı yüklü kopyayı kaldırır ve izin isteyebilir. Başlatıcının kopyası Geri Dönüşüm Kutusu'na gider, yani geri getirebilirsin.
+Uninstalling…	Kaldırılıyor…
+Uninstall the official version	Resmî sürümü kaldır
+Keep both	İkisini de tut
+Uninstall the official Craft Anything	Resmî Craft Anything'i kaldır
+The official version was uninstalled. You're using this version.	Resmî sürüm kaldırıldı. Bu sürümü kullanıyorsun.
+It couldn't be uninstalled:	Kaldırılamadı:
+Install it from its download page instead.	Bunun yerine indirme sayfasından kur.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Bir C ve C++ derleyicisi (GCC) ve CMake. Ücretsiz, hesap gerekmez.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Ücretsiz, hesap gerekmez.
+A Java JDK (adoptium.net). Free, no account needed.	Bir Java JDK (adoptium.net). Ücretsiz, hesap gerekmez.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	Lua oyunlarını çalıştıran LÖVE (love2d.org). Ücretsiz, hesap gerekmez.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Ücretsiz, hesap gerekmez.
+C and C++ compiler (GCC)	C ve C++ derleyicisi (GCC)
+Building projects written in C or C++	C veya C++ ile yazılmış projeleri derlemek
+Building C and C++ projects with their libraries	C ve C++ projelerini kütüphaneleriyle derlemek
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	C# ile yazılmış projeleri derlemek
+Java JDK	Java JDK
+Building projects written in Java	Java ile yazılmış projeleri derlemek
+Building projects written in JavaScript, and web tools	JavaScript ile yazılmış projeleri derlemek ve web araçları
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Lua ile yazılmış oyunları derlemek
+Running Lua scripts and programs	Lua betiklerini ve programlarını çalıştırmak
+Keeping every version of a project	Bir projenin her sürümünü saklamak
+Keeping big files (models, sounds) in a project's versions	Büyük dosyaları (modeller, sesler) proje sürümlerinde saklamak
+Faster C and C++ builds	Daha hızlı C ve C++ derlemeleri
+Converting and cutting video and sound	Video ve sesi dönüştürmek ve kesmek
+Resizing and converting pictures and textures	Resimleri ve dokuları yeniden boyutlandırmak ve dönüştürmek
+Painting textures, sprites and concept art	Doku, sprite ve konsept çizimi boyamak
+Editing pictures and textures	Resimleri ve dokuları düzenlemek
+Drawing icons, logos and vector art	Simge, logo ve vektör çizimler yapmak
+Recording and editing sound effects	Ses efektlerini kaydetmek ve düzenlemek
+Making music for games	Oyunlar için müzik yapmak
+Drawing 2D game maps and levels	2D oyun haritaları ve bölümleri çizmek
+Cleaning, repairing and simplifying 3D meshes	3D örgüleri temizlemek, onarmak ve sadeleştirmek
+Making low-poly and voxel-style 3D models	Low-poly ve voksel tarzı 3D modeller yapmak
+Drawing pixel art and sprite animations	Piksel sanatı ve sprite animasyonları çizmek
+Packing and unpacking archives	Arşivleri paketlemek ve açmak

@@ -88,7 +88,8 @@ fn parse(text: &str) -> Result<Table, toml::de::Error> {
 /// A request as `asked_by` phrases are matched: lower-case words, punctuation turned into
 /// spaces, padded with spaces (`"Use Next.js, shadcn/ui"` → `" use next js shadcn ui "`).
 pub fn words(request: &str) -> String {
-    let lower = request.to_lowercase();
+    // "C++" and "C#" would read as "c" once punctuation is gone (this unofficial version).
+    let lower = request.to_lowercase().replace("c++", " cpp ").replace("c#", " csharp ");
     format!(" {} ", lower.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" "))
 }
 

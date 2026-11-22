@@ -299,7 +299,12 @@ impl RebuildRun {
                     let _ = std::fs::remove_file(ws.transcript_path());
                 }
                 // What the project may still charge to the key (this unofficial version).
-                let limit = hub.engine.try_session().map(|s| s.settings.build.clone()).unwrap_or_else(|| craft_anything_engine::Settings::load_from(&hub.settings_path()).build).spend_limit();
+                let limit = hub
+                    .engine
+                    .try_session()
+                    .map(|s| s.settings.build.clone())
+                    .unwrap_or_else(|| craft_anything_engine::Settings::load_from(&hub.settings_path()).build)
+                    .spend_limit();
                 let spend_limit = limit.map(|limit_usd| crate::agent::SpendLimit { project: ws.root.clone(), limit_usd });
                 Some(hub.start_builder(&entry, opts.beginner, Some(ws.transcript_path()), run_deep, Some(notes::notes_dir(&ws.inbox_dir())), spend_limit)?)
             }
@@ -757,7 +762,7 @@ impl Worker {
     /// The editor for a game-engine stack. An engine that isn't ready stops the run before any
     /// work, with the way to get it.
     fn find_editor(&self, stack: &str) -> Result<Option<PathBuf>, ToolError> {
-        let Some(b) = game::Builder::from_stack(stack).filter(|b| !matches!(b, game::Builder::Rust | game::Builder::Go | game::Builder::Python)) else { return Ok(None) };
+        let Some(b) = game::Builder::from_stack(stack).filter(|b| b.has_editor()) else { return Ok(None) };
         let store = self.engine.session().settings.engine_store_dir();
         let inv = game::inventory(&game::Places::here(store));
         match inv.best(b) {
@@ -925,7 +930,25 @@ impl Worker {
         // A builder on another computer runs that computer's programs, not this one's.
         let go = if remote { None } else { s.settings.engine_path("go") };
         let blender = if remote { None } else { s.settings.engine_path("blender") };
+        // The rest of Settings → Engines' extra programs, for the brief (not Go and Blender: they have their own notes).
+        let tools: Vec<(&'static str, PathBuf)> = if remote {
+            Vec::new()
+        } else {
+            craft_anything_engines::get_tools::GETTING
+                .iter()
+                .filter(|g| !matches!(g.id, "go" | "blender" | "chromium" | "mitmdump" | "ilspy" | "tshark"))
+                .filter_map(|g| s.settings.engine_path(g.id).map(|p| (g.id, p)))
+                .collect()
+        };
         drop(s);
+        // Read before the brief borrows the project: the move is told once, then forgotten.
+        let stack_note = match ws.manifest.stack_changed_from.take() {
+            Some(from) => {
+                ws.save()?;
+                (!first).then(|| brief::stack_change_note(&from, &ws.manifest.stack))
+            }
+            None => None,
+        };
         let cx = BriefCx {
             ws,
             deep,
@@ -938,6 +961,7 @@ impl Worker {
             sees_pictures,
             go: go.as_deref(),
             blender: blender.as_deref(),
+            tools: &tools,
         };
         // The project's settings as they are now, for an agent that carries on its session.
         let now = || kind.follow_up_sections(&cx).iter().map(|s| format!("\n\n{s}")).collect::<String>() + &pictures_reminder(ws, sees_pictures);
@@ -952,6 +976,15 @@ impl Worker {
                 if api_loop { format!("{API_BUILDER}{}\n\n{b}", if sees_pictures { "" } else { BLIND_BUILDER }) } else { b }
             }
         };
+        // The person changed the stack since the last build (this unofficial version): the app moves
+        // over. A project that hasn't built yet starts in the new stack from its brief.
+        if let Some(note) = stack_note {
+            prompt.push_str(&format!(
+                "
+
+{note}"
+            ));
+        }
         // The extraction step left the original's files in app/Original/: the builder starts from them.
         if first && ws.app_dir().join(ORIGINALS_MANIFEST).is_file() {
             prompt.push_str(ORIGINALS_READY);

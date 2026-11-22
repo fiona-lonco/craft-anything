@@ -12,12 +12,14 @@ pub mod cutter;
 pub mod frida;
 pub mod game;
 pub mod gdb;
+pub mod get_tools;
 pub mod ghidra;
 pub mod install;
 pub mod jadx;
 #[cfg(test)]
 mod known_roots_tests;
 pub mod mcp_client;
+pub mod official;
 pub mod rizin;
 pub mod table;
 #[cfg(feature = "wasm-plugins")]
@@ -100,8 +102,10 @@ pub fn locate(id: &str, overrides: &dyn ToolPathLookup, store: &Path) -> Option<
     locate_configured(id, overrides, store).or_else(|| {
         let e = engine(id)?;
         find_on_path(e.host_exes())
+            .map(|p| get_tools::real_program(&p))
             .or_else(|| e.known_install_paths().into_iter().find(|p| p.is_file()))
             .or_else(|| find_in_known_roots(id, e.host_exes(), &e.known_root_folders()))
+            .or_else(|| get_tools::find_got(id, e.host_exes()))
     })
 }
 

@@ -1645,3 +1645,62 @@ This applies once you choose something to recreate above.	Ini berlaku setelah An
 This server lists several chat models. Choose one:	Server ini mencantumkan beberapa model obrolan. Pilih satu:
 To answer one, write your answer in the message box at the bottom and send it.	Untuk menjawab salah satunya, tulis jawaban Anda di kotak pesan di bagian bawah lalu kirim.
 Look for Claude Code again	Cari Claude Code lagi
+As the request says	Sesuai permintaan
+{name} (on this computer)	{name} (di komputer ini)
+The next build moves it over. Send a message to start it.	Build berikutnya akan memindahkannya. Kirim pesan untuk memulai.
+Change what it's built with	Ubah alat untuk membangunnya
+Now built with {stack}. The next build moves it over.	Sekarang dibangun dengan {stack}. Build berikutnya akan memindahkannya.
+Install {name}	Pasang {name}
+Download it from its page and install it, then come back here.	Unduh dari halamannya lalu pasang, kemudian kembali ke sini.
+Each tool says whether it's on this computer; Install gets it for you.	Setiap alat menunjukkan apakah ada di komputer ini; Pasang akan mengambilkannya untukmu.
+Installing…	Memasang…
+Install	Pasang
+Download page	Halaman unduhan
+Not found	Tidak ditemukan
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} sudah dipasang. Jika belum ditemukan, mulai ulang Craft Anything.
+Installed by ArtCraft Launcher in {path}	Dipasang oleh ArtCraft Launcher di {path}
+In Windows' list of installed apps	Di daftar aplikasi terpasang Windows
+unknown version	versi tidak diketahui
+Look for the official Craft Anything	Cari Craft Anything resmi
+The official Craft Anything is also installed	Craft Anything resmi juga terpasang
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Mau menghapusnya dan memakai versi ini saja? Proyek dan pengaturanmu tetap ada: kedua versi memakai yang sama.
+Version {version}	Versi {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Penghapus bawaan Windows menghapus salinan yang terpasang dan mungkin meminta izin. Salinan launcher masuk ke Recycle Bin, jadi bisa dikembalikan.
+Uninstalling…	Menghapus…
+Uninstall the official version	Hapus versi resmi
+Keep both	Simpan keduanya
+Uninstall the official Craft Anything	Hapus Craft Anything resmi
+The official version was uninstalled. You're using this version.	Versi resmi sudah dihapus. Kamu memakai versi ini.
+It couldn't be uninstalled:	Tidak bisa dihapus:
+Install it from its download page instead.	Pasang dari halaman unduhannya saja.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Kompiler C dan C++ (GCC) serta CMake. Gratis, tanpa akun.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Gratis, tanpa akun.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Gratis, tanpa akun.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), untuk menjalankan game Lua. Gratis, tanpa akun.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Gratis, tanpa akun.
+C and C++ compiler (GCC)	Kompiler C dan C++ (GCC)
+Building projects written in C or C++	Membangun proyek yang ditulis dalam C atau C++
+Building C and C++ projects with their libraries	Membangun proyek C dan C++ beserta pustakanya
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Membangun proyek yang ditulis dalam C#
+Java JDK	Java JDK
+Building projects written in Java	Membangun proyek yang ditulis dalam Java
+Building projects written in JavaScript, and web tools	Membangun proyek yang ditulis dalam JavaScript, dan alat web
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Membangun game yang ditulis dalam Lua
+Running Lua scripts and programs	Menjalankan skrip dan program Lua
+Keeping every version of a project	Menyimpan setiap versi proyek
+Keeping big files (models, sounds) in a project's versions	Menyimpan file besar (model, suara) di versi proyek
+Faster C and C++ builds	Build C dan C++ lebih cepat
+Converting and cutting video and sound	Mengonversi dan memotong video dan suara
+Resizing and converting pictures and textures	Mengubah ukuran dan mengonversi gambar dan tekstur
+Painting textures, sprites and concept art	Melukis tekstur, sprite, dan concept art
+Editing pictures and textures	Mengedit gambar dan tekstur
+Drawing icons, logos and vector art	Menggambar ikon, logo, dan seni vektor
+Recording and editing sound effects	Merekam dan mengedit efek suara
+Making music for games	Membuat musik untuk game
+Drawing 2D game maps and levels	Menggambar peta dan level game 2D
+Cleaning, repairing and simplifying 3D meshes	Membersihkan, memperbaiki, dan menyederhanakan mesh 3D
+Making low-poly and voxel-style 3D models	Membuat model 3D low-poly dan bergaya voxel
+Drawing pixel art and sprite animations	Menggambar pixel art dan animasi sprite
+Packing and unpacking archives	Mengemas dan membongkar arsip

@@ -28,6 +28,7 @@ pub mod make;
 pub mod manage;
 #[cfg(target_os = "macos")]
 pub mod menu;
+pub mod original;
 pub mod palette;
 pub mod paste;
 pub mod pins;
@@ -41,6 +42,7 @@ pub mod slash;
 pub mod state;
 pub mod theme;
 pub mod titlebar;
+pub mod tool_get;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod unofficial;
 pub mod usage;
@@ -232,8 +234,6 @@ pub enum Done {
     /// Ghidra and its Java were downloaded and set up for Deep mode.
     GhidraGot,
     /// A tool started by a button finished (see `CraftApp::act`).
-    /// Blender was installed with winget (this unofficial version).
-    BlenderGot,
     Acted {
         tool: &'static str,
         params: Value,
@@ -557,6 +557,10 @@ pub struct CraftApp {
     pub kinds: craft_anything_ai::rebuild::KindRegistry,
     /// Game engines on this computer (`None` until the first look finishes).
     pub game_engines: Option<craft_anything_engines::game::Inventory>,
+    /// Settings → Engines' tools: where each was found, and installs running (this unofficial version).
+    pub tools: tool_get::ToolLook,
+    /// The official Craft Anything on this computer, and whether to uninstall it (this unofficial version).
+    pub original: original::OriginalLook,
     /// Which asset providers have a key set up, by provider id (`None` until checked; the keys
     /// themselves never come into the app).
     pub asset_keys: Option<std::collections::BTreeMap<String, bool>>,
@@ -683,6 +687,8 @@ impl CraftApp {
             previews: Default::default(),
             kinds: craft_anything_ai::rebuild::KindRegistry::built_in(),
             game_engines: None,
+            tools: tool_get::ToolLook::default(),
+            original: original::OriginalLook::default(),
             asset_keys: None,
             backend_keys: None,
             backend_keys_request: 0,
@@ -1101,6 +1107,20 @@ impl CraftApp {
                 self.toast(tr("Called done. A new message carries on from here."), false);
             }
             ("project_approvals_set", r) => self.approval_set(r),
+            ("engines_install", r) if params["engine"].as_str().is_some_and(|id| self.tools.installing.iter().any(|(i, _)| *i == id)) => {
+                tool_get::installed(self, params, r)
+            }
+            ("setup_official_find", Ok(v)) => original::found(self, &v),
+            ("setup_official_find", Err(_)) => {}
+            ("setup_official_uninstall", r) => original::removed(self, r),
+            ("project_stack_set", Ok(v)) => {
+                if let Some(ws) = self.workspace.as_mut().filter(|w| v["project"].as_str().is_some_and(|p| w.root == std::path::Path::new(p))) {
+                    let _ = ws.reload();
+                }
+                let stack = v["stack"].as_str().unwrap_or_default().to_string();
+                self.toast(crate::i18n::trf("Now built with {stack}. The next build moves it over.", &[("stack", &stack)]), false);
+            }
+            ("project_stack_set", Err(e)) => self.toast(e.for_people(), true),
             ("project_questions_set", Ok(v)) => {
                 // What was saved (the person's other changes on disk come along).
                 if let Some(ws) = self.workspace.as_mut().filter(|w| v["project"].as_str().is_some_and(|p| w.root == std::path::Path::new(p))) {
@@ -1650,13 +1670,6 @@ impl CraftApp {
             Done::Preview { path, image } => self.preview_ready(path, image),
             Done::Tool { tool, params, route, result } => self.tool_done(tool, params, route, result),
             Done::Acted { tool, params, result } => self.acted(job, tool, &params, result),
-            Done::BlenderGot => {
-                self.toast(crate::i18n::trf("{name} is ready.", &[("name", "Blender")]), false);
-                if self.settings.engines.tools.blender.is_none() {
-                    self.settings.engines.tools.blender = self.settings.engine_path("blender");
-                    self.settings_changed();
-                }
-            }
             Done::Opened { path, result } => match result {
                 Ok(v) => {
                     // Another target: a new conversation, so answers about two things don't mix.
@@ -2103,6 +2116,8 @@ impl CraftApp {
         settings_ui::show(self, &ctx);
         #[cfg(not(target_arch = "wasm32"))]
         unofficial::show(self, &ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        original::show(self, &ctx);
         home::modals(self, &ctx);
         self.toasts(&ctx);
         widgets::text_focus_ring(&ctx);

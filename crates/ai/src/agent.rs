@@ -330,7 +330,17 @@ impl SpendLimit {
 impl Default for LoopConfig {
     /// Deep, so a conversation started without an explicit mode keeps the old, safe behavior.
     fn default() -> Self {
-        Self { beginner: false, prices: BTreeMap::new(), transcript: None, deep: true, context_tokens: 0, lean_for_local: false, logs: None, notes: None, spend_limit: None }
+        Self {
+            beginner: false,
+            prices: BTreeMap::new(),
+            transcript: None,
+            deep: true,
+            context_tokens: 0,
+            lean_for_local: false,
+            logs: None,
+            notes: None,
+            spend_limit: None,
+        }
     }
 }
 
@@ -639,8 +649,12 @@ impl AgentLoop {
                     if repeats >= REPEAT_STOP {
                         self.record_unrun_tools(&uses);
                         self.emit(AgentEvent::Error {
-                            message: format!("The model made the same call {repeats} times in a row without getting anywhere, so this step stopped before spending more."),
-                            remediation: Some("Say what to do differently in a message, or try a stronger model. Try again carries on from the project as it is.".into()),
+                            message: format!(
+                                "The model made the same call {repeats} times in a row without getting anywhere, so this step stopped before spending more."
+                            ),
+                            remediation: Some(
+                                "Say what to do differently in a message, or try a stronger model. Try again carries on from the project as it is.".into(),
+                            ),
                             log: None,
                         });
                         break;
@@ -1499,7 +1513,7 @@ pub(crate) mod tests {
         let c = vec![("3".to_string(), "build_file_read".to_string(), serde_json::json!({"path": "b"}))];
         assert_eq!(calls_signature(&a), calls_signature(&b), "ids don't matter");
         assert_ne!(calls_signature(&a), calls_signature(&c));
-        assert!(REPEAT_NUDGE < REPEAT_STOP);
+        const { assert!(REPEAT_NUDGE < REPEAT_STOP) };
     }
 
     #[test]

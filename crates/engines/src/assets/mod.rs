@@ -81,7 +81,9 @@ impl CustomModel {
         match self.kind {
             CustomKind::Fal => {
                 let e = self.endpoint.trim().trim_matches('/');
-                let e = ["https://fal.ai/models/", "https://fal.run/", "http://fal.ai/models/", "fal.ai/models/"].iter().fold(e, |e, p| e.strip_prefix(p).unwrap_or(e));
+                let e = ["https://fal.ai/models/", "https://fal.run/", "http://fal.ai/models/", "fal.ai/models/"]
+                    .iter()
+                    .fold(e, |e, p| e.strip_prefix(p).unwrap_or(e));
                 e.trim_matches('/').to_string()
             }
             CustomKind::Http | CustomKind::Command => self.endpoint.trim().to_string(),
@@ -290,7 +292,10 @@ impl Model3d {
     /// or program of the person's own whose setup doesn't ask for `{image_url}`.
     pub fn takes_words(&self) -> bool {
         self.custom.as_ref().is_some_and(|c| {
-            c.kind != CustomKind::Fal && !c.body.contains("{image_url}") && !c.args.iter().any(|a| a.contains("{image_url}")) && !c.endpoint.contains("{image_url}")
+            c.kind != CustomKind::Fal
+                && !c.body.contains("{image_url}")
+                && !c.args.iter().any(|a| a.contains("{image_url}"))
+                && !c.endpoint.contains("{image_url}")
         })
     }
 

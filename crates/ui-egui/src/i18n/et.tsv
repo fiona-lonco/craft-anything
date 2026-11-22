@@ -1649,3 +1649,62 @@ Install Blender	Paigalda Blender
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API-võtme eest makstakse kasutuse järgi: iga ehitus võetakse sellelt kontolt. Ehitused peatuvad, kui projekt jõuab {limit}-ni (Seaded → Ehitused → Tehisaru kulupiir projekti kohta).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API-võtme eest makstakse kasutuse järgi: iga ehitus võetakse sellelt kontolt. Praegu kulupiiri pole (Seaded → Ehitused).
 Look for Claude Code again	Otsi Claude Code uuesti
+As the request says	Nagu päring ütleb
+{name} (on this computer)	{name} (selles arvutis)
+The next build moves it over. Send a message to start it.	Järgmine ehitus viib selle üle. Saada sõnum, et see alustada.
+Change what it's built with	Muuda, millega see ehitatakse
+Now built with {stack}. The next build moves it over.	Nüüd ehitatakse {stack} abil. Järgmine ehitus viib selle üle.
+Install {name}	Paigalda {name}
+Download it from its page and install it, then come back here.	Laadi see oma lehelt alla ja paigalda, siis tule siia tagasi.
+Each tool says whether it's on this computer; Install gets it for you.	Iga tööriista juures on näha, kas see on selles arvutis; Paigalda hangib selle sinu eest.
+Installing…	Paigaldamine…
+Install	Paigalda
+Download page	Allalaadimise leht
+Not found	Ei leitud
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} paigaldati. Kui seda veel ei leita, taaskäivita Craft Anything.
+Installed by ArtCraft Launcher in {path}	Paigaldas ArtCraft Launcher kausta {path}
+In Windows' list of installed apps	Windowsi paigaldatud rakenduste loendis
+unknown version	tundmatu versioon
+Look for the official Craft Anything	Otsi ametlikku Craft Anythingut
+The official Craft Anything is also installed	Ka ametlik Craft Anything on paigaldatud
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Kas soovid selle eemaldada ja kasutada ainult seda versiooni? Sinu projektid ja seaded jäävad: mõlemad versioonid kasutavad samu.
+Version {version}	Versioon {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Windowsi enda eemaldaja eemaldab paigaldatud koopia ja võib küsida luba. Launcheri koopia läheb prügikasti, nii et saad selle tagasi tuua.
+Uninstalling…	Eemaldamine…
+Uninstall the official version	Eemalda ametlik versioon
+Keep both	Hoia mõlemad alles
+Uninstall the official Craft Anything	Eemalda ametlik Craft Anything
+The official version was uninstalled. You're using this version.	Ametlik versioon eemaldati. Kasutad seda versiooni.
+It couldn't be uninstalled:	Seda ei õnnestunud eemaldada:
+Install it from its download page instead.	Paigalda see hoopis selle allalaadimise lehelt.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	C ja C++ kompilaator (GCC) ja CMake. Tasuta, kontot pole vaja.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Tasuta, kontot pole vaja.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Tasuta, kontot pole vaja.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), mis käivitab Lua mänge. Tasuta, kontot pole vaja.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Tasuta, kontot pole vaja.
+C and C++ compiler (GCC)	C ja C++ kompilaator (GCC)
+Building projects written in C or C++	C- või C++-projektide ehitamine
+Building C and C++ projects with their libraries	C- ja C++-projektide ehitamine koos teekidega
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	C#-projektide ehitamine
+Java JDK	Java JDK
+Building projects written in Java	Java-projektide ehitamine
+Building projects written in JavaScript, and web tools	JavaScripti projektide ehitamine ja veebitööriistad
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Lua mängude ehitamine
+Running Lua scripts and programs	Lua skriptide ja programmide käivitamine
+Keeping every version of a project	Projekti iga versiooni hoidmine
+Keeping big files (models, sounds) in a project's versions	Suurte failide (mudelid, helid) hoidmine projekti versioonides
+Faster C and C++ builds	Kiiremad C- ja C++-ehitused
+Converting and cutting video and sound	Video ja heli teisendamine ja lõikamine
+Resizing and converting pictures and textures	Piltide ja tekstuuride suuruse muutmine ja teisendamine
+Painting textures, sprites and concept art	Tekstuuride, spraitide ja kontseptkunsti maalimine
+Editing pictures and textures	Piltide ja tekstuuride töötlemine
+Drawing icons, logos and vector art	Ikoonide, logode ja vektorgraafika joonistamine
+Recording and editing sound effects	Heliefektide salvestamine ja töötlemine
+Making music for games	Muusika tegemine mängudele
+Drawing 2D game maps and levels	2D-mängude kaartide ja tasemete joonistamine
+Cleaning, repairing and simplifying 3D meshes	3D-võrgustike puhastamine, parandamine ja lihtsustamine
+Making low-poly and voxel-style 3D models	Low-poly ja vokselistiilis 3D-mudelite tegemine
+Drawing pixel art and sprite animations	Pikslikunsti ja spraitanimatsioonide joonistamine
+Packing and unpacking archives	Arhiivide pakkimine ja lahtipakkimine

@@ -1649,3 +1649,62 @@ Install Blender	Blender 설치
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API 키는 사용한 만큼 결제됩니다. 빌드마다 그 계정에 청구됩니다. 프로젝트가 {limit}에 이르면 빌드가 멈춥니다(설정 → 빌드 → 프로젝트별 AI 지출 한도).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API 키는 사용한 만큼 결제됩니다. 빌드마다 그 계정에 청구됩니다. 지금은 지출 한도가 없습니다(설정 → 빌드).
 Look for Claude Code again	Claude Code 다시 찾기
+As the request says	요청에 적힌 대로
+{name} (on this computer)	{name} (이 컴퓨터에 있음)
+The next build moves it over. Send a message to start it.	다음 빌드에서 옮깁니다. 메시지를 보내면 시작됩니다.
+Change what it's built with	무엇으로 만들지 바꾸기
+Now built with {stack}. The next build moves it over.	이제 {stack}(으)로 만듭니다. 다음 빌드에서 옮깁니다.
+Install {name}	{name} 설치
+Download it from its page and install it, then come back here.	공식 페이지에서 내려받아 설치한 뒤 여기로 돌아오세요.
+Each tool says whether it's on this computer; Install gets it for you.	도구마다 이 컴퓨터에 있는지 표시됩니다. 설치를 누르면 대신 받아 줍니다.
+Installing…	설치 중…
+Install	설치
+Download page	다운로드 페이지
+Not found	찾을 수 없음
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name}을(를) 설치했습니다. 아직 찾지 못하면 Craft Anything을 다시 시작하세요.
+Installed by ArtCraft Launcher in {path}	ArtCraft Launcher가 {path}에 설치함
+In Windows' list of installed apps	Windows 설치된 앱 목록에 있음
+unknown version	알 수 없는 버전
+Look for the official Craft Anything	공식 Craft Anything 찾기
+The official Craft Anything is also installed	공식 Craft Anything도 설치되어 있습니다
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	제거하고 이 버전만 사용할까요? 프로젝트와 설정은 그대로 남습니다. 두 버전이 같은 것을 씁니다.
+Version {version}	버전 {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	설치된 사본은 Windows 자체 제거 프로그램이 지우며 권한을 물을 수 있습니다. 런처의 사본은 휴지통으로 가므로 되살릴 수 있습니다.
+Uninstalling…	제거 중…
+Uninstall the official version	공식 버전 제거
+Keep both	둘 다 유지
+Uninstall the official Craft Anything	공식 Craft Anything 제거
+The official version was uninstalled. You're using this version.	공식 버전을 제거했습니다. 이 버전을 사용하고 있습니다.
+It couldn't be uninstalled:	제거하지 못했습니다:
+Install it from its download page instead.	대신 다운로드 페이지에서 설치하세요.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	C와 C++ 컴파일러(GCC)와 CMake. 무료, 계정 필요 없음.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK(dotnet.microsoft.com). 무료, 계정 필요 없음.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK(adoptium.net). 무료, 계정 필요 없음.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	Lua 게임을 실행하는 LÖVE(love2d.org). 무료, 계정 필요 없음.
+Node.js (nodejs.org). Free, no account needed.	Node.js(nodejs.org). 무료, 계정 필요 없음.
+C and C++ compiler (GCC)	C와 C++ 컴파일러(GCC)
+Building projects written in C or C++	C 또는 C++로 작성된 프로젝트 빌드
+Building C and C++ projects with their libraries	라이브러리와 함께 C와 C++ 프로젝트 빌드
+.NET SDK (C#)	.NET SDK(C#)
+Building projects written in C#	C#으로 작성된 프로젝트 빌드
+Java JDK	Java JDK
+Building projects written in Java	Java로 작성된 프로젝트 빌드
+Building projects written in JavaScript, and web tools	JavaScript로 작성된 프로젝트 빌드와 웹 도구
+LÖVE (Lua)	LÖVE(Lua)
+Building games written in Lua	Lua로 작성된 게임 빌드
+Running Lua scripts and programs	Lua 스크립트와 프로그램 실행
+Keeping every version of a project	프로젝트의 모든 버전 보관
+Keeping big files (models, sounds) in a project's versions	큰 파일(모델, 소리)을 프로젝트 버전에 보관
+Faster C and C++ builds	더 빠른 C와 C++ 빌드
+Converting and cutting video and sound	동영상과 소리 변환 및 자르기
+Resizing and converting pictures and textures	그림과 텍스처 크기 조정 및 변환
+Painting textures, sprites and concept art	텍스처, 스프라이트, 콘셉트 아트 그리기
+Editing pictures and textures	그림과 텍스처 편집
+Drawing icons, logos and vector art	아이콘, 로고, 벡터 아트 그리기
+Recording and editing sound effects	효과음 녹음 및 편집
+Making music for games	게임 음악 만들기
+Drawing 2D game maps and levels	2D 게임 지도와 레벨 그리기
+Cleaning, repairing and simplifying 3D meshes	3D 메시 정리, 복구, 단순화
+Making low-poly and voxel-style 3D models	로우폴리와 복셀 스타일 3D 모델 만들기
+Drawing pixel art and sprite animations	픽셀 아트와 스프라이트 애니메이션 그리기
+Packing and unpacking archives	압축 파일 묶기와 풀기

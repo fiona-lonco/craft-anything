@@ -1649,3 +1649,62 @@ Install Blender	Установить Blender
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Ключ API оплачивается за использование: каждая сборка списывается с этого аккаунта. Сборки останавливаются, когда проект достигает {limit} (Настройки → Сборки → Лимит расходов на ИИ для проекта).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Ключ API оплачивается за использование: каждая сборка списывается с этого аккаунта. Сейчас лимита расходов нет (Настройки → Сборки).
 Look for Claude Code again	Искать Claude Code снова
+As the request says	Как сказано в запросе
+{name} (on this computer)	{name} (на этом компьютере)
+The next build moves it over. Send a message to start it.	Следующая сборка перенесёт его. Отправьте сообщение, чтобы начать.
+Change what it's built with	Изменить, на чём собирается
+Now built with {stack}. The next build moves it over.	Теперь собирается на {stack}. Следующая сборка перенесёт его.
+Install {name}	Установить {name}
+Download it from its page and install it, then come back here.	Скачайте со страницы программы и установите, затем вернитесь сюда.
+Each tool says whether it's on this computer; Install gets it for you.	Для каждого инструмента видно, есть ли он на этом компьютере; «Установить» получит его за вас.
+Installing…	Установка…
+Install	Установить
+Download page	Страница загрузки
+Not found	Не найдено
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} установлен. Если он ещё не находится, перезапустите Craft Anything.
+Installed by ArtCraft Launcher in {path}	Установлено ArtCraft Launcher в {path}
+In Windows' list of installed apps	В списке установленных приложений Windows
+unknown version	неизвестная версия
+Look for the official Craft Anything	Искать официальный Craft Anything
+The official Craft Anything is also installed	Официальный Craft Anything тоже установлен
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Удалить его и пользоваться только этой версией? Ваши проекты и настройки останутся: обе версии используют одни и те же.
+Version {version}	Версия {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Собственный деинсталлятор Windows удаляет установленную копию и может запросить разрешение. Копия лаунчера отправляется в Корзину, так что её можно вернуть.
+Uninstalling…	Удаление…
+Uninstall the official version	Удалить официальную версию
+Keep both	Оставить обе
+Uninstall the official Craft Anything	Удалить официальный Craft Anything
+The official version was uninstalled. You're using this version.	Официальная версия удалена. Вы пользуетесь этой версией.
+It couldn't be uninstalled:	Не удалось удалить:
+Install it from its download page instead.	Установите его со страницы загрузки.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Компилятор C и C++ (GCC) и CMake. Бесплатно, без аккаунта.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Бесплатно, без аккаунта.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Бесплатно, без аккаунта.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), который запускает игры на Lua. Бесплатно, без аккаунта.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Бесплатно, без аккаунта.
+C and C++ compiler (GCC)	Компилятор C и C++ (GCC)
+Building projects written in C or C++	Сборка проектов на C или C++
+Building C and C++ projects with their libraries	Сборка проектов на C и C++ с их библиотеками
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Сборка проектов на C#
+Java JDK	Java JDK
+Building projects written in Java	Сборка проектов на Java
+Building projects written in JavaScript, and web tools	Сборка проектов на JavaScript и веб-инструменты
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Сборка игр на Lua
+Running Lua scripts and programs	Запуск скриптов и программ на Lua
+Keeping every version of a project	Хранение всех версий проекта
+Keeping big files (models, sounds) in a project's versions	Хранение больших файлов (моделей, звуков) в версиях проекта
+Faster C and C++ builds	Более быстрые сборки C и C++
+Converting and cutting video and sound	Конвертация и нарезка видео и звука
+Resizing and converting pictures and textures	Изменение размера и конвертация изображений и текстур
+Painting textures, sprites and concept art	Рисование текстур, спрайтов и концепт-арта
+Editing pictures and textures	Редактирование изображений и текстур
+Drawing icons, logos and vector art	Рисование иконок, логотипов и векторной графики
+Recording and editing sound effects	Запись и редактирование звуковых эффектов
+Making music for games	Создание музыки для игр
+Drawing 2D game maps and levels	Рисование карт и уровней 2D-игр
+Cleaning, repairing and simplifying 3D meshes	Очистка, починка и упрощение 3D-сеток
+Making low-poly and voxel-style 3D models	Создание low-poly и воксельных 3D-моделей
+Drawing pixel art and sprite animations	Рисование пиксель-арта и анимаций спрайтов
+Packing and unpacking archives	Упаковка и распаковка архивов

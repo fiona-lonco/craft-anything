@@ -19,7 +19,24 @@ fn kind_of(request: &str, target: &TargetRef, stack: &str) -> &'static str {
     KindRegistry::built_in().detect(request, target, stack).unwrap().id()
 }
 fn brief(ws: &Workspace, k: &str, deep: bool, ghidra: bool, editor: Option<&Path>, assets: bool, extra: Option<&str>) -> String {
-    super::brief(kind(k).as_ref(), &BriefCx { ws, deep, ghidra, editor, assets, image_model: None, custom_image: None, video: None, sees_pictures: true, go: None, blender: None }, extra)
+    super::brief(
+        kind(k).as_ref(),
+        &BriefCx {
+            ws,
+            deep,
+            ghidra,
+            editor,
+            assets,
+            image_model: None,
+            custom_image: None,
+            video: None,
+            sees_pictures: true,
+            go: None,
+            blender: None,
+            tools: &[],
+        },
+        extra,
+    )
 }
 fn refine(k: &str, check: &CheckResult) -> String {
     kind(k).refine(check, true)
@@ -528,7 +545,10 @@ fn the_assets_note_reads_prices_from_the_asset_table() {
     let own = craft_anything_engines::assets::CustomModel { endpoint: "fal-ai/flux-pro/v1.1".into(), usd_each: 0.04, ..Default::default() };
     let video = craft_anything_engines::assets::CustomModel { endpoint: "fal-ai/veo3/fast".into(), usd_each: 1.2, ..Default::default() };
     let mine = assets_note(&ws, Some("custom"), Some(&own), Some(&video));
-    assert!(mine.contains("a picture (about $0.04)") && mine.contains("assets_video_generate makes a short video with fal-ai/veo3/fast (about $1.20 each)"), "{mine}");
+    assert!(
+        mine.contains("a picture (about $0.04)") && mine.contains("assets_video_generate makes a short video with fal-ai/veo3/fast (about $1.20 each)"),
+        "{mine}"
+    );
     assert!(!before.contains("assets_video_generate"), "no video model: no videos");
 }
 
@@ -688,7 +708,24 @@ fn said_to_look(text: &str) -> Option<&'static str> {
 #[test]
 fn a_builder_that_cant_see_is_never_sent_to_a_picture() {
     let sees_only = |ws: &Workspace, k: &str, deep: bool, assets: bool, sees_pictures: bool| {
-        super::brief(kind(k).as_ref(), &BriefCx { ws, deep, ghidra: false, editor: None, assets, image_model: None, custom_image: None, video: None, sees_pictures, go: None, blender: None }, None)
+        super::brief(
+            kind(k).as_ref(),
+            &BriefCx {
+                ws,
+                deep,
+                ghidra: false,
+                editor: None,
+                assets,
+                image_model: None,
+                custom_image: None,
+                video: None,
+                sees_pictures,
+                go: None,
+                blender: None,
+                tools: &[],
+            },
+            None,
+        )
     };
     let mut checked = 0;
     // Everything a sighted builder is sent, to show the guard's phrases are still what it's told.
@@ -1369,8 +1406,24 @@ fn a_registered_kind_is_chosen_from_its_words_and_brings_its_checks() {
     let ws = Workspace::create(d.path(), "Deck", "Make slides", TargetRef::None).unwrap();
     let checks = kinds.get("slides").unwrap().checks(&ws);
     assert_eq!(checks.iter().map(|c| c.id()).collect::<Vec<_>>(), ["outline"]);
-    let b =
-        super::brief(&SlidesKind, &BriefCx { ws: &ws, deep: false, ghidra: false, editor: None, assets: false, image_model: None, custom_image: None, video: None, sees_pictures: true, go: None, blender: None }, None);
+    let b = super::brief(
+        &SlidesKind,
+        &BriefCx {
+            ws: &ws,
+            deep: false,
+            ghidra: false,
+            editor: None,
+            assets: false,
+            image_model: None,
+            custom_image: None,
+            video: None,
+            sees_pictures: true,
+            go: None,
+            blender: None,
+            tools: &[],
+        },
+        None,
+    );
     assert!(b.contains("What to build: a slide deck."), "{b}");
 }
 
@@ -1556,7 +1609,20 @@ fn other_pages_of_the_same_site_are_picked_from_its_links() {
     // The brief mentions the other pages only when some were captured.
     let d = tempfile::tempdir().unwrap();
     let ws = Workspace::create(d.path(), "Shop", "Clone it", TargetRef::Website { url: "https://shop.example.com/".into() }).unwrap();
-    let cx = |ws| BriefCx { ws, deep: false, ghidra: false, editor: None, assets: false, image_model: None, custom_image: None, video: None, sees_pictures: true, go: None, blender: None };
+    let cx = |ws| BriefCx {
+        ws,
+        deep: false,
+        ghidra: false,
+        editor: None,
+        assets: false,
+        image_model: None,
+        custom_image: None,
+        video: None,
+        sees_pictures: true,
+        go: None,
+        blender: None,
+        tools: &[],
+    };
     // #1590: and it always says how to run the site without Craft Anything.
     assert_eq!(kinds::WebsiteKind.brief_sections(&cx(&ws)), [kinds::website::HOW_TO_RUN]);
     std::fs::create_dir_all(ws.capture_dir()).unwrap();
@@ -3383,7 +3449,20 @@ fn a_resumed_game_builder_hears_the_asset_choice_as_it_is_now() {
     let mut ws = Workspace::create(d.path(), "Game", "A snake game", TargetRef::None).unwrap();
     let game = kind("game");
     fn cx(ws: &Workspace, assets: bool) -> BriefCx<'_> {
-        BriefCx { ws, deep: false, ghidra: false, editor: None, assets, image_model: None, custom_image: None, video: None, sees_pictures: true, go: None, blender: None }
+        BriefCx {
+            ws,
+            deep: false,
+            ghidra: false,
+            editor: None,
+            assets,
+            image_model: None,
+            custom_image: None,
+            video: None,
+            sees_pictures: true,
+            go: None,
+            blender: None,
+            tools: &[],
+        }
     }
     assert!(game.follow_up_sections(&cx(&ws, true)).is_empty(), "off and never used: nothing to say");
     // Turned on after the first build, with a key: the follow-up carries the asset note and budget.
@@ -4763,4 +4842,24 @@ fn the_builder_is_told_when_go_is_on_this_computer() {
     assert!(super::brief::go_note(None).is_none());
     let note = super::brief::go_note(Some(Path::new("C:/Go/bin/go.exe"))).unwrap();
     assert!(note.contains("C:/Go/bin/go.exe") && note.contains("go build") && note.contains("engine"), "{note}");
+}
+
+/// This unofficial version: "C++" and "C#" lose their punctuation when a request is read, so they
+/// must still pick their own stack and not plain C's.
+#[test]
+fn c_family_requests_pick_their_own_stack() {
+    assert_eq!(choose("make a tool in C++", &TargetRef::None).1, "C++ + raylib");
+    assert_eq!(choose("make a tool in C#", &TargetRef::None).1, "C# + Raylib-cs");
+    assert_eq!(choose("make a tool in C", &TargetRef::None).1, "C + raylib");
+    assert_eq!(choose("haz un juego con lua", &TargetRef::None).1, "Lua + LÖVE");
+    assert_ne!(choose("make a calculator in javascript", &TargetRef::None).1, "Java", "JavaScript isn't Java");
+}
+
+/// A stack changed after a build tells the next build to move the app, with the new stack's steps.
+#[test]
+fn a_changed_stack_moves_the_app_over() {
+    let note = super::stack_change_note("Unity", "Godot");
+    assert!(note.contains("from Unity to Godot"), "{note}");
+    let steps = stacks::get("Godot").and_then(|s| s.steps.clone()).unwrap_or_default();
+    assert!(!steps.is_empty() && note.contains(&steps), "the new stack's own steps come with it");
 }

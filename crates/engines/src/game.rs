@@ -80,11 +80,49 @@ pub enum Builder {
     Rust,
     Go,
     Python,
+    C,
+    Cpp,
+    CSharp,
+    Java,
+    Lua,
+    JavaScript,
 }
 
 impl Builder {
-    /// In the order they're offered: the default first, Rust, Go and Python (no editor needed) last.
-    pub const ALL: [Builder; 6] = [Builder::Unity, Builder::Unreal, Builder::Godot, Builder::Rust, Builder::Go, Builder::Python];
+    /// In the order they're offered: the default first, the languages (no editor needed) last.
+    pub const ALL: [Builder; 12] = [
+        Builder::Unity,
+        Builder::Unreal,
+        Builder::Godot,
+        Builder::Rust,
+        Builder::Go,
+        Builder::Python,
+        Builder::C,
+        Builder::Cpp,
+        Builder::CSharp,
+        Builder::Java,
+        Builder::Lua,
+        Builder::JavaScript,
+    ];
+
+    /// Whether it builds in a game engine's editor (Unity, Unreal, Godot), not with a language's own tools.
+    pub fn has_editor(self) -> bool {
+        matches!(self, Builder::Unity | Builder::Unreal | Builder::Godot)
+    }
+
+    /// The engine in [`crate::ENGINES`] that builds with it (this unofficial version's languages).
+    pub fn tool(self) -> Option<&'static str> {
+        Some(match self {
+            Builder::Go => "go",
+            Builder::Python => "python",
+            Builder::C | Builder::Cpp => "gcc",
+            Builder::CSharp => "dotnet",
+            Builder::Java => "javac",
+            Builder::Lua => "love",
+            Builder::JavaScript => "node",
+            Builder::Unity | Builder::Unreal | Builder::Godot | Builder::Rust => return None,
+        })
+    }
 
     pub fn name(self) -> &'static str {
         match self {
@@ -94,6 +132,12 @@ impl Builder {
             Builder::Rust => "Rust",
             Builder::Go => "Go",
             Builder::Python => "Python",
+            Builder::C => "C",
+            Builder::Cpp => "C++",
+            Builder::CSharp => "C#",
+            Builder::Java => "Java",
+            Builder::Lua => "Lua",
+            Builder::JavaScript => "JavaScript",
         }
     }
 
@@ -106,6 +150,12 @@ impl Builder {
             Builder::Rust => "Rust + macroquad",
             Builder::Go => "Go",
             Builder::Python => "Python + pygame",
+            Builder::C => "C + raylib",
+            Builder::Cpp => "C++ + raylib",
+            Builder::CSharp => "C# + Raylib-cs",
+            Builder::Java => "Java",
+            Builder::Lua => "Lua + LÖVE",
+            Builder::JavaScript => "JavaScript (Node.js)",
         }
     }
 
@@ -138,6 +188,11 @@ impl Builder {
             Builder::Rust => "The Rust toolchain (rustup.rs).",
             Builder::Go => "The Go toolchain (go.dev). Free, no account needed.",
             Builder::Python => "Python 3 (python.org). Free, no account needed.",
+            Builder::C | Builder::Cpp => "A C and C++ compiler (GCC) and CMake. Free, no account needed.",
+            Builder::CSharp => "The .NET SDK (dotnet.microsoft.com). Free, no account needed.",
+            Builder::Java => "A Java JDK (adoptium.net). Free, no account needed.",
+            Builder::Lua => "LÖVE (love2d.org), which runs Lua games. Free, no account needed.",
+            Builder::JavaScript => "Node.js (nodejs.org). Free, no account needed.",
         }
     }
 }
@@ -602,6 +657,12 @@ pub fn inventory(p: &Places) -> Inventory {
         let version = python_version(&python).unwrap_or_default();
         engines.push(Installed { builder: Builder::Python, version, program: python });
     }
+    // The other languages, found the way Settings → Engines finds their tools.
+    for b in Builder::ALL.into_iter().filter(|b| !matches!(b, Builder::Go | Builder::Python)) {
+        if let Some(program) = b.tool().filter(|_| p.use_path).and_then(|id| crate::locate(id, &NoPaths, &p.store)) {
+            engines.push(Installed { builder: b, version: String::new(), program });
+        }
+    }
     engines.sort_by(|a, b| (a.builder as u8).cmp(&(b.builder as u8)).then_with(|| version_key(&b.version).cmp(&version_key(&a.version))));
     engines.dedup_by(|a, b| a.program == b.program);
     let cpp_tools = cpp_tools(p, engines.iter().find(|i| i.builder == Builder::Unreal));
@@ -858,6 +919,19 @@ pub fn download_page(b: Builder) -> &'static str {
         Builder::Rust => "https://rustup.rs",
         Builder::Go => "https://go.dev/dl/",
         Builder::Python => "https://www.python.org/downloads/",
+        Builder::C | Builder::Cpp => "https://winlibs.com/",
+        Builder::CSharp => "https://dotnet.microsoft.com/download",
+        Builder::Java => "https://adoptium.net/",
+        Builder::Lua => "https://love2d.org/",
+        Builder::JavaScript => "https://nodejs.org/",
+    }
+}
+
+/// No path set in Settings: [`inventory`] finds what's on this computer by itself.
+struct NoPaths;
+impl crate::ToolPathLookup for NoPaths {
+    fn override_for(&self, _: &str) -> Option<PathBuf> {
+        None
     }
 }
 
@@ -896,7 +970,10 @@ fn python_install(p: &Places) -> Option<PathBuf> {
     if !cfg!(windows) {
         return None;
     }
-    let roots = [std::env::var_os("LOCALAPPDATA").map(|l| PathBuf::from(l).join("Programs").join("Python"))].into_iter().flatten().chain(p.program_files.iter().cloned());
+    let roots = [std::env::var_os("LOCALAPPDATA").map(|l| PathBuf::from(l).join("Programs").join("Python"))]
+        .into_iter()
+        .flatten()
+        .chain(p.program_files.iter().cloned());
     let mut found: Vec<PathBuf> = roots
         .filter_map(|root| std::fs::read_dir(root).ok())
         .flat_map(|dir| dir.flatten().map(|e| e.path()))

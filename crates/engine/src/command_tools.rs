@@ -282,7 +282,8 @@ mod tests {
     /// A real call: the input reaches the program, and what it prints comes back.
     #[test]
     fn a_call_runs_the_command_and_returns_its_output() {
-        let (command, args): (&str, Vec<&str>) = if cfg!(windows) { ("cmd", vec!["/C", "echo", "{input}"]) } else { ("sh", vec!["-c", "echo \"$0\"", "{input}"]) };
+        let (command, args): (&str, Vec<&str>) =
+            if cfg!(windows) { ("cmd", vec!["/C", "echo", "{input}"]) } else { ("sh", vec!["-c", "echo \"$0\"", "{input}"]) };
         let mut s = crate::testing::session();
         s.settings.plugins.command = vec![tool("echo_call_test_only", command, &args)];
         let mut tools = Vec::new();

@@ -48,6 +48,17 @@ pub fn specs() -> Vec<ToolSpec> {
             run: project_builder_set,
         },
         ToolSpec {
+            id: "project_stack_set",
+            title: "Change what a project is built with",
+            summary: "Change the stack (engine or language) a project is built with, by its name or engine id (`Godot`, `C++ + raylib`, `python`); the next build moves the app to it and keeps what it does. With no stack, says which one it uses and every stack it can use. Refused while the project is building; also from the CLI and over MCP.",
+            beginner: "Changes the engine or language a project is made with.",
+            toolset: Toolset::Projects,
+            effects: Effects::WRITES_FILESYSTEM,
+            requires: Requires::Nothing,
+            input_schema: schema_of::<StackParams>,
+            run: project_stack_set,
+        },
+        ToolSpec {
             id: "rebuild_activity_show",
             title: "Show a build's activity",
             summary: "What a project's builds did, line by line, newest last: each stage, every command and file the builder touched and how it ended, what it said, and what programs printed outside the conversation. Secrets are hidden. Works while a build runs and after. `limit` lines (200 by default, at most 2000), `offset` lines back from the newest.",
@@ -194,6 +205,16 @@ pub struct CheckParams {
 /// that hangs is stopped and reported by the run before the builder stops waiting for it.
 fn d_wait_minutes() -> u64 {
     self_check::SELF_CHECK_LIMIT.as_secs() / 60 + 5
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct StackParams {
+    /// The project's folder.
+    pub project: PathBuf,
+    /// A stack's name or engine id (`Unity`, `C# + Raylib-cs`, `godot`). None just reads it.
+    #[serde(default)]
+    pub stack: Option<String>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -352,6 +373,46 @@ fn project_builder_set(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, T
         "project": ws.root,
         "builder": ws.manifest.builder,
         "builds": builds,
+    })))
+}
+
+/// Change a project's stack (this unofficial version): the next build moves the app to it.
+fn project_stack_set(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
+    let p: StackParams = parse_params(params)?;
+    let mut ws = open(&p.project)?;
+    if let Some(name) = p.stack.as_deref().map(str::trim).filter(|n| !n.is_empty()) {
+        let stack = stacks::resolve(name)
+            .or_else(|| game::Builder::ALL.into_iter().find(|b| b.name().eq_ignore_ascii_case(name)).and_then(|b| stacks::get(b.stack())))
+            .ok_or_else(|| {
+                ToolError::invalid(format!("There's no stack called {name}."))
+                    .with_remediation("Call project_stack_set with only the project to see every stack it can use.")
+            })?;
+        if stack.name != ws.manifest.stack {
+            let runs = runs(ctx);
+            let mut set = runs.0.lock().unwrap_or_else(PoisonError::into_inner);
+            refresh(ctx, &mut set);
+            if set.is_running(&ws.root) || set.position(&ws.root).is_some() {
+                return Err(ToolError::new(ErrorCode::BadInput, "This project is building now.")
+                    .with_remediation("Stop the build (rebuild_stop) or wait for it to finish, then change its stack."));
+            }
+            drop(set);
+            let old = std::mem::replace(&mut ws.manifest.stack, stack.name.clone());
+            // Back to where it started: nothing to move.
+            ws.manifest.stack_changed_from = match ws.manifest.stack_changed_from.take() {
+                Some(first) if first == stack.name => None,
+                Some(first) => Some(first),
+                None if old.is_empty() => None,
+                None => Some(old),
+            };
+            ws.save()?;
+        }
+    }
+    let choices: Vec<&str> = stacks::catalogue().iter().map(|s| s.name.as_str()).collect();
+    Ok(ToolOutput::Value(json!({
+        "project": ws.root,
+        "stack": ws.manifest.stack,
+        "changed_from": ws.manifest.stack_changed_from,
+        "choices": choices,
     })))
 }
 
@@ -658,6 +719,30 @@ mod tests {
         assert!(e.call("rebuild_note", json!({"project": ws.root, "text": "blue"}), ok()).is_err());
         assert!(e.call("rebuild_note_withdraw", json!({"project": ws.root, "id": 1}), ok()).is_err());
         assert!(e.call("rebuild_stop", json!({"project": ws.root}), ok()).is_err());
+    }
+
+    /// A project's stack can always be changed (this unofficial version): the old one is kept
+    /// until the next build moves the app, going back to it cancels the move, and an unknown name
+    /// changes nothing.
+    #[test]
+    fn a_projects_stack_changes_and_remembers_where_it_came_from() {
+        let d = tempfile::tempdir().unwrap();
+        let e = Engine::shared(craft_anything_engine::testing::session(), specs());
+        let ok = || CallOptions::new(Caller::Cli).with_consent(Consent::Granted);
+        let mut ws = Workspace::create(d.path(), "Snake", "A snake game", TargetRef::None).unwrap();
+        ws.manifest.stack = "Unity".into();
+        ws.save().unwrap();
+        let out = e.call("project_stack_set", json!({"project": ws.root, "stack": "godot"}), ok()).unwrap().to_json();
+        assert_eq!(out["result"]["stack"], "Godot", "{out}");
+        assert_eq!(out["result"]["changed_from"], "Unity");
+        assert!(out["result"]["choices"].as_array().is_some_and(|c| c.len() > 10));
+        e.call("project_stack_set", json!({"project": ws.root, "stack": "C++"}), ok()).unwrap();
+        let saved = Workspace::open(&ws.root).unwrap().manifest;
+        assert_eq!((saved.stack.as_str(), saved.stack_changed_from.as_deref()), ("C++ + raylib", Some("Unity")), "the first stack is the one to move from");
+        e.call("project_stack_set", json!({"project": ws.root, "stack": "Unity"}), ok()).unwrap();
+        assert_eq!(Workspace::open(&ws.root).unwrap().manifest.stack_changed_from, None, "back where it started: nothing to move");
+        assert!(e.call("project_stack_set", json!({"project": ws.root, "stack": "cobol"}), ok()).is_err());
+        assert_eq!(Workspace::open(&ws.root).unwrap().manifest.stack, "Unity");
     }
 
     /// An existing project is attached, not treated as new: its saved settings stay,

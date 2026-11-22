@@ -121,15 +121,13 @@ impl Fal {
     fn post(&self, key: &str, model: &str, body: &Value, wait: Duration) -> Result<Value, ToolError> {
         let url = format!("{}/{model}", self.base);
         // A 3D model takes a minute or two, a video several; fal answers once it's done.
-        let resp = agent(wait)
-            .post(&url)
-            .header("Authorization", &format!("Key {key}"))
-            .header("Content-Type", "application/json")
-            .send(body.to_string())
-            .map_err(|e| {
-                ToolError::new(ErrorCode::EngineMissing, format!("Couldn't reach fal.ai: {e}"))
-                    .with_remediation("Check your internet connection and try again.")
-            })?;
+        let resp =
+            agent(wait).post(&url).header("Authorization", &format!("Key {key}")).header("Content-Type", "application/json").send(body.to_string()).map_err(
+                |e| {
+                    ToolError::new(ErrorCode::EngineMissing, format!("Couldn't reach fal.ai: {e}"))
+                        .with_remediation("Check your internet connection and try again.")
+                },
+            )?;
         let status = resp.status().as_u16();
         let text = resp.into_body().read_to_string().unwrap_or_default();
         match status {

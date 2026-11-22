@@ -1649,3 +1649,62 @@ Install Blender	Nainstalovat Blender
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	Klíč API se platí za použití: každé sestavení se účtuje na tento účet. Sestavení se zastaví, když projekt dosáhne {limit} (Nastavení → Sestavení → Limit výdajů za AI na projekt).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	Klíč API se platí za použití: každé sestavení se účtuje na tento účet. Teď žádný limit výdajů není (Nastavení → Sestavení).
 Look for Claude Code again	Znovu hledat Claude Code
+As the request says	Jak říká požadavek
+{name} (on this computer)	{name} (na tomto počítači)
+The next build moves it over. Send a message to start it.	Příští sestavení ho převede. Pošlete zprávu, abyste ho spustili.
+Change what it's built with	Změnit, v čem se sestavuje
+Now built with {stack}. The next build moves it over.	Nyní se sestavuje v {stack}. Příští sestavení ho převede.
+Install {name}	Nainstalovat {name}
+Download it from its page and install it, then come back here.	Stáhněte ho z jeho stránky a nainstalujte, pak se sem vraťte.
+Each tool says whether it's on this computer; Install gets it for you.	U každého nástroje je vidět, jestli je na tomto počítači; Nainstalovat ho získá za vás.
+Installing…	Instalace…
+Install	Nainstalovat
+Download page	Stránka ke stažení
+Not found	Nenalezeno
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} je nainstalován. Pokud ještě není nalezen, restartujte Craft Anything.
+Installed by ArtCraft Launcher in {path}	Nainstalováno aplikací ArtCraft Launcher v {path}
+In Windows' list of installed apps	V seznamu nainstalovaných aplikací Windows
+unknown version	neznámá verze
+Look for the official Craft Anything	Hledat oficiální Craft Anything
+The official Craft Anything is also installed	Oficiální Craft Anything je také nainstalovaný
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Chcete ho odinstalovat a používat jen tuto verzi? Vaše projekty a nastavení zůstanou: obě verze používají stejné.
+Version {version}	Verze {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Vlastní odinstalátor Windows odebere nainstalovanou kopii a může požádat o oprávnění. Kopie launcheru jde do Koše, takže ji můžete vrátit.
+Uninstalling…	Odinstalace…
+Uninstall the official version	Odinstalovat oficiální verzi
+Keep both	Ponechat obě
+Uninstall the official Craft Anything	Odinstalovat oficiální Craft Anything
+The official version was uninstalled. You're using this version.	Oficiální verze byla odinstalována. Používáte tuto verzi.
+It couldn't be uninstalled:	Nepodařilo se odinstalovat:
+Install it from its download page instead.	Nainstalujte ho ze stránky ke stažení.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Kompilátor C a C++ (GCC) a CMake. Zdarma, bez účtu.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Zdarma, bez účtu.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Zdarma, bez účtu.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), který spouští hry v Lua. Zdarma, bez účtu.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Zdarma, bez účtu.
+C and C++ compiler (GCC)	Kompilátor C a C++ (GCC)
+Building projects written in C or C++	Sestavování projektů v C nebo C++
+Building C and C++ projects with their libraries	Sestavování projektů v C a C++ s jejich knihovnami
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Sestavování projektů v C#
+Java JDK	Java JDK
+Building projects written in Java	Sestavování projektů v Javě
+Building projects written in JavaScript, and web tools	Sestavování projektů v JavaScriptu a webové nástroje
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Sestavování her v Lua
+Running Lua scripts and programs	Spouštění skriptů a programů v Lua
+Keeping every version of a project	Uchovávání každé verze projektu
+Keeping big files (models, sounds) in a project's versions	Uchovávání velkých souborů (modelů, zvuků) ve verzích projektu
+Faster C and C++ builds	Rychlejší sestavování C a C++
+Converting and cutting video and sound	Převod a stříhání videa a zvuku
+Resizing and converting pictures and textures	Změna velikosti a převod obrázků a textur
+Painting textures, sprites and concept art	Malování textur, spritů a konceptů
+Editing pictures and textures	Úprava obrázků a textur
+Drawing icons, logos and vector art	Kreslení ikon, log a vektorové grafiky
+Recording and editing sound effects	Nahrávání a úprava zvukových efektů
+Making music for games	Tvorba hudby pro hry
+Drawing 2D game maps and levels	Kreslení map a úrovní 2D her
+Cleaning, repairing and simplifying 3D meshes	Čištění, oprava a zjednodušení 3D sítí
+Making low-poly and voxel-style 3D models	Tvorba low-poly a voxelových 3D modelů
+Drawing pixel art and sprite animations	Kreslení pixel artu a animací spritů
+Packing and unpacking archives	Balení a rozbalování archivů

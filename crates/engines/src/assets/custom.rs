@@ -420,8 +420,11 @@ mod tests {
 
     fn image(m: &CustomModel, prompt: &str) -> Result<Generated, ToolError> {
         let model = m.as_image();
-        let p = if m.kind == CustomKind::Http { Http.generate("", &AssetRequest::Image { model: &model, prompt, shape: Shape::Wide }) } else { Command.generate("", &AssetRequest::Image { model: &model, prompt, shape: Shape::Wide }) };
-        p
+        if m.kind == CustomKind::Http {
+            Http.generate("", &AssetRequest::Image { model: &model, prompt, shape: Shape::Wide })
+        } else {
+            Command.generate("", &AssetRequest::Image { model: &model, prompt, shape: Shape::Wide })
+        }
     }
 
     /// A stand-in API answering one request with `body` as `media`; returns its address and what
@@ -456,7 +459,8 @@ mod tests {
 
     #[test]
     fn a_prompt_with_quotes_keeps_the_body_valid() {
-        let v = fill_json(r#"{"prompt": "{prompt}", "width": {width}, "size": "{size}"}"#, &Fill::new("say \"hi\"\nnow", Shape::Wide, None, "image", "k")).unwrap();
+        let v =
+            fill_json(r#"{"prompt": "{prompt}", "width": {width}, "size": "{size}"}"#, &Fill::new("say \"hi\"\nnow", Shape::Wide, None, "image", "k")).unwrap();
         assert_eq!(v, json!({"prompt": "say \"hi\"\nnow", "width": 1024, "size": "1536x1024"}));
         assert!(fill_json("{not json", &Fill::sample()).is_err());
         assert_eq!(fill_text("Bearer {key}", &Fill::new("x", Shape::Square, None, "image", "sk-1")), "Bearer sk-1");

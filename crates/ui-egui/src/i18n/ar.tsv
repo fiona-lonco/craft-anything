@@ -1647,3 +1647,62 @@ This applies once you choose something to recreate above.	ينطبق هذا بع
 This server lists several chat models. Choose one:	يعرض هذا الخادم عدة نماذج للمحادثة. اختر واحدًا:
 To answer one, write your answer in the message box at the bottom and send it.	للإجابة عن أحدها، اكتب إجابتك في مربع الرسائل في الأسفل وأرسلها.
 Look for Claude Code again	ابحث عن Claude Code مرة أخرى
+As the request says	كما يقول الطلب
+{name} (on this computer)	{name} (على هذا الكمبيوتر)
+The next build moves it over. Send a message to start it.	البناء التالي ينقله. أرسل رسالة لتبدأه.
+Change what it's built with	تغيير ما يُبنى به
+Now built with {stack}. The next build moves it over.	يُبنى الآن باستخدام {stack}. البناء التالي ينقله.
+Install {name}	تثبيت {name}
+Download it from its page and install it, then come back here.	نزّله من صفحته وثبّته، ثم عد إلى هنا.
+Each tool says whether it's on this computer; Install gets it for you.	تُظهر كل أداة إن كانت على هذا الكمبيوتر؛ زر التثبيت يجلبها لك.
+Installing…	جارٍ التثبيت…
+Install	تثبيت
+Download page	صفحة التنزيل
+Not found	غير موجود
+{name} was installed. If it isn't found yet, restart Craft Anything.	تم تثبيت {name}. إن لم يُعثر عليه بعد، أعد تشغيل Craft Anything.
+Installed by ArtCraft Launcher in {path}	ثبّته ArtCraft Launcher في {path}
+In Windows' list of installed apps	في قائمة التطبيقات المثبتة في Windows
+unknown version	إصدار غير معروف
+Look for the official Craft Anything	البحث عن Craft Anything الرسمي
+The official Craft Anything is also installed	Craft Anything الرسمي مثبت أيضًا
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	هل تريد إلغاء تثبيته واستخدام هذا الإصدار فقط؟ تبقى مشاريعك وإعداداتك: الإصداران يستخدمان نفسها.
+Version {version}	الإصدار {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	أداة إلغاء التثبيت الخاصة بـ Windows تزيل النسخة المثبتة وقد تطلب الإذن. نسخة المشغّل تذهب إلى سلة المحذوفات، لذا يمكنك استعادتها.
+Uninstalling…	جارٍ إلغاء التثبيت…
+Uninstall the official version	إلغاء تثبيت الإصدار الرسمي
+Keep both	الاحتفاظ بالاثنين
+Uninstall the official Craft Anything	إلغاء تثبيت Craft Anything الرسمي
+The official version was uninstalled. You're using this version.	تم إلغاء تثبيت الإصدار الرسمي. أنت تستخدم هذا الإصدار.
+It couldn't be uninstalled:	تعذّر إلغاء التثبيت:
+Install it from its download page instead.	ثبّته من صفحة التنزيل بدلًا من ذلك.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	مترجم C وC++‏ (GCC) وCMake. مجاني، بلا حساب.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	‏.NET SDK‏ (dotnet.microsoft.com). مجاني، بلا حساب.
+A Java JDK (adoptium.net). Free, no account needed.	‏Java JDK‏ (adoptium.net). مجاني، بلا حساب.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	‏LÖVE‏ (love2d.org)، الذي يشغّل ألعاب Lua. مجاني، بلا حساب.
+Node.js (nodejs.org). Free, no account needed.	‏Node.js‏ (nodejs.org). مجاني، بلا حساب.
+C and C++ compiler (GCC)	مترجم C وC++‏ (GCC)
+Building projects written in C or C++	بناء المشاريع المكتوبة بـ C أو C++
+Building C and C++ projects with their libraries	بناء مشاريع C وC++ مع مكتباتها
+.NET SDK (C#)	‏.NET SDK‏ (C#)
+Building projects written in C#	بناء المشاريع المكتوبة بـ C#
+Java JDK	‏Java JDK
+Building projects written in Java	بناء المشاريع المكتوبة بـ Java
+Building projects written in JavaScript, and web tools	بناء المشاريع المكتوبة بـ JavaScript، وأدوات الويب
+LÖVE (Lua)	‏LÖVE‏ (Lua)
+Building games written in Lua	بناء الألعاب المكتوبة بـ Lua
+Running Lua scripts and programs	تشغيل سكربتات وبرامج Lua
+Keeping every version of a project	حفظ كل إصدار من المشروع
+Keeping big files (models, sounds) in a project's versions	حفظ الملفات الكبيرة (النماذج، الأصوات) في إصدارات المشروع
+Faster C and C++ builds	بناء أسرع لـ C وC++
+Converting and cutting video and sound	تحويل وقص الفيديو والصوت
+Resizing and converting pictures and textures	تغيير حجم الصور والخامات وتحويلها
+Painting textures, sprites and concept art	رسم الخامات والرسوم المتحركة والفن المفاهيمي
+Editing pictures and textures	تحرير الصور والخامات
+Drawing icons, logos and vector art	رسم الأيقونات والشعارات والرسوم المتجهة
+Recording and editing sound effects	تسجيل المؤثرات الصوتية وتحريرها
+Making music for games	صنع موسيقى للألعاب
+Drawing 2D game maps and levels	رسم خرائط ومراحل ألعاب ثنائية الأبعاد
+Cleaning, repairing and simplifying 3D meshes	تنظيف الشبكات ثلاثية الأبعاد وإصلاحها وتبسيطها
+Making low-poly and voxel-style 3D models	صنع نماذج ثلاثية الأبعاد منخفضة المضلعات وبنمط الفوكسل
+Drawing pixel art and sprite animations	رسم فن البكسل ورسوم الشخصيات المتحركة
+Packing and unpacking archives	ضغط الأرشيفات وفكّها

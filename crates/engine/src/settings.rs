@@ -66,7 +66,11 @@ macro_rules! tool_paths {
 }
 
 // Ghidra is not here: its folder is `GhidraSettings::install_dir`.
-tool_paths!(adb, jadx, apktool, chromium, frida, gdb, lldb, mitmdump, binwalk, unblob, ilspy, java, tshark, objdump, rizin, rtl433, vineflower, go, blender, python);
+tool_paths!(
+    adb, jadx, apktool, chromium, frida, gdb, lldb, mitmdump, binwalk, unblob, ilspy, java, tshark, objdump, rizin, rtl433, vineflower, go, blender, python,
+    gcc, cmake, dotnet, javac, node, love, lua, git, gitlfs, ninja, ffmpeg, magick, krita, gimp, inkscape, audacity, lmms, tiled, meshlab, blockbench,
+    pixelorama, sevenzip
+);
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -92,6 +96,10 @@ pub struct UnofficialSettings {
     pub asked: bool,
     /// Look for a new version of this unofficial version each time it opens, and say so.
     pub update_checks: bool,
+    /// The official copies the person chose to keep beside this version (`installed:0.6.1`,
+    /// `folder:0.6.1`), so they aren't asked about again.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub original_kept: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

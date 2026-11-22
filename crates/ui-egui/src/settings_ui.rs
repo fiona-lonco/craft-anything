@@ -80,12 +80,10 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
                         // and shows whole on hover, instead of running over the page beside it.
                         let color = if on { t.text } else { t.text_dim };
                         let mut job = egui::text::LayoutJob::simple_singleline(tr(title), theme::medium(theme::BODY), color);
-                        job.wrap = egui::text::TextWrapping {
-                            max_width: rect.width() - 36.0 - 6.0,
-                            max_rows: 1,
-                            break_anywhere: true,
-                            overflow_character: Some('…'),
-                        };
+                        job.wrap =
+                            egui::text::TextWrapping {
+                                max_width: rect.width() - 36.0 - 6.0, max_rows: 1, break_anywhere: true, overflow_character: Some('…')
+                            };
                         let galley = ui.painter().layout_job(job);
                         let cut = galley.elided;
                         let at = egui::pos2(rect.left() + 36.0, rect.center().y - galley.size().y / 2.0);
@@ -342,64 +340,52 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
         }
     });
     ui.add_space(theme::space::MD);
-    row(ui, "Go program", "Leave empty to find it on its own (PATH or its usual folder).", |ui| {
-        if path_field(ui, &mut app.settings.engines.tools.go, "Go program", "automatic") {
-            app.settings_changed();
-        }
-    });
-    row(ui, "Python program", "Leave empty to find it on its own (PATH or its usual folder).", |ui| {
-        if path_field(ui, &mut app.settings.engines.tools.python, "Python program", "automatic") {
-            app.settings_changed();
-        }
-    });
-    // This unofficial version: Blender makes a game's 3D models for free, by script.
-    let blender = app.settings.engine_path("blender");
-    row(ui, "Blender", "Free 3D models: the AI makes them with Blender instead of paying for generated ones.", |ui| {
-        if let Some(found) = &blender {
-            ui.label(RichText::new(trf("Ready: {path}", &[("path", &found.display().to_string())])).color(t.success).size(theme::CAPTION));
-        } else if cfg!(windows) && craft_anything_platform::which("winget").is_some() {
-            if widgets::secondary(ui, Some("download"), "Install Blender").clicked() {
-                app.jobs.spawn(trf("Installing {name}", &[("name", "Blender")]), true, move |_| {
-                    let winget = craft_anything_platform::which("winget").ok_or_else(|| tr("winget isn't on this computer."))?;
-                    let args = ["install", "--exact", "--id", "BlenderFoundation.Blender", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"];
-                    craft_anything_platform::Process::new(winget)
-                        .args(args)
-                        .timeout(std::time::Duration::from_secs(30 * 60))
-                        .label("winget")
-                        .remediation("Install it from blender.org instead.")
-                        .run_checked()
-                        .map_err(|e| e.for_people())?;
-                    Ok(crate::Done::BlenderGot)
-                });
-            }
-        } else if widgets::secondary(ui, Some("external-link"), "Open the download page").clicked() {
-            ui.ctx().open_url(egui::OpenUrl::new_tab("https://www.blender.org/download/"));
-        }
-    });
+    // This unofficial version: the programs a build needs most, found or installed from here. The
+    // languages are under "Game engines" below; everything else is in the advanced options.
+    for g in crate::tool_get::essentials_without_builder() {
+        let Some(e) = craft_anything_engines::engine(g.id) else { continue };
+        let help = if g.id == "blender" { "Free 3D models: the AI makes them with Blender instead of paying for generated ones." } else { e.needed_for };
+        row(ui, e.name, help, |ui| crate::tool_get::status(app, ui, g.id));
+    }
     ui.add_space(theme::space::MD);
     crate::engine_ui::settings_section(app, ui);
     ui.add_space(theme::space::MD);
     widgets::caption(ui, "Your own tool installs (optional)");
     ui.label(
-        RichText::new(tr("Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options."))
-            .color(t.text_faint)
-            .size(theme::CAPTION),
+        RichText::new(tr(
+            "Tools are installed and found for you: you don't need to set anything here. Only for an install of your own, open the advanced options.",
+        ))
+        .color(t.text_faint)
+        .size(theme::CAPTION),
     );
     ui.add_space(theme::space::SM);
     let mut changed = false;
     // Folded away in this unofficial version: everything is found or installed by itself.
     egui::CollapsingHeader::new(tr("Show advanced options")).id_salt("tool-paths-advanced").default_open(false).show(ui, |ui| {
-        ui.label(RichText::new(tr("Leave a path empty to use the managed install. We never need environment variables.")).color(t.text_faint).size(theme::CAPTION));
-        egui::Grid::new("tool-paths").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-            // Names and purposes come from the engine table; the override list matches it (tested).
-            // Go and Python have their own place above.
-            for (id, v) in app.settings.engines.tools.entries_mut().into_iter().filter(|(id, _)| *id != "go" && *id != "python") {
+        ui.label(
+            RichText::new(tr("Leave a path empty to use the managed install. We never need environment variables.")).color(t.text_faint).size(theme::CAPTION),
+        );
+        ui.label(RichText::new(tr("Each tool says whether it's on this computer; Install gets it for you.")).color(t.text_faint).size(theme::CAPTION));
+        ui.add_space(theme::space::XS);
+        // Names and purposes come from the engine table; the override list matches it (tested).
+        // Each row reads and writes its own path, since the install button borrows the whole app.
+        let ids: Vec<&'static str> = app.settings.engines.tools.entries_mut().into_iter().map(|(id, _)| id).collect();
+        egui::Grid::new("tool-paths").num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
+            for id in ids {
                 let (name, needed_for) = craft_anything_engines::engine(id).map(|e| (e.name, e.needed_for)).unwrap_or((id, ""));
                 ui.label(RichText::new(tr(name)).size(theme::CAPTION)).on_hover_text(format!("{}\n{id}", tr(needed_for)));
-                changed |= path_field(ui, v, name, "managed");
+                ui.horizontal(|ui| crate::tool_get::status(app, ui, id));
+                if let Some((_, v)) = app.settings.engines.tools.entries_mut().into_iter().find(|(i, _)| *i == id)
+                    && path_field(ui, v, name, "automatic")
+                {
+                    changed = true;
+                }
                 ui.end_row();
             }
         });
+        if changed {
+            app.tools.forget();
+        }
     });
     if changed {
         app.settings_changed();
@@ -1439,9 +1425,7 @@ fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomM
     let id = what;
     let mut changed = false;
     let compact = |ui: &mut Ui, text: &mut String, hint: &str, width: f32, name: &str, secret: bool| {
-        let r = ui.add(
-            egui::TextEdit::singleline(text).password(secret).hint_text(tr(hint)).desired_width(width).frame(widgets::text_field_frame_compact(&t)),
-        );
+        let r = ui.add(egui::TextEdit::singleline(text).password(secret).hint_text(tr(hint)).desired_width(width).frame(widgets::text_field_frame_compact(&t)));
         widgets::named(r, name).changed()
     };
     let kinds = ["fal.ai", "Web API", "Program on this computer"];
@@ -1484,9 +1468,9 @@ fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomM
             changed |= widgets::named(r, "Model body").changed();
             // Headers as lines of text, kept as typed until they read as `Name: value`.
             let draft_id = egui::Id::new(("model-headers", id));
-            let mut text = ui.data_mut(|d| d.get_temp::<String>(draft_id)).unwrap_or_else(|| {
-                m.headers.iter().map(|(k, v)| format!("{k}: {v}")).collect::<Vec<_>>().join("\n")
-            });
+            let mut text = ui
+                .data_mut(|d| d.get_temp::<String>(draft_id))
+                .unwrap_or_else(|| m.headers.iter().map(|(k, v)| format!("{k}: {v}")).collect::<Vec<_>>().join("\n"));
             let r = ui.add(
                 egui::TextEdit::multiline(&mut text)
                     .hint_text(tr("headers, one per line (optional), e.g. Authorization: Bearer {key}"))
@@ -1494,11 +1478,11 @@ fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomM
                     .desired_width(f32::INFINITY)
                     .frame(widgets::text_field_frame_compact(&t)),
             );
-            if widgets::named(r, "Model headers").changed() {
-                if let Some(headers) = crate::state::pairs(&text, ':') {
-                    m.headers = headers;
-                    changed = true;
-                }
+            if widgets::named(r, "Model headers").changed()
+                && let Some(headers) = crate::state::pairs(&text, ':')
+            {
+                m.headers = headers;
+                changed = true;
             }
             if crate::state::pairs(&text, ':').is_none() {
                 ui.label(RichText::new(tr("Each line needs a name, a colon and its value.")).color(t.warning).size(theme::CAPTION));
@@ -1535,7 +1519,9 @@ fn own_model_fields(ui: &mut Ui, m: &mut craft_anything_engines::assets::CustomM
         changed |= number(ui, &mut m.usd_each, 0.0..=100.0, "$", "");
     });
     let help = match m.kind {
-        CustomKind::Fal => "Copy the model's address from its page at fal.ai (fal.ai/models), and its price, so the project's budget counts it. It uses your fal.ai key.",
+        CustomKind::Fal => {
+            "Copy the model's address from its page at fal.ai (fal.ai/models), and its price, so the project's budget counts it. It uses your fal.ai key."
+        }
         CustomKind::Http => {
             "Any API that makes pictures or videos, online or on this computer. In the address, body and headers, {prompt}, {width}, {height}, {size}, {aspect_ratio}, {image_url} and {key} are filled in. The answer can be the file itself, or JSON with it as a web address or base64."
         }
@@ -1655,8 +1641,8 @@ fn plugins(app: &mut CraftApp, ui: &mut Ui) {
     let remote = form.place.trim().starts_with("https://") || form.place.trim().starts_with("http://");
     let wasm = form.place.trim().to_ascii_lowercase().ends_with(".wasm");
     ui.horizontal(|ui| {
-        let name =
-            ui.add(egui::TextEdit::singleline(&mut form.name).hint_text(tr("name (optional)")).desired_width(120.0).frame(widgets::text_field_frame_compact(&t)));
+        let name = ui
+            .add(egui::TextEdit::singleline(&mut form.name).hint_text(tr("name (optional)")).desired_width(120.0).frame(widgets::text_field_frame_compact(&t)));
         widgets::named(name, "Plugin name");
         if !remote && !wasm {
             let cwd = ui.add(
@@ -1687,9 +1673,8 @@ fn plugins(app: &mut CraftApp, ui: &mut Ui) {
                 "Each line needs a name, = and its value.",
             )
         };
-        let r = ui.add(
-            egui::TextEdit::multiline(text).hint_text(tr(hint)).desired_rows(2).desired_width(f32::INFINITY).frame(widgets::text_field_frame_compact(&t)),
-        );
+        let r = ui
+            .add(egui::TextEdit::multiline(text).hint_text(tr(hint)).desired_rows(2).desired_width(f32::INFINITY).frame(widgets::text_field_frame_compact(&t)));
         widgets::named(r, name);
         if crate::state::pairs(text, sep).is_none() {
             ui.label(RichText::new(tr(fix)).color(t.warning).size(theme::CAPTION));

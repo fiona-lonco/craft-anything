@@ -555,7 +555,108 @@ pub const ENGINES: &[ExternalEngine] = &[
         path_setting: true,
         install: Install::Manual,
     },
+    // This unofficial version: more languages to build with, and the programs a big game or
+    // program is made with (models, pictures, sound, maps, versions). Found on PATH, in their
+    // usual folders, or where winget put them; installed from Settings → Engines.
+    tool("gcc", "C and C++ compiler (GCC)", "Building projects written in C or C++", &["gcc"], &["gcc.exe"], GCC_PATHS),
+    tool("cmake", "CMake", "Building C and C++ projects with their libraries", &["cmake"], &["cmake.exe"], CMAKE_PATHS),
+    tool("dotnet", ".NET SDK (C#)", "Building projects written in C#", &["dotnet"], &["dotnet.exe"], DOTNET_PATHS),
+    tool("javac", "Java JDK", "Building projects written in Java", &["javac"], &["javac.exe"], JAVAC_PATHS),
+    tool("node", "Node.js", "Building projects written in JavaScript, and web tools", &["node"], &["node.exe"], NODE_PATHS),
+    tool("love", "LÖVE (Lua)", "Building games written in Lua", &["love"], &["love.exe"], LOVE_PATHS),
+    tool("lua", "Lua", "Running Lua scripts and programs", &["lua", "lua54"], &["lua.exe", "lua54.exe"], LUA_PATHS),
+    tool("git", "Git", "Keeping every version of a project", &["git"], &["git.exe"], GIT_PATHS),
+    tool("gitlfs", "Git LFS", "Keeping big files (models, sounds) in a project's versions", &["git-lfs"], &["git-lfs.exe"], GITLFS_PATHS),
+    tool("ninja", "Ninja", "Faster C and C++ builds", &["ninja"], &["ninja.exe"], NINJA_PATHS),
+    tool("ffmpeg", "FFmpeg", "Converting and cutting video and sound", &["ffmpeg"], &["ffmpeg.exe"], FFMPEG_PATHS),
+    tool("magick", "ImageMagick", "Resizing and converting pictures and textures", &["magick"], &["magick.exe"], NO_PATHS),
+    tool("krita", "Krita", "Painting textures, sprites and concept art", &["krita"], &["krita.exe"], KRITA_PATHS),
+    tool("gimp", "GIMP", "Editing pictures and textures", &["gimp"], &["gimp-3.0.exe", "gimp-3.exe", "gimp-2.10.exe", "gimp.exe"], GIMP_PATHS),
+    tool("inkscape", "Inkscape", "Drawing icons, logos and vector art", &["inkscape"], &["inkscape.exe"], INKSCAPE_PATHS),
+    tool("audacity", "Audacity", "Recording and editing sound effects", &["audacity"], &["audacity.exe"], AUDACITY_PATHS),
+    tool("lmms", "LMMS", "Making music for games", &["lmms"], &["lmms.exe"], LMMS_PATHS),
+    tool("tiled", "Tiled", "Drawing 2D game maps and levels", &["tiled"], &["tiled.exe"], TILED_PATHS),
+    tool("meshlab", "MeshLab", "Cleaning, repairing and simplifying 3D meshes", &["meshlab"], &["meshlab.exe"], MESHLAB_PATHS),
+    tool("blockbench", "Blockbench", "Making low-poly and voxel-style 3D models", &["blockbench"], &["blockbench.exe"], BLOCKBENCH_PATHS),
+    tool("pixelorama", "Pixelorama", "Drawing pixel art and sprite animations", &["pixelorama"], &["pixelorama.exe"], NO_PATHS),
+    tool("sevenzip", "7-Zip", "Packing and unpacking archives", &["7z", "7zz"], &["7z.exe"], SEVENZIP_PATHS),
 ];
+
+/// An engine found in its usual folders (this unofficial version's extra tools).
+const fn tool(
+    id: &'static str,
+    name: &'static str,
+    needed_for: &'static str,
+    exes: &'static [&'static str],
+    exes_windows: &'static [&'static str],
+    known_paths: &'static [KnownPath],
+) -> ExternalEngine {
+    ExternalEngine { id, name, needed_for, exes, exes_windows, known_paths, known_roots: NO_ROOTS, path_setting: true, install: Install::Manual }
+}
+
+const fn win_dir(dir: &'static str, rel: &'static str) -> KnownPath {
+    KnownPath { os: "windows", base: Base::Dir(dir), rel }
+}
+
+const GCC_PATHS: &[KnownPath] = &[
+    win_dir("C:/msys64", "ucrt64/bin/gcc.exe"),
+    win_dir("C:/msys64", "mingw64/bin/gcc.exe"),
+    win_dir("C:/mingw64", "bin/gcc.exe"),
+    mac(Base::Dir("/opt/homebrew"), "bin/gcc"),
+    linux("/usr", "bin/gcc"),
+];
+const CMAKE_PATHS: &[KnownPath] = &[
+    win("ProgramFiles", "CMake/bin/cmake.exe"),
+    mac(Base::Dir("/Applications"), "CMake.app/Contents/bin/cmake"),
+    mac(Base::Dir("/opt/homebrew"), "bin/cmake"),
+    linux("/usr", "bin/cmake"),
+];
+const DOTNET_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "dotnet/dotnet.exe"), mac(Base::Dir("/usr/local/share/dotnet"), "dotnet"), linux("/usr", "bin/dotnet"), linux_home(".dotnet/dotnet")];
+const JAVAC_PATHS: &[KnownPath] = &[mac(Base::Dir("/opt/homebrew"), "opt/openjdk/bin/javac"), linux("/usr", "bin/javac")];
+const NODE_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "nodejs/node.exe"), mac(Base::Dir("/opt/homebrew"), "bin/node"), mac(Base::Dir("/usr/local"), "bin/node"), linux("/usr", "bin/node")];
+const LOVE_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "LOVE/love.exe"), mac(Base::Dir("/Applications"), "love.app/Contents/MacOS/love"), linux("/usr", "bin/love")];
+const LUA_PATHS: &[KnownPath] = &[
+    win("ProgramFiles", "Lua/bin/lua.exe"),
+    win("ProgramFiles(x86)", "Lua/bin/lua.exe"),
+    mac(Base::Dir("/opt/homebrew"), "bin/lua"),
+    linux("/usr", "bin/lua"),
+];
+const GIT_PATHS: &[KnownPath] = &[win("ProgramFiles", "Git/cmd/git.exe"), mac(Base::Dir("/opt/homebrew"), "bin/git"), linux("/usr", "bin/git")];
+const GITLFS_PATHS: &[KnownPath] = &[
+    win("ProgramFiles", "Git LFS/git-lfs.exe"),
+    win("ProgramFiles", "Git/mingw64/bin/git-lfs.exe"),
+    mac(Base::Dir("/opt/homebrew"), "bin/git-lfs"),
+    linux("/usr", "bin/git-lfs"),
+];
+const NINJA_PATHS: &[KnownPath] = &[mac(Base::Dir("/opt/homebrew"), "bin/ninja"), linux("/usr", "bin/ninja")];
+const FFMPEG_PATHS: &[KnownPath] = &[mac(Base::Dir("/opt/homebrew"), "bin/ffmpeg"), linux("/usr", "bin/ffmpeg")];
+const KRITA_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "Krita (x64)/bin/krita.exe"), mac(Base::Dir("/Applications"), "krita.app/Contents/MacOS/krita"), linux("/usr", "bin/krita")];
+const GIMP_PATHS: &[KnownPath] = &[
+    win("ProgramFiles", "GIMP 3/bin/gimp-3.0.exe"),
+    win("ProgramFiles", "GIMP 3/bin/gimp-3.exe"),
+    win("ProgramFiles", "GIMP 2/bin/gimp-2.10.exe"),
+    mac(Base::Dir("/Applications"), "GIMP.app/Contents/MacOS/gimp"),
+    linux("/usr", "bin/gimp"),
+];
+const INKSCAPE_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "Inkscape/bin/inkscape.exe"), mac(Base::Dir("/Applications"), "Inkscape.app/Contents/MacOS/inkscape"), linux("/usr", "bin/inkscape")];
+const AUDACITY_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "Audacity/Audacity.exe"), mac(Base::Dir("/Applications"), "Audacity.app/Contents/MacOS/Audacity"), linux("/usr", "bin/audacity")];
+const LMMS_PATHS: &[KnownPath] = &[win("ProgramFiles", "LMMS/lmms.exe"), linux("/usr", "bin/lmms")];
+const TILED_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "Tiled/tiled.exe"), mac(Base::Dir("/Applications"), "Tiled.app/Contents/MacOS/Tiled"), linux("/usr", "bin/tiled")];
+const MESHLAB_PATHS: &[KnownPath] =
+    &[win("ProgramFiles", "VCG/MeshLab/meshlab.exe"), mac(Base::Dir("/Applications"), "MeshLab.app/Contents/MacOS/MeshLab"), linux("/usr", "bin/meshlab")];
+const BLOCKBENCH_PATHS: &[KnownPath] = &[
+    win("LOCALAPPDATA", "Programs/Blockbench/Blockbench.exe"),
+    win("ProgramFiles", "Blockbench/Blockbench.exe"),
+    mac(Base::Dir("/Applications"), "Blockbench.app/Contents/MacOS/Blockbench"),
+];
+const SEVENZIP_PATHS: &[KnownPath] = &[win("ProgramFiles", "7-Zip/7z.exe"), mac(Base::Dir("/opt/homebrew"), "bin/7zz"), linux("/usr", "bin/7z")];
 
 /// Blender's installer folder holds a versioned folder (`Blender 4.5`) with blender.exe in it.
 const BLENDER_ROOTS: &[KnownRoot] = &[

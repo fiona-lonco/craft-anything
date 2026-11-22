@@ -351,8 +351,9 @@ fn assets_video_generate(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
         Some(s) => Shape::parse(s).ok_or_else(|| ToolError::invalid("shape must be wide, tall or square"))?,
     };
     let model = ctx.session.settings.assets.video_model().ok_or_else(|| {
-        ToolError::new(ErrorCode::BadSettings, "No video model is chosen, so no videos can be made.")
-            .with_remediation("Make no videos: use pictures or animation in code instead. The person can choose a video model in Settings → Picture and video AI.")
+        ToolError::new(ErrorCode::BadSettings, "No video model is chosen, so no videos can be made.").with_remediation(
+            "Make no videos: use pictures or animation in code instead. The person can choose a video model in Settings → Picture and video AI.",
+        )
     })?;
     let mut j = job(ctx)?;
     let (path, rel) = save_path(&j.ws, &p.save_as, "mp4")?;

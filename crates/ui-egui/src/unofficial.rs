@@ -53,10 +53,7 @@ pub fn launcher_running() -> bool {
 
 /// Close ArtCraft Launcher, so its settings can be changed.
 pub fn close_launcher() {
-    let _ = craft_anything_platform::Process::new("taskkill")
-        .args(["/IM", "artcraft-launcher.exe", "/F"])
-        .timeout(std::time::Duration::from_secs(10))
-        .run();
+    let _ = craft_anything_platform::Process::new("taskkill").args(["/IM", "artcraft-launcher.exe", "/F"]).timeout(std::time::Duration::from_secs(10)).run();
     std::thread::sleep(std::time::Duration::from_millis(800));
 }
 

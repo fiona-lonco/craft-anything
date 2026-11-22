@@ -1649,3 +1649,62 @@ Install Blender	Blender-ის დაყენება
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API გასაღები გამოყენებისამებრ იხდება: ყოველი აწყობა ამ ანგარიშს ერიცხება. აწყობები ჩერდება, როცა პროექტი {limit}-ს მიაღწევს (პარამეტრები → აწყობები → AI-ის ხარჯის ლიმიტი პროექტზე).
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API გასაღები გამოყენებისამებრ იხდება: ყოველი აწყობა ამ ანგარიშს ერიცხება. ახლა ხარჯის ლიმიტი არ არის (პარამეტრები → აწყობები).
 Look for Claude Code again	Claude Code-ის ხელახლა მოძებნა
+As the request says	როგორც მოთხოვნაშია
+{name} (on this computer)	{name} (ამ კომპიუტერზეა)
+The next build moves it over. Send a message to start it.	შემდეგი აწყობა გადაიტანს. დასაწყებად გაგზავნეთ შეტყობინება.
+Change what it's built with	შეცვალეთ, რით აიწყობა
+Now built with {stack}. The next build moves it over.	ახლა აიწყობა {stack}-ით. შემდეგი აწყობა გადაიტანს.
+Install {name}	{name}-ის დაყენება
+Download it from its page and install it, then come back here.	ჩამოტვირთეთ მისი გვერდიდან და დააყენეთ, შემდეგ დაბრუნდით აქ.
+Each tool says whether it's on this computer; Install gets it for you.	ყველა ხელსაწყოსთან ჩანს, არის თუ არა ამ კომპიუტერზე; „დაყენება“ თქვენ მაგივრად მოიპოვებს.
+Installing…	დაყენება მიმდინარეობს…
+Install	დაყენება
+Download page	ჩამოტვირთვის გვერდი
+Not found	ვერ მოიძებნა
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} დაყენდა. თუ ჯერ ვერ იპოვება, გადატვირთეთ Craft Anything.
+Installed by ArtCraft Launcher in {path}	დააყენა ArtCraft Launcher-მა აქ: {path}
+In Windows' list of installed apps	Windows-ის დაყენებული აპების სიაში
+unknown version	უცნობი ვერსია
+Look for the official Craft Anything	ოფიციალური Craft Anything-ის ძებნა
+The official Craft Anything is also installed	ოფიციალური Craft Anything-იც დაყენებულია
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	გსურთ მისი წაშლა და მხოლოდ ამ ვერსიის გამოყენება? თქვენი პროექტები და პარამეტრები რჩება: ორივე ვერსია ერთსა და იმავეს იყენებს.
+Version {version}	ვერსია {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	დაყენებულ ასლს Windows-ის საკუთარი წამშლელი შლის და შეიძლება ნებართვა მოითხოვოს. ლაუნჩერის ასლი სანაგვე ყუთში გადადის, ასე რომ შეგიძლიათ დააბრუნოთ.
+Uninstalling…	წაშლა მიმდინარეობს…
+Uninstall the official version	ოფიციალური ვერსიის წაშლა
+Keep both	ორივეს დატოვება
+Uninstall the official Craft Anything	ოფიციალური Craft Anything-ის წაშლა
+The official version was uninstalled. You're using this version.	ოფიციალური ვერსია წაიშალა. იყენებთ ამ ვერსიას.
+It couldn't be uninstalled:	ვერ წაიშალა:
+Install it from its download page instead.	სანაცვლოდ დააყენეთ მისი ჩამოტვირთვის გვერდიდან.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	C და C++ კომპილატორი (GCC) და CMake. უფასოა, ანგარიში არ სჭირდება.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). უფასოა, ანგარიში არ სჭირდება.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). უფასოა, ანგარიში არ სჭირდება.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), რომელიც Lua თამაშებს უშვებს. უფასოა, ანგარიში არ სჭირდება.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). უფასოა, ანგარიში არ სჭირდება.
+C and C++ compiler (GCC)	C და C++ კომპილატორი (GCC)
+Building projects written in C or C++	C-ზე ან C++-ზე დაწერილი პროექტების აწყობა
+Building C and C++ projects with their libraries	C და C++ პროექტების აწყობა მათი ბიბლიოთეკებით
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	C#-ზე დაწერილი პროექტების აწყობა
+Java JDK	Java JDK
+Building projects written in Java	Java-ზე დაწერილი პროექტების აწყობა
+Building projects written in JavaScript, and web tools	JavaScript-ზე დაწერილი პროექტების აწყობა და ვებხელსაწყოები
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Lua-ზე დაწერილი თამაშების აწყობა
+Running Lua scripts and programs	Lua სკრიპტებისა და პროგრამების გაშვება
+Keeping every version of a project	პროექტის ყველა ვერსიის შენახვა
+Keeping big files (models, sounds) in a project's versions	დიდი ფაილების (მოდელები, ხმები) შენახვა პროექტის ვერსიებში
+Faster C and C++ builds	უფრო სწრაფი C და C++ აწყობა
+Converting and cutting video and sound	ვიდეოსა და ხმის გარდაქმნა და ჭრა
+Resizing and converting pictures and textures	სურათებისა და ტექსტურების ზომის შეცვლა და გარდაქმნა
+Painting textures, sprites and concept art	ტექსტურების, სპრაიტებისა და კონცეპტ-არტის ხატვა
+Editing pictures and textures	სურათებისა და ტექსტურების რედაქტირება
+Drawing icons, logos and vector art	ხატულების, ლოგოებისა და ვექტორული გრაფიკის ხატვა
+Recording and editing sound effects	ხმოვანი ეფექტების ჩაწერა და რედაქტირება
+Making music for games	თამაშებისთვის მუსიკის შექმნა
+Drawing 2D game maps and levels	2D თამაშების რუკებისა და დონეების ხატვა
+Cleaning, repairing and simplifying 3D meshes	3D ბადეების გაწმენდა, შეკეთება და გამარტივება
+Making low-poly and voxel-style 3D models	low-poly და ვოქსელის სტილის 3D მოდელების შექმნა
+Drawing pixel art and sprite animations	პიქსელ-არტისა და სპრაიტების ანიმაციების ხატვა
+Packing and unpacking archives	არქივების შეფუთვა და გახსნა

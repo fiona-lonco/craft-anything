@@ -1649,3 +1649,62 @@ Install Blender	安裝 Blender
 An API key is paid per use: every build is charged to that account. Builds stop when a project reaches {limit} (Settings → Builds → AI spending limit per project).	API 金鑰按量計費：每次建置都向該帳號收費。專案達到 {limit} 時建置會停止（設定 → 建置 → 每個專案的 AI 花費上限）。
 An API key is paid per use: every build is charged to that account. There's no spending limit now (Settings → Builds).	API 金鑰按量計費：每次建置都向該帳號收費。現在沒有花費上限（設定 → 建置）。
 Look for Claude Code again	再次尋找 Claude Code
+As the request says	依照請求所說
+{name} (on this computer)	{name}（在這台電腦上）
+The next build moves it over. Send a message to start it.	下次建置會遷移過去。傳送一則訊息即可開始。
+Change what it's built with	變更建置方式
+Now built with {stack}. The next build moves it over.	現在用 {stack} 建置。下次建置會遷移過去。
+Install {name}	安裝 {name}
+Download it from its page and install it, then come back here.	從它的頁面下載並安裝，然後回到這裡。
+Each tool says whether it's on this computer; Install gets it for you.	每個工具都會顯示是否在這台電腦上；按「安裝」即可為你取得。
+Installing…	正在安裝…
+Install	安裝
+Download page	下載頁面
+Not found	找不到
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} 已安裝。如果還找不到，請重新啟動 Craft Anything。
+Installed by ArtCraft Launcher in {path}	由 ArtCraft Launcher 安裝在 {path}
+In Windows' list of installed apps	在 Windows 已安裝應用程式清單中
+unknown version	未知版本
+Look for the official Craft Anything	尋找官方 Craft Anything
+The official Craft Anything is also installed	官方 Craft Anything 也已安裝
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	要解除安裝它並只使用這個版本嗎？你的專案和設定都會保留：兩個版本用的是同一套。
+Version {version}	版本 {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	已安裝的副本由 Windows 內建的解除安裝程式移除，可能會要求權限。啟動器的副本會移到資源回收筒，可以還原。
+Uninstalling…	正在解除安裝…
+Uninstall the official version	解除安裝官方版本
+Keep both	兩個都保留
+Uninstall the official Craft Anything	解除安裝官方 Craft Anything
+The official version was uninstalled. You're using this version.	官方版本已解除安裝。你正在使用這個版本。
+It couldn't be uninstalled:	無法解除安裝：
+Install it from its download page instead.	請改從它的下載頁面安裝。
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	C 和 C++ 編譯器（GCC）以及 CMake。免費，不需帳號。
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK（dotnet.microsoft.com）。免費，不需帳號。
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK（adoptium.net）。免費，不需帳號。
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE（love2d.org），用來執行 Lua 遊戲。免費，不需帳號。
+Node.js (nodejs.org). Free, no account needed.	Node.js（nodejs.org）。免費，不需帳號。
+C and C++ compiler (GCC)	C 和 C++ 編譯器（GCC）
+Building projects written in C or C++	建置用 C 或 C++ 撰寫的專案
+Building C and C++ projects with their libraries	建置含程式庫的 C 和 C++ 專案
+.NET SDK (C#)	.NET SDK（C#）
+Building projects written in C#	建置用 C# 撰寫的專案
+Java JDK	Java JDK
+Building projects written in Java	建置用 Java 撰寫的專案
+Building projects written in JavaScript, and web tools	建置用 JavaScript 撰寫的專案及網頁工具
+LÖVE (Lua)	LÖVE（Lua）
+Building games written in Lua	建置用 Lua 撰寫的遊戲
+Running Lua scripts and programs	執行 Lua 指令碼和程式
+Keeping every version of a project	保存專案的每個版本
+Keeping big files (models, sounds) in a project's versions	在專案版本中保存大型檔案（模型、聲音）
+Faster C and C++ builds	更快的 C 和 C++ 建置
+Converting and cutting video and sound	轉換和剪輯影片與聲音
+Resizing and converting pictures and textures	調整和轉換圖片與材質
+Painting textures, sprites and concept art	繪製材質、精靈圖和概念圖
+Editing pictures and textures	編輯圖片和材質
+Drawing icons, logos and vector art	繪製圖示、標誌和向量圖
+Recording and editing sound effects	錄製和編輯音效
+Making music for games	為遊戲製作音樂
+Drawing 2D game maps and levels	繪製 2D 遊戲地圖和關卡
+Cleaning, repairing and simplifying 3D meshes	清理、修復和簡化 3D 網格
+Making low-poly and voxel-style 3D models	製作低多邊形和體素風格的 3D 模型
+Drawing pixel art and sprite animations	繪製像素畫和精靈動畫
+Packing and unpacking archives	壓縮和解壓縮封存檔

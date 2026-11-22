@@ -27,13 +27,35 @@ pub fn specs() -> Vec<ToolSpec> {
         ToolSpec {
             id: "engines_install",
             title: "Install an engine",
-            summary: "Download and install an engine into Craft Anything's own folder: `ghidra` (Deep mode, with its Java), `godot`, or any engine with a pinned download (`adb`, `jadx`…). Every download is checked against its published SHA-256. Unity and Unreal need their vendors' installers and accounts: on Windows the installer (Unity Hub, the Epic Games Launcher) is downloaded, its publisher checked, and opened for the person; elsewhere they get the download page.",
+            summary: "Download and install an engine into Craft Anything's own folder: `ghidra` (Deep mode, with its Java), `godot`, or any engine with a pinned download (`adb`, `jadx`…). On Windows, the other programs Settings → Engines lists (compilers such as `gcc`, `dotnet`, `javac`, `node`, `love`, and `blender`, `krita`, `ffmpeg`…) are installed with winget, Windows' own installer. Every download is checked against its published SHA-256. Unity and Unreal need their vendors' installers and accounts: on Windows the installer (Unity Hub, the Epic Games Launcher) is downloaded, its publisher checked, and opened for the person; elsewhere they get the download page.",
             beginner: "Installs a helper program for you.",
             toolset: Toolset::Setup,
             effects: Effects::ACCESSES_NETWORK.union(Effects::WRITES_FILESYSTEM).union(Effects::LAUNCHES_PROCESS),
             requires: Requires::Nothing,
             input_schema: schema_of::<InstallParams>,
             run: engines_install,
+        },
+        ToolSpec {
+            id: "setup_official_find",
+            title: "Find the official Craft Anything",
+            summary: "This unofficial version: the official Craft Anything copies on this computer (Windows), each with a `key`, its version and how it would be removed: Windows' own uninstaller for an installed copy, the Recycle Bin for the copy ArtCraft Launcher keeps. This version's own copies are never listed.",
+            beginner: "Looks for the official version of this app on your computer.",
+            toolset: Toolset::Setup,
+            effects: Effects::LAUNCHES_PROCESS,
+            requires: Requires::Nothing,
+            input_schema: schema_of::<NoParams>,
+            run: official_find,
+        },
+        ToolSpec {
+            id: "setup_official_uninstall",
+            title: "Uninstall the official Craft Anything",
+            summary: "This unofficial version: uninstall the official copies named by `keys` (from setup_official_find), so this version is the one used. Projects and settings stay. An installed copy goes through Windows' own uninstaller (it may ask for permission); the launcher's copy goes to the Recycle Bin. Says which were removed and why any weren't.",
+            beginner: "Removes the official version, keeping your projects.",
+            toolset: Toolset::Setup,
+            effects: Effects::LAUNCHES_PROCESS.union(Effects::WRITES_FILESYSTEM),
+            requires: Requires::Nothing,
+            input_schema: schema_of::<OfficialParams>,
+            run: official_uninstall,
         },
         ToolSpec {
             id: "settings_show",
@@ -468,12 +490,60 @@ fn engines_install(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolE
             )
             .with_remediation(format!("Get it from {} ({}), then run engines_list.", game::download_page(b), b.needs())));
         }
+        // This unofficial version: a program with no checked download of ours (a compiler, Blender,
+        // Krita…) is installed with winget, Windows' own installer.
+        other
+            if craft_anything_engines::engine(other).is_some_and(|e| e.host_pin().is_none()) && craft_anything_engines::get_tools::getting(other).is_some() =>
+        {
+            let settings = ctx.session.settings.clone();
+            let report = |m: &str| ctx.report(None, m.to_string());
+            craft_anything_engines::get_tools::winget_install(other, || settings.engine_path(other).is_some(), &report)?;
+            // A program installed now may only be on PATH after Craft Anything restarts.
+            let found = settings.engine_path(other);
+            return Ok(ToolOutput::Value(json!({
+                "installed": id,
+                "restart_may_be_needed": found.is_none(),
+                "path": found.map(|p| p.display().to_string()),
+            })));
+        }
         other => {
             let report = |m: &str| ctx.report(None, m.to_string());
             craft_anything_engines::install::install(other, &store, None, Some(cancel), &report)?.install_dir
         }
     };
     Ok(ToolOutput::Value(json!({"installed": id, "path": path.display().to_string()})))
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct OfficialParams {
+    /// The copies to remove, by the `key` setup_official_find gave each.
+    pub keys: Vec<String>,
+}
+
+fn official_find(_ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolError> {
+    let copies: Vec<Value> =
+        craft_anything_engines::official::find().iter().map(|o| json!({"key": o.key(), "version": o.version, "removal": o.removal})).collect();
+    Ok(ToolOutput::Value(json!({"copies": copies})))
+}
+
+fn official_uninstall(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
+    let p: OfficialParams = parse_params(params)?;
+    let found = craft_anything_engines::official::find();
+    let (mut removed, mut failed) = (Vec::new(), Vec::new());
+    for key in &p.keys {
+        match found.iter().find(|o| &o.key() == key) {
+            None => failed.push(json!({"key": key, "error": "It's no longer on this computer."})),
+            Some(o) => {
+                ctx.report(None, format!("Uninstalling Craft Anything {}…", o.version));
+                match craft_anything_engines::official::remove(o) {
+                    Ok(()) => removed.push(key.clone()),
+                    Err(e) => failed.push(json!({"key": key, "error": e.for_people()})),
+                }
+            }
+        }
+    }
+    Ok(ToolOutput::Value(json!({"removed": removed, "failed": failed})))
 }
 
 fn settings_show(ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolError> {
@@ -657,7 +727,18 @@ mod tests {
     fn an_ai_cant_change_what_runs_programs() {
         // This unofficial version adds Auto mode and the AI spending limit: an AI that could turn
         // them on or raise them could spend or act without asking.
-        for key in ["plugins", "plugins.command", "engines.tools.go", "assets", "assets.video", "assets.custom_image.endpoint", " engines ", "auto_mode", "build.ai_spend_limit_usd", "assets.model_3d"] {
+        for key in [
+            "plugins",
+            "plugins.command",
+            "engines.tools.go",
+            "assets",
+            "assets.video",
+            "assets.custom_image.endpoint",
+            " engines ",
+            "auto_mode",
+            "build.ai_spend_limit_usd",
+            "assets.model_3d",
+        ] {
             assert!(person_only(key), "{key}");
         }
         for key in ["assets.budget_usd", "assets.image_model", "deep_mode"] {
@@ -709,7 +790,7 @@ mod tests {
         let out = e.call("engines_list", json!({}), CallOptions::new(Caller::Cli)).unwrap().to_json();
         let ids: Vec<&str> = out["result"]["engines"].as_array().unwrap().iter().filter_map(|v| v["id"].as_str()).collect();
         assert!(ids.contains(&"adb") && ids.contains(&"ghidra"), "{ids:?}");
-        assert_eq!(out["result"]["game_engines"].as_array().map(Vec::len), Some(6));
+        assert_eq!(out["result"]["game_engines"].as_array().map(Vec::len), Some(Builder::ALL.len()), "every way to build is listed");
         // Never a real download in tests: an engine nobody knows is refused before any network use.
         // (Unity/Unreal would download and open the vendor's installer on Windows.)
         assert!(e.call("engines_install", json!({"engine": "no-such-engine"}), CallOptions::new(Caller::Cli)).is_err());

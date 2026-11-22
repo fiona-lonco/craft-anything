@@ -140,6 +140,13 @@
       "type": "string",
       "default": ""
     },
+    "stack_changed_from": {
+      "description": "The stack the person moved this project away from, until the next build moves the app to\n`stack` (this unofficial version: the engine can always be changed).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "start_files": {
       "description": "The names in the person's folder when the project started there (at most\n[`START_FILES_SHOWN`]), so the builder knows what to start from.",
       "type": "array",

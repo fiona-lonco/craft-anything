@@ -509,7 +509,6 @@ pub fn need_builder_modal(app: &mut CraftApp, ui: &mut Ui, start: bool, close: &
     });
 }
 
-
 /// Claude Code's own installer for Windows (Anthropic's), run in a window the person can watch.
 const CLAUDE_INSTALL_PS: &str = "irm https://claude.ai/install.ps1 | iex";
 const CLAUDE_SETUP_PAGE: &str = "https://docs.claude.com/en/docs/claude-code/setup";
@@ -520,14 +519,14 @@ fn open_console(title: &str, command: &str, powershell: bool) -> bool {
     if !cfg!(windows) {
         return false;
     }
-    let mut c = std::process::Command::new("cmd");
-    c.args(["/c", "start", title]);
+    // `start` opens the console and returns at once, so this doesn't wait for it.
+    let mut args = vec!["/c", "start", title];
     if powershell {
-        c.args(["powershell", "-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command]);
+        args.extend(["powershell", "-NoExit", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command]);
     } else {
-        c.args(["cmd", "/k", command]);
+        args.extend(["cmd", "/k", command]);
     }
-    c.spawn().is_ok()
+    craft_anything_platform::Process::new("cmd").args(args).timeout(std::time::Duration::from_secs(20)).label("cmd").run().is_ok()
 }
 
 /// Connecting a Claude account, step by step (this unofficial version): install Claude Code,

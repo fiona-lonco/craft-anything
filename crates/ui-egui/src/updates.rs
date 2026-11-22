@@ -50,8 +50,7 @@ impl Updates {
         self.check_using(ctx, || {
             // The launcher's pin only keeps the official release from replacing this version, so it
             // doesn't stop a look at this version's own releases.
-            let result = Http::new(concat!("Craft Anything/", env!("CARGO_PKG_VERSION")))
-                .and_then(|http| craft_update::check_for_update(&APP, &http, VERSION));
+            let result = Http::new(concat!("Craft Anything/", env!("CARGO_PKG_VERSION"))).and_then(|http| craft_update::check_for_update(&APP, &http, VERSION));
             let installable = result
                 .as_ref()
                 .ok()
@@ -434,7 +433,9 @@ mod tests {
     /// A look made at start opens its window only for a new version.
     #[test]
     fn a_quiet_check_opens_only_for_a_new_version() {
-        for (found, opens) in [(Ok(None), false), (Err("offline".to_string()), false), (Ok(Some(Release { tag: "v99.0.0".into(), ..Release::default() })), true)] {
+        for (found, opens) in
+            [(Ok(None), false), (Err("offline".to_string()), false), (Ok(Some(Release { tag: "v99.0.0".into(), ..Release::default() })), true)]
+        {
             let (tx, rx) = channel();
             tx.send(Reply::Checked(found, false)).expect("receiver is alive");
             let mut updates = Updates { worker: Some(rx), quiet: true, ..Updates::default() };

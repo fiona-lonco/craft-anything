@@ -1645,3 +1645,62 @@ This applies once you choose something to recreate above.	To zadziała, gdy wybi
 This server lists several chat models. Choose one:	Ten serwer ma kilka modeli czatu. Wybierz jeden:
 To answer one, write your answer in the message box at the bottom and send it.	Aby na któreś odpowiedzieć, wpisz odpowiedź w polu wiadomości na dole i wyślij ją.
 Look for Claude Code again	Szukaj Claude Code ponownie
+As the request says	Tak, jak mówi prośba
+{name} (on this computer)	{name} (na tym komputerze)
+The next build moves it over. Send a message to start it.	Następna kompilacja go przeniesie. Wyślij wiadomość, aby ją zacząć.
+Change what it's built with	Zmień, czym jest budowany
+Now built with {stack}. The next build moves it over.	Teraz budowany w {stack}. Następna kompilacja go przeniesie.
+Install {name}	Zainstaluj {name}
+Download it from its page and install it, then come back here.	Pobierz go z jego strony i zainstaluj, potem wróć tutaj.
+Each tool says whether it's on this computer; Install gets it for you.	Każde narzędzie pokazuje, czy jest na tym komputerze; Zainstaluj pobierze je za ciebie.
+Installing…	Instalowanie…
+Install	Zainstaluj
+Download page	Strona pobierania
+Not found	Nie znaleziono
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} zainstalowano. Jeśli jeszcze go nie widać, uruchom ponownie Craft Anything.
+Installed by ArtCraft Launcher in {path}	Zainstalowane przez ArtCraft Launcher w {path}
+In Windows' list of installed apps	Na liście zainstalowanych aplikacji Windows
+unknown version	nieznana wersja
+Look for the official Craft Anything	Szukaj oficjalnego Craft Anything
+The official Craft Anything is also installed	Oficjalny Craft Anything też jest zainstalowany
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	Czy chcesz go odinstalować i używać tylko tej wersji? Twoje projekty i ustawienia zostają: obie wersje używają tych samych.
+Version {version}	Wersja {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	Własny dezinstalator Windows usuwa zainstalowaną kopię i może poprosić o zgodę. Kopia launchera trafia do Kosza, więc możesz ją odzyskać.
+Uninstalling…	Odinstalowywanie…
+Uninstall the official version	Odinstaluj wersję oficjalną
+Keep both	Zostaw obie
+Uninstall the official Craft Anything	Odinstaluj oficjalny Craft Anything
+The official version was uninstalled. You're using this version.	Wersja oficjalna została odinstalowana. Używasz tej wersji.
+It couldn't be uninstalled:	Nie udało się odinstalować:
+Install it from its download page instead.	Zainstaluj go ze strony pobierania.
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	Kompilator C i C++ (GCC) oraz CMake. Za darmo, bez konta.
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK (dotnet.microsoft.com). Za darmo, bez konta.
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK (adoptium.net). Za darmo, bez konta.
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	LÖVE (love2d.org), który uruchamia gry w Lua. Za darmo, bez konta.
+Node.js (nodejs.org). Free, no account needed.	Node.js (nodejs.org). Za darmo, bez konta.
+C and C++ compiler (GCC)	Kompilator C i C++ (GCC)
+Building projects written in C or C++	Budowanie projektów w C lub C++
+Building C and C++ projects with their libraries	Budowanie projektów C i C++ z ich bibliotekami
+.NET SDK (C#)	.NET SDK (C#)
+Building projects written in C#	Budowanie projektów w C#
+Java JDK	Java JDK
+Building projects written in Java	Budowanie projektów w Javie
+Building projects written in JavaScript, and web tools	Budowanie projektów w JavaScripcie i narzędzia webowe
+LÖVE (Lua)	LÖVE (Lua)
+Building games written in Lua	Budowanie gier w Lua
+Running Lua scripts and programs	Uruchamianie skryptów i programów w Lua
+Keeping every version of a project	Przechowywanie każdej wersji projektu
+Keeping big files (models, sounds) in a project's versions	Przechowywanie dużych plików (modeli, dźwięków) w wersjach projektu
+Faster C and C++ builds	Szybsze kompilacje C i C++
+Converting and cutting video and sound	Konwertowanie i cięcie wideo oraz dźwięku
+Resizing and converting pictures and textures	Zmiana rozmiaru i konwertowanie obrazów i tekstur
+Painting textures, sprites and concept art	Malowanie tekstur, sprite'ów i grafik koncepcyjnych
+Editing pictures and textures	Edytowanie obrazów i tekstur
+Drawing icons, logos and vector art	Rysowanie ikon, logo i grafiki wektorowej
+Recording and editing sound effects	Nagrywanie i edycja efektów dźwiękowych
+Making music for games	Tworzenie muzyki do gier
+Drawing 2D game maps and levels	Rysowanie map i poziomów gier 2D
+Cleaning, repairing and simplifying 3D meshes	Czyszczenie, naprawa i upraszczanie siatek 3D
+Making low-poly and voxel-style 3D models	Tworzenie modeli 3D low-poly i w stylu wokseli
+Drawing pixel art and sprite animations	Rysowanie pixel artu i animacji sprite'ów
+Packing and unpacking archives	Pakowanie i rozpakowywanie archiwów

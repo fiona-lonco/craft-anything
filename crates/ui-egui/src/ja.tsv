@@ -1647,3 +1647,62 @@ Default (its own settings)	既定（それ自身の設定）
 Forget a website sign-in	Web サイトのサインインを削除
 Sign in to a website	Web サイトにサインイン
 Look for Claude Code again	Claude Code をもう一度探す
+As the request says	依頼のとおり
+{name} (on this computer)	{name}（このコンピューターにあります）
+The next build moves it over. Send a message to start it.	次のビルドで移行します。メッセージを送ると始まります。
+Change what it's built with	何で作るかを変更
+Now built with {stack}. The next build moves it over.	これからは {stack} で作ります。次のビルドで移行します。
+Install {name}	{name} をインストール
+Download it from its page and install it, then come back here.	公式ページからダウンロードしてインストールし、ここに戻ってください。
+Each tool says whether it's on this computer; Install gets it for you.	各ツールにこのコンピューターにあるかが表示されます。「インストール」で入手できます。
+Installing…	インストール中…
+Install	インストール
+Download page	ダウンロードページ
+Not found	見つかりません
+{name} was installed. If it isn't found yet, restart Craft Anything.	{name} をインストールしました。まだ見つからない場合は Craft Anything を再起動してください。
+Installed by ArtCraft Launcher in {path}	ArtCraft Launcher が {path} にインストール
+In Windows' list of installed apps	Windows のインストール済みアプリ一覧にあります
+unknown version	不明なバージョン
+Look for the official Craft Anything	公式の Craft Anything を探す
+The official Craft Anything is also installed	公式の Craft Anything もインストールされています
+Do you want to uninstall it and use only this version? Your projects and settings stay: both versions use the same ones.	アンインストールしてこのバージョンだけを使いますか？プロジェクトと設定はそのまま残ります。両方のバージョンが同じものを使います。
+Version {version}	バージョン {version}
+Windows' own uninstaller removes an installed copy, and may ask for permission. The launcher's copy goes to the Recycle Bin, so you can bring it back.	インストールされたコピーは Windows のアンインストーラーが削除し、許可を求めることがあります。ランチャーのコピーはごみ箱に移されるので、元に戻せます。
+Uninstalling…	アンインストール中…
+Uninstall the official version	公式版をアンインストール
+Keep both	両方残す
+Uninstall the official Craft Anything	公式の Craft Anything をアンインストール
+The official version was uninstalled. You're using this version.	公式版をアンインストールしました。このバージョンを使っています。
+It couldn't be uninstalled:	アンインストールできませんでした：
+Install it from its download page instead.	ダウンロードページからインストールしてください。
+A C and C++ compiler (GCC) and CMake. Free, no account needed.	C と C++ のコンパイラー（GCC）と CMake。無料、アカウント不要。
+The .NET SDK (dotnet.microsoft.com). Free, no account needed.	.NET SDK（dotnet.microsoft.com）。無料、アカウント不要。
+A Java JDK (adoptium.net). Free, no account needed.	Java JDK（adoptium.net）。無料、アカウント不要。
+LÖVE (love2d.org), which runs Lua games. Free, no account needed.	Lua のゲームを動かす LÖVE（love2d.org）。無料、アカウント不要。
+Node.js (nodejs.org). Free, no account needed.	Node.js（nodejs.org）。無料、アカウント不要。
+C and C++ compiler (GCC)	C と C++ のコンパイラー（GCC）
+Building projects written in C or C++	C または C++ で書かれたプロジェクトのビルド
+Building C and C++ projects with their libraries	C と C++ のプロジェクトをライブラリごとビルド
+.NET SDK (C#)	.NET SDK（C#）
+Building projects written in C#	C# で書かれたプロジェクトのビルド
+Java JDK	Java JDK
+Building projects written in Java	Java で書かれたプロジェクトのビルド
+Building projects written in JavaScript, and web tools	JavaScript で書かれたプロジェクトのビルドと Web ツール
+LÖVE (Lua)	LÖVE（Lua）
+Building games written in Lua	Lua で書かれたゲームのビルド
+Running Lua scripts and programs	Lua のスクリプトとプログラムの実行
+Keeping every version of a project	プロジェクトのすべてのバージョンを保存
+Keeping big files (models, sounds) in a project's versions	大きなファイル（モデル、サウンド）をプロジェクトのバージョンに保存
+Faster C and C++ builds	C と C++ のビルドを高速化
+Converting and cutting video and sound	動画と音声の変換とカット
+Resizing and converting pictures and textures	画像とテクスチャのサイズ変更と変換
+Painting textures, sprites and concept art	テクスチャ、スプライト、コンセプトアートを描く
+Editing pictures and textures	画像とテクスチャの編集
+Drawing icons, logos and vector art	アイコン、ロゴ、ベクターアートを描く
+Recording and editing sound effects	効果音の録音と編集
+Making music for games	ゲーム用の音楽作り
+Drawing 2D game maps and levels	2D ゲームのマップとレベルを描く
+Cleaning, repairing and simplifying 3D meshes	3D メッシュの整理、修復、簡略化
+Making low-poly and voxel-style 3D models	ローポリやボクセル風の 3D モデル作り
+Drawing pixel art and sprite animations	ピクセルアートとスプライトアニメーションを描く
+Packing and unpacking archives	アーカイブの圧縮と展開
