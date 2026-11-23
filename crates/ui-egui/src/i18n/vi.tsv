@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	API web bất kỳ,
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Chỗ giữ: {prompt} (mô tả, hoặc lời cần nói), {kind} (music, effect hoặc voice), {seconds} và {output} (với chương trình: nơi lưu âm thanh).
 a voice line	một câu thoại
 a sound	một âm thanh
+Unofficial version, modified by Fiona & Lonco Developer.	Phiên bản không chính thức, do Fiona & Lonco Developer chỉnh sửa.
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	Phiên bản này dựa trên Craft Anything của storytold, với các thay đổi riêng: mọi mô hình AI, AI cho hình ảnh, video, âm thanh và giọng nói, thêm ngôn ngữ để xây dựng, công cụ được cài sẵn cho bạn và bản cập nhật riêng. Phiên bản này không liên kết với hay được xác nhận bởi những người làm ra Craft Anything, ArtCraft hay bất kỳ dịch vụ nào được nhắc đến.
+Licences and downloads (MIT or Apache-2.0, fonts included)	Giấy phép và tải xuống (MIT hoặc Apache-2.0, kèm phông chữ)
+The original Craft Anything	Craft Anything gốc

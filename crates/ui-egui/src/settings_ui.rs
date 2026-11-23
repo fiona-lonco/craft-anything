@@ -175,6 +175,21 @@ fn about(ui: &mut Ui) {
             ui.ctx().copy_text(version.clone());
         }
     });
+    // This unofficial version: who changed it, and where its licences are.
+    ui.add_space(theme::space::MD);
+    ui.label(RichText::new(tr("Unofficial version, modified by Fiona & Lonco Developer.")).color(t.text).size(theme::BODY).strong());
+    ui.add_space(theme::space::XS);
+    ui.label(
+        RichText::new(tr(
+            "It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.",
+        ))
+        .color(t.text_dim)
+        .size(theme::BODY),
+    );
+    ui.add_space(theme::space::SM);
+    let releases = format!("https://github.com/{}/releases/latest", craft_anything_engines::mod_update::OWN_REPO);
+    ui.hyperlink_to(tr("Licences and downloads (MIT or Apache-2.0, fonts included)"), releases);
+    ui.hyperlink_to(tr("The original Craft Anything"), "https://github.com/storytold/craft-anything");
 }
 
 fn general(app: &mut CraftApp, ui: &mut Ui) {

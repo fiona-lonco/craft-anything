@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	mis tahes veebi-API
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Kohatäited: {prompt} (kirjeldus või öeldavad sõnad), {kind} (music, effect või voice), {seconds} ja {output} (programmile: kuhu heli salvestada).
 a voice line	hääle repliik
 a sound	heli
+Unofficial version, modified by Fiona & Lonco Developer.	Mitteametlik versioon, muutnud Fiona & Lonco Developer.
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	See põhineb storytoldi Craft Anythingul, omaenda muudatustega: mis tahes tehisaru mudel, tehisaru piltide, video, heli ja hääle jaoks, rohkem keeli ehitamiseks, sinu eest paigaldatavad tööriistad ja oma uuendused. See ei ole seotud Craft Anythingu, ArtCrafti ega ühegi mainitud teenuse tegijatega ega nende poolt toetatud.
+Licences and downloads (MIT or Apache-2.0, fonts included)	Litsentsid ja allalaadimised (MIT või Apache-2.0, koos fontidega)
+The original Craft Anything	Algne Craft Anything

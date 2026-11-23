@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	ნებისმ�
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	ჩანაცვლებები: {prompt} (აღწერა ან სათქმელი სიტყვები), {kind} (music, effect ან voice), {seconds} და {output} (პროგრამისთვის: სად შეინახოს ხმა).
 a voice line	ხმოვანი ფრაზა
 a sound	ხმა
+Unofficial version, modified by Fiona & Lonco Developer.	არაოფიციალური ვერსია, შეცვლილი Fiona & Lonco Developer-ის მიერ.
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	ის აგებულია storytold-ის Craft Anything-ზე, საკუთარი ცვლილებებით: ნებისმიერი AI მოდელი, AI სურათების, ვიდეოს, ხმისა და ხმოვანი გახმოვანებისთვის, მეტი ენა ასაწყობად, თქვენთვის დაყენებული ხელსაწყოები და საკუთარი განახლებები. ის არ არის დაკავშირებული Craft Anything-ის, ArtCraft-ის ან ნახსენები სერვისების შემქმნელებთან და არც მათ მიერ არის მხარდაჭერილი.
+Licences and downloads (MIT or Apache-2.0, fonts included)	ლიცენზიები და ჩამოტვირთვები (MIT ან Apache-2.0, შრიფტებით)
+The original Craft Anything	ორიგინალი Craft Anything

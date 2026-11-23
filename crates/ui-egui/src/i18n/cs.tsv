@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	jakékoli webové A
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Zástupné znaky: {prompt} (popis nebo slova k vyslovení), {kind} (music, effect nebo voice), {seconds} a {output} (pro program: kam uložit zvuk).
 a voice line	hlasová replika
 a sound	zvuk
+Unofficial version, modified by Fiona & Lonco Developer.	Neoficiální verze, upravená vývojářem Fiona & Lonco Developer.
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	Je postavená na Craft Anything od storytold s vlastními změnami: jakýkoli model AI, AI pro obrázky, video, zvuk a hlas, více jazyků pro stavbu, nástroje instalované za vás a vlastní aktualizace. Není spojena s tvůrci Craft Anything, ArtCraft ani žádnou zmíněnou službou ani jimi podporována.
+Licences and downloads (MIT or Apache-2.0, fonts included)	Licence a stahování (MIT nebo Apache-2.0, včetně písem)
+The original Craft Anything	Původní Craft Anything

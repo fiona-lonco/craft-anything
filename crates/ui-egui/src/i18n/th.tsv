@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	API เว็บใ
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	ตัวแทน: {prompt} (คำอธิบาย หรือคำที่จะพูด), {kind} (music, effect หรือ voice), {seconds} และ {output} (สำหรับโปรแกรม: ที่บันทึกเสียง)
 a voice line	บทพูดหนึ่งประโยค
 a sound	เสียงหนึ่งเสียง
+Unofficial version, modified by Fiona & Lonco Developer.	เวอร์ชันไม่เป็นทางการ ดัดแปลงโดย Fiona & Lonco Developer
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	สร้างขึ้นจาก Craft Anything ของ storytold พร้อมการเปลี่ยนแปลงของตัวเอง: ใช้โมเดล AI ใดก็ได้ AI สำหรับภาพ วิดีโอ เสียง และเสียงพูด ภาษาสำหรับสร้างมากขึ้น เครื่องมือที่ติดตั้งให้ และการอัปเดตของตัวเอง ไม่ได้มีส่วนเกี่ยวข้องหรือได้รับการรับรองจากผู้สร้าง Craft Anything, ArtCraft หรือบริการใดที่กล่าวถึง
+Licences and downloads (MIT or Apache-2.0, fonts included)	สัญญาอนุญาตและดาวน์โหลด (MIT หรือ Apache-2.0 รวมฟอนต์)
+The original Craft Anything	Craft Anything ต้นฉบับ

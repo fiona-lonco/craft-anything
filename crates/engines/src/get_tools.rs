@@ -58,6 +58,15 @@ pub const GETTING: &[Getting] = &[
     g("mitmdump", "mitmproxy.mitmproxy", "https://mitmproxy.org/", false),
     g("ilspy", "icsharpcode.ILSpy", "https://github.com/icsharpcode/ILSpy/releases", false),
     g("tshark", "WiresharkFoundation.Wireshark", "https://www.wireshark.org/download.html", false),
+    // The debugger and objdump come with the same GCC tools as the C and C++ compiler.
+    g("gdb", "BrechtSanders.WinLibs.POSIX.UCRT", "https://winlibs.com/", false),
+    g("objdump", "BrechtSanders.WinLibs.POSIX.UCRT", "https://winlibs.com/", false),
+    g("lldb", "LLVM.LLVM", "https://github.com/llvm/llvm-project/releases", false),
+    g("rtl433", "BenjaminLarsson.Rtl_433", "https://github.com/merbanan/rtl_433/releases", false),
+    // Not in winget: their page says how to get them (Python's pip, or Linux).
+    Getting { id: "frida", winget: None, with: &[], page: "https://frida.re/docs/installation/", essential: false },
+    Getting { id: "binwalk", winget: None, with: &[], page: "https://github.com/ReFirmLabs/binwalk", essential: false },
+    Getting { id: "unblob", winget: None, with: &[], page: "https://unblob.org/", essential: false },
 ];
 
 /// How to get the engine `id`, if it's listed.
@@ -102,6 +111,7 @@ const FOLDERS: &[(&str, &str)] = &[
     ("sevenzip", "7-zip"),
     ("blender", "blender"),
     ("go", "go"),
+    ("lldb", "llvm"),
 ];
 
 /// Where installers put programs: for everyone, and for this account only.

@@ -1731,3 +1731,7 @@ any web API, a model at fal.ai or a program on this computer	任意の Web API�
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	プレースホルダー：{prompt}（説明、または読み上げる言葉）、{kind}（music、effect、voice）、{seconds}、{output}（プログラムの場合：音を保存する場所）。
 a voice line	台詞
 a sound	音
+Unofficial version, modified by Fiona & Lonco Developer.	非公式版。Fiona & Lonco Developer が改変しました。
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	storytold の Craft Anything をもとに、独自の変更を加えています: どの AI モデルでも使える、画像・動画・音・声の AI、作れる言語の追加、自動でインストールされるツール、独自のアップデート。Craft Anything、ArtCraft、または記載されているサービスの開発元とは関係がなく、承認も受けていません。
+Licences and downloads (MIT or Apache-2.0, fonts included)	ライセンスとダウンロード(MIT または Apache-2.0、フォントを含む)
+The original Craft Anything	オリジナルの Craft Anything

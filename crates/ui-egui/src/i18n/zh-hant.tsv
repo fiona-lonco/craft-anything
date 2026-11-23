@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	任何網頁 API、
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	預留位置：{prompt}（描述，或要說的話）、{kind}（music、effect 或 voice）、{seconds} 和 {output}（程式：聲音儲存位置）。
 a voice line	一句台詞
 a sound	一個聲音
+Unofficial version, modified by Fiona & Lonco Developer.	非官方版本,由 Fiona & Lonco Developer 修改。
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	它以 storytold 的 Craft Anything 為基礎,並有自己的改動:任何 AI 模型,圖片、影片、聲音和語音 AI,更多可用來建構的語言,自動幫你安裝的工具,以及自己的更新。它與 Craft Anything、ArtCraft 或所提及任何服務的開發者無關,也未獲得其認可。
+Licences and downloads (MIT or Apache-2.0, fonts included)	授權與下載(MIT 或 Apache-2.0,含字型)
+The original Craft Anything	原版 Craft Anything

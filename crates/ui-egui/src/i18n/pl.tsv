@@ -1729,3 +1729,7 @@ any web API, a model at fal.ai or a program on this computer	dowolne API interne
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Znaczniki: {prompt} (opis lub słowa do wypowiedzenia), {kind} (music, effect lub voice), {seconds} i {output} (dla programu: gdzie zapisać dźwięk).
 a voice line	kwestia głosowa
 a sound	dźwięk
+Unofficial version, modified by Fiona & Lonco Developer.	Wersja nieoficjalna, zmodyfikowana przez Fiona & Lonco Developer.
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	Opiera się na Craft Anything od storytold, z własnymi zmianami: dowolny model AI, AI do obrazów, wideo, dźwięku i głosu, więcej języków do budowania, narzędzia instalowane za ciebie i własne aktualizacje. Nie jest powiązana z twórcami Craft Anything, ArtCraft ani żadną wymienioną usługą, ani przez nich wspierana.
+Licences and downloads (MIT or Apache-2.0, fonts included)	Licencje i pobieranie (MIT lub Apache-2.0, z czcionkami)
+The original Craft Anything	Oryginalny Craft Anything

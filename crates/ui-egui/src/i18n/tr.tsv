@@ -1733,3 +1733,7 @@ any web API, a model at fal.ai or a program on this computer	herhangi bir web AP
 Placeholders: {prompt} (the description, or the words to say), {kind} (music, effect or voice), {seconds} and {output} (for a program: where to save the sound).	Yer tutucular: {prompt} (açıklama veya söylenecek sözler), {kind} (music, effect veya voice), {seconds} ve {output} (bir program için: sesin kaydedileceği yer).
 a voice line	bir replik
 a sound	bir ses
+Unofficial version, modified by Fiona & Lonco Developer.	Resmî olmayan sürüm, Fiona & Lonco Developer tarafından değiştirildi.
+It's built on Craft Anything by storytold, with changes of its own: any AI model, image, video, sound and voice AI, more languages to build with, tools installed for you and its own updates. It isn't affiliated with or endorsed by the makers of Craft Anything, ArtCraft or any service it mentions.	storytold'un Craft Anything'i üzerine kuruludur ve kendi değişikliklerini içerir: her yapay zekâ modeli, görsel, video, ses ve konuşma için yapay zekâ, geliştirmek için daha fazla dil, sizin için kurulan araçlar ve kendi güncellemeleri. Craft Anything'in, ArtCraft'ın veya andığı hiçbir hizmetin yapımcılarıyla bağlantılı değildir ve onlar tarafından desteklenmez.
+Licences and downloads (MIT or Apache-2.0, fonts included)	Lisanslar ve indirmeler (MIT veya Apache-2.0, yazı tipleri dahil)
+The original Craft Anything	Orijinal Craft Anything
