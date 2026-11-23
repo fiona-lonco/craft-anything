@@ -84,6 +84,8 @@ const BELOW: &[(&str, &str, &str, &str, usize)] = &[
     ("magick", "ProgramFiles", "", "imagemagick", 1),
     ("gimp", "ProgramFiles", "", "gimp", 2),
     ("krita", "ProgramFiles", "", "krita", 2),
+    // `pip install --user frida-tools` puts it in `%APPDATA%\Python\Python3xx\Scripts`.
+    ("frida", "APPDATA", "Python", "python", 1),
 ];
 
 /// The start of the folder name each program's installer uses (`C:\Program Files\Krita (x64)`,
@@ -112,6 +114,8 @@ const FOLDERS: &[(&str, &str)] = &[
     ("blender", "blender"),
     ("go", "go"),
     ("lldb", "llvm"),
+    // Its own Python environment (`%LOCALAPPDATA%\Programs\frida\Scripts`), apart from other tools.
+    ("frida", "frida"),
 ];
 
 /// Where installers put programs: for everyone, and for this account only.
