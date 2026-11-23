@@ -20,16 +20,24 @@ pub struct Getting {
     pub page: &'static str,
     /// Shown in Settings → Engines itself; the rest are in its advanced options.
     pub essential: bool,
+    /// Its Python package, installed with pip into a folder of its own when winget can't
+    /// (`%LOCALAPPDATA%\Programs\<id>`), so its libraries never clash with other Python programs.
+    pub pip: Option<&'static str>,
 }
 
 const fn g(id: &'static str, winget: &'static str, page: &'static str, essential: bool) -> Getting {
-    Getting { id, winget: Some(winget), with: &[], page, essential }
+    Getting { id, winget: Some(winget), with: &[], page, essential, pip: None }
+}
+
+/// A program got only from Python's pip.
+const fn py(id: &'static str, pip: &'static str, page: &'static str) -> Getting {
+    Getting { id, winget: None, with: &[], page, essential: false, pip: Some(pip) }
 }
 
 /// Every engine with a way to get it here (engines with their own setup, like Ghidra and its
 /// Java, or that install from Craft Anything's own pins, aren't listed).
 pub const GETTING: &[Getting] = &[
-    Getting { id: "gcc", winget: Some("BrechtSanders.WinLibs.POSIX.UCRT"), with: &["Kitware.CMake"], page: "https://winlibs.com/", essential: true },
+    Getting { id: "gcc", winget: Some("BrechtSanders.WinLibs.POSIX.UCRT"), with: &["Kitware.CMake"], page: "https://winlibs.com/", essential: true, pip: None },
     g("cmake", "Kitware.CMake", "https://cmake.org/download/", true),
     g("dotnet", "Microsoft.DotNet.SDK.10", "https://dotnet.microsoft.com/download", true),
     g("javac", "EclipseAdoptium.Temurin.21.JDK", "https://adoptium.net/", true),
@@ -55,7 +63,7 @@ pub const GETTING: &[Getting] = &[
     g("pixelorama", "OramaInteractive.Pixelorama", "https://orama-interactive.itch.io/pixelorama", false),
     g("sevenzip", "7zip.7zip", "https://www.7-zip.org/download.html", false),
     g("chromium", "Hibbiki.Chromium", "https://www.chromium.org/getting-involved/download-chromium/", false),
-    g("mitmdump", "mitmproxy.mitmproxy", "https://mitmproxy.org/", false),
+    Getting { id: "mitmdump", winget: Some("mitmproxy.mitmproxy"), with: &[], page: "https://mitmproxy.org/", essential: false, pip: Some("mitmproxy") },
     g("ilspy", "icsharpcode.ILSpy", "https://github.com/icsharpcode/ILSpy/releases", false),
     g("tshark", "WiresharkFoundation.Wireshark", "https://www.wireshark.org/download.html", false),
     // The debugger and objdump come with the same GCC tools as the C and C++ compiler.
@@ -63,10 +71,10 @@ pub const GETTING: &[Getting] = &[
     g("objdump", "BrechtSanders.WinLibs.POSIX.UCRT", "https://winlibs.com/", false),
     g("lldb", "LLVM.LLVM", "https://github.com/llvm/llvm-project/releases", false),
     g("rtl433", "BenjaminLarsson.Rtl_433", "https://github.com/merbanan/rtl_433/releases", false),
-    // Not in winget: their page says how to get them (Python's pip, or Linux).
-    Getting { id: "frida", winget: None, with: &[], page: "https://frida.re/docs/installation/", essential: false },
-    Getting { id: "binwalk", winget: None, with: &[], page: "https://github.com/ReFirmLabs/binwalk", essential: false },
-    Getting { id: "unblob", winget: None, with: &[], page: "https://unblob.org/", essential: false },
+    // Not in winget: Python's pip, each in a folder of its own.
+    py("frida", "frida-tools", "https://frida.re/docs/installation/"),
+    py("binwalk", "binwalk", "https://github.com/ReFirmLabs/binwalk"),
+    py("unblob", "unblob", "https://unblob.org/"),
 ];
 
 /// How to get the engine `id`, if it's listed.
@@ -114,8 +122,11 @@ const FOLDERS: &[(&str, &str)] = &[
     ("blender", "blender"),
     ("go", "go"),
     ("lldb", "llvm"),
-    // Its own Python environment (`%LOCALAPPDATA%\Programs\frida\Scripts`), apart from other tools.
+    // Their own Python environments (`%LOCALAPPDATA%\Programs\<id>\Scripts`), from `pip_install`.
     ("frida", "frida"),
+    ("binwalk", "binwalk"),
+    ("unblob", "unblob"),
+    ("mitmdump", "mitmdump"),
 ];
 
 /// Where installers put programs: for everyone, and for this account only.
@@ -187,37 +198,261 @@ fn inside(dir: &Path, exes: &[&str], depth: usize) -> Option<PathBuf> {
     subs.iter().find_map(|d| inside(d, exes, depth - 1))
 }
 
-/// Install `id` with winget, quietly: its package, then the ones that come with it (which may
-/// already be there). Fails only when the main package fails and `is_there` says it still isn't.
-pub fn winget_install(id: &str, is_there: impl Fn() -> bool, report: &dyn Fn(&str)) -> Result<(), craft_anything_evidence::ToolError> {
+/// Whether `id` can be installed here: with winget, or with pip when Python (`python`) is here.
+pub fn can_get(id: &str, python: bool) -> bool {
+    getting(id).is_some_and(|g| cfg!(windows) && ((g.winget.is_some() && craft_anything_platform::which("winget").is_some()) || (g.pip.is_some() && python)))
+}
+
+/// Install `id` the best way this computer has: winget, or else pip with `python` (into a folder of
+/// its own). Many can be asked for at once: they wait their turn, since two installers at once
+/// trip over each other. `cancel` stops it, waiting or running.
+pub fn get(
+    id: &str,
+    python: Option<&Path>,
+    is_there: impl Fn() -> bool,
+    report: &dyn Fn(&str),
+    cancel: Option<craft_anything_platform::process::Cancel>,
+) -> Result<(), craft_anything_evidence::ToolError> {
     use craft_anything_evidence::{ErrorCode, ToolError};
     let g = getting(id).ok_or_else(|| ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you.")))?;
+    let cancelled = || cancel.as_ref().is_some_and(|c| c());
+    let _turn = Turn::wait(report, &cancelled)?;
+    let winget = craft_anything_platform::which("winget").filter(|_| cfg!(windows) && g.winget.is_some());
+    match (winget, g.pip, python) {
+        (Some(winget), _, _) => winget_install(g, &winget, is_there, report, cancel),
+        (None, Some(package), Some(python)) if cfg!(windows) => pip_install(g, package, python, report, cancel),
+        (None, Some(_), None) => Err(ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with Python, which isn't on this computer."))
+            .with_remediation(format!("Install Python first (Settings → Engines), or get it from {}.", g.page))),
+        _ => Err(ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you on this system."))
+            .with_remediation(format!("Get it from {}.", g.page))),
+    }
+}
+
+/// One install at a time: the turn is kept until it's dropped.
+struct Turn;
+
+static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+impl Turn {
+    fn wait(report: &dyn Fn(&str), cancelled: &dyn Fn() -> bool) -> Result<Turn, craft_anything_evidence::ToolError> {
+        use std::sync::atomic::Ordering;
+        let mut said = false;
+        while BUSY.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire).is_err() {
+            if cancelled() {
+                return Err(craft_anything_evidence::ToolError::new(craft_anything_evidence::ErrorCode::Cancelled, "The install was cancelled."));
+            }
+            if !said {
+                report("Waiting for the install before it to finish.");
+                said = true;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(300));
+        }
+        Ok(Turn)
+    }
+}
+
+impl Drop for Turn {
+    fn drop(&mut self) {
+        BUSY.store(false, std::sync::atomic::Ordering::Release);
+    }
+}
+
+/// How long a download may stand still before it's started again.
+const STALL: std::time::Duration = std::time::Duration::from_secs(3 * 60);
+
+/// Install `g` with winget, quietly: its package, then the ones that come with it (which may
+/// already be there). Fails only when the main package fails and `is_there` says it still isn't.
+/// A download that stands still (Windows' downloader sometimes hangs) is started again once.
+fn winget_install(
+    g: &Getting,
+    winget: &Path,
+    is_there: impl Fn() -> bool,
+    report: &dyn Fn(&str),
+    cancel: Option<craft_anything_platform::process::Cancel>,
+) -> Result<(), craft_anything_evidence::ToolError> {
+    use craft_anything_evidence::{ErrorCode, ToolError};
     let page = g.page;
-    let main = g.winget.filter(|_| cfg!(windows)).ok_or_else(|| {
-        ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you on this system.")).with_remediation(format!("Get it from {page}."))
-    })?;
-    let winget = craft_anything_platform::which("winget").ok_or_else(|| {
-        ToolError::new(ErrorCode::EngineMissing, "winget isn't on this computer.")
-            .with_remediation(format!("Get it from {page}, or install App Installer from the Microsoft Store."))
-    })?;
+    let Some(main) = g.winget else { return Err(ToolError::new(ErrorCode::NotSupported, format!("{} isn't in winget.", g.id))) };
     for (i, package) in std::iter::once(main).chain(g.with.iter().copied()).enumerate() {
-        report(&format!("Installing {package} with winget. Windows may ask for permission."));
-        let r = craft_anything_platform::Process::new(&winget)
-            .args(winget_args(package))
-            .timeout(std::time::Duration::from_secs(30 * 60))
-            .label("winget")
-            .remediation(format!("Install it from {page} instead."))
-            .run_checked();
+        let mut tries = 0;
+        let r = loop {
+            tries += 1;
+            // After a download stood still, the next try downloads without Windows' downloader.
+            let _plain = (tries > 1).then(PlainDownloads::start);
+            report(&format!("Installing {package} with winget. Windows may ask for permission."));
+            let stalled = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+            let watch = Stall::new(package);
+            let (flag, user) = (stalled.clone(), cancel.clone());
+            let stop: craft_anything_platform::process::Cancel = std::sync::Arc::new(move || {
+                if user.as_ref().is_some_and(|c| c()) {
+                    return true;
+                }
+                if watch.stalled() {
+                    flag.store(true, std::sync::atomic::Ordering::Relaxed);
+                    return true;
+                }
+                false
+            });
+            let r = craft_anything_platform::Process::new(winget)
+                .args(winget_args(package))
+                .timeout(std::time::Duration::from_secs(30 * 60))
+                .cancel(stop)
+                .label("winget")
+                .remediation(format!("Install it from {page} instead."))
+                .run_checked();
+            if !stalled.load(std::sync::atomic::Ordering::Relaxed) {
+                break r;
+            }
+            clear_download(package);
+            if tries >= 2 {
+                break Err(ToolError::new(ErrorCode::TimedOut, format!("The download of {package} stood still twice."))
+                    .with_remediation(format!("Try again later, or install it from {page}.")));
+            }
+            report(&format!("The download of {package} stood still: starting it again another way."));
+        };
         // winget says no when the package is already installed (nothing to upgrade): that's done.
         if let Err(e) = r
             && i == 0
             && !is_there()
-            && !winget_has(&winget, package)
+            && !winget_has(winget, package)
         {
             return Err(e);
         }
     }
     Ok(())
+}
+
+/// Install `g`'s pip `package` into `%LOCALAPPDATA%\Programs\<id>`, a Python environment of its own
+/// made with `python`, where the engine lookup finds its programs.
+fn pip_install(
+    g: &Getting,
+    package: &str,
+    python: &Path,
+    report: &dyn Fn(&str),
+    cancel: Option<craft_anything_platform::process::Cancel>,
+) -> Result<(), craft_anything_evidence::ToolError> {
+    use craft_anything_evidence::{ErrorCode, ToolError};
+    let dir = std::env::var_os("LOCALAPPDATA")
+        .map(|l| PathBuf::from(l).join("Programs").join(g.id))
+        .ok_or_else(|| ToolError::new(ErrorCode::NotSupported, "There's no folder for programs on this computer."))?;
+    let run = |program: &Path, args: Vec<std::ffi::OsString>, what: &str| {
+        let mut p = craft_anything_platform::Process::new(program)
+            .args(args)
+            .timeout(std::time::Duration::from_secs(30 * 60))
+            .label(what)
+            .remediation(format!("Install it from {} instead.", g.page));
+        if let Some(c) = &cancel {
+            p = p.cancel(c.clone());
+        }
+        p.run_checked().map(|_| ())
+    };
+    report(&format!("Making a Python folder of its own for {package}."));
+    run(python, vec!["-m".into(), "venv".into(), dir.clone().into_os_string()], "python")?;
+    report(&format!("Installing {package} with pip."));
+    let venv_python = dir.join("Scripts").join("python.exe");
+    run(&venv_python, ["-m", "pip", "install", "--disable-pip-version-check", "--upgrade", package].map(Into::into).to_vec(), "pip")
+}
+
+/// Watches winget's download of `package` (`%TEMP%\WinGet\<package>.<version>`): it stood still
+/// when its unfinished file (`*.tmp`) hasn't been written for [`STALL`]. Its size alone can't
+/// tell, since Windows' downloader makes the file full size before filling it. Looks at most
+/// every few seconds.
+struct Stall {
+    package: String,
+    seen: craft_anything_platform::sync::Mutex<(Option<Mark>, std::time::Instant, std::time::Instant)>,
+}
+
+impl Stall {
+    fn new(package: &str) -> Self {
+        let now = std::time::Instant::now();
+        Stall { package: package.to_ascii_lowercase(), seen: craft_anything_platform::sync::Mutex::new((None, now, now)) }
+    }
+
+    fn stalled(&self) -> bool {
+        let Ok(mut s) = self.seen.lock() else { return false };
+        let now = std::time::Instant::now();
+        if now.duration_since(s.2) < std::time::Duration::from_secs(5) {
+            return false;
+        }
+        s.2 = now;
+        let mark = downloads(&self.package).and_then(|d| unfinished(&d));
+        if mark != s.0 {
+            *s = (mark, now, now);
+            return false;
+        }
+        mark.is_some() && now.duration_since(s.1) >= STALL
+    }
+}
+
+/// How far the unfinished downloads are: their bytes and when one was last written.
+type Mark = (u64, Option<std::time::SystemTime>);
+
+/// While winget installs, its downloads use winget's own downloader instead of Windows' Delivery
+/// Optimization, which sometimes hangs on a server. Only when the person has no winget settings of
+/// their own; the file made for it is removed afterwards.
+struct PlainDownloads(Option<PathBuf>);
+
+impl PlainDownloads {
+    fn start() -> Self {
+        let Some(file) = std::env::var_os("LOCALAPPDATA")
+            .map(|l| PathBuf::from(l).join("Packages").join("Microsoft.DesktopAppInstaller_8wekyb3d8bbwe").join("LocalState").join("settings.json"))
+        else {
+            return PlainDownloads(None);
+        };
+        if file.exists() || !file.parent().is_some_and(Path::is_dir) {
+            return PlainDownloads(None);
+        }
+        let made = std::fs::write(&file, "{\n  \"network\": { \"downloader\": \"wininet\" }\n}\n").is_ok();
+        PlainDownloads(made.then_some(file))
+    }
+}
+
+impl Drop for PlainDownloads {
+    fn drop(&mut self) {
+        if let Some(f) = &self.0 {
+            let _ = std::fs::remove_file(f);
+        }
+    }
+}
+
+/// winget's download folders for `package` (`%TEMP%\WinGet\<package>.<version>`).
+fn downloads(package: &str) -> Option<Vec<PathBuf>> {
+    let root = std::env::temp_dir().join("WinGet");
+    let start = format!("{}.", package.to_ascii_lowercase());
+    Some(
+        std::fs::read_dir(root)
+            .ok()?
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.is_dir() && p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.to_ascii_lowercase().starts_with(&start)))
+            .collect(),
+    )
+}
+
+/// The unfinished downloads (`*.tmp`) in `dirs`, or `None` when nothing is downloading (an
+/// installer that's running is no longer a `.tmp`).
+fn unfinished(dirs: &[PathBuf]) -> Option<Mark> {
+    let mut mark: Option<Mark> = None;
+    for d in dirs {
+        for f in std::fs::read_dir(d).into_iter().flatten().flatten() {
+            let p = f.path();
+            if p.extension().is_some_and(|x| x.eq_ignore_ascii_case("tmp")) {
+                // The file's own metadata: a folder listing's copy of the time can lag behind.
+                let meta = std::fs::metadata(&p).ok();
+                let m = mark.get_or_insert((0, None));
+                m.0 += meta.as_ref().map_or(0, std::fs::Metadata::len);
+                m.1 = m.1.max(meta.and_then(|m| m.modified().ok()));
+            }
+        }
+    }
+    mark
+}
+
+/// Throw away a download that stood still, so the next try starts clean.
+fn clear_download(package: &str) {
+    for d in downloads(package).unwrap_or_default() {
+        let _ = std::fs::remove_dir_all(d);
+    }
 }
 
 /// Whether winget lists `package` as installed.
@@ -256,6 +491,36 @@ mod tests {
             assert!(e.path_setting, "{}", g.id);
             assert!(g.page.starts_with("https://"), "{}", g.id);
         }
+    }
+
+    #[test]
+    fn only_an_unfinished_download_counts_as_downloading() {
+        let d = std::env::temp_dir().join(format!("ca-get-tools-dl-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("setup.exe"), b"installer").unwrap();
+        let dirs = std::slice::from_ref(&d);
+        assert_eq!(unfinished(dirs), None, "a finished installer isn't a download");
+        // Windows' downloader makes the file full size first: a write shows though the size stays.
+        let tmp = d.join("DO1234.tmp");
+        std::fs::write(&tmp, [0u8; 64]).unwrap();
+        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(600);
+        std::fs::File::options().write(true).open(&tmp).unwrap().set_modified(old).unwrap();
+        let before = unfinished(dirs);
+        std::fs::write(&tmp, [1u8; 64]).unwrap();
+        let after = unfinished(dirs);
+        assert!(before.is_some() && after.is_some() && before != after, "a download being written is seen moving: {before:?} {after:?}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn installs_asked_for_together_take_turns_and_a_cancelled_one_leaves_the_queue() {
+        let first = Turn::wait(&|_| {}, &|| false).unwrap();
+        let said = std::sync::Arc::new(craft_anything_platform::sync::Mutex::new(Vec::<String>::new()));
+        let log = said.clone();
+        let cancelled = Turn::wait(&move |m| log.lock().unwrap().push(m.to_string()), &|| true);
+        assert!(cancelled.is_err(), "cancelling while waiting gives up");
+        drop(first);
+        assert!(Turn::wait(&|_| {}, &|| false).is_ok(), "the next one gets its turn once the first is done");
     }
 
     #[test]

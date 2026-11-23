@@ -27,7 +27,7 @@ pub fn specs() -> Vec<ToolSpec> {
         ToolSpec {
             id: "engines_install",
             title: "Install an engine",
-            summary: "Download and install an engine into Craft Anything's own folder: `ghidra` (Deep mode, with its Java), `godot`, or any engine with a pinned download (`adb`, `jadx`…). On Windows, the other programs Settings → Engines lists (compilers such as `gcc`, `dotnet`, `javac`, `node`, `love`, and `blender`, `krita`, `ffmpeg`…) are installed with winget, Windows' own installer. Every download is checked against its published SHA-256. Unity and Unreal need their vendors' installers and accounts: on Windows the installer (Unity Hub, the Epic Games Launcher) is downloaded, its publisher checked, and opened for the person; elsewhere they get the download page.",
+            summary: "Download and install an engine into Craft Anything's own folder: `ghidra` (Deep mode, with its Java), `godot`, or any engine with a pinned download (`adb`, `jadx`…). On Windows, the other programs Settings → Engines lists (compilers such as `gcc`, `dotnet`, `javac`, `node`, `love`, and `blender`, `krita`, `ffmpeg`…) are installed with winget, Windows' own installer; `frida`, `binwalk` and `unblob` with Python's pip, each into a folder of its own. Several installs asked for at once run one after another, and a winget download that stands still is started again once. Every download is checked against its published SHA-256. Unity and Unreal need their vendors' installers and accounts: on Windows the installer (Unity Hub, the Epic Games Launcher) is downloaded, its publisher checked, and opened for the person; elsewhere they get the download page.",
             beginner: "Installs a helper program for you.",
             toolset: Toolset::Setup,
             effects: Effects::ACCESSES_NETWORK.union(Effects::WRITES_FILESYSTEM).union(Effects::LAUNCHES_PROCESS),
@@ -513,13 +513,15 @@ fn engines_install(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolE
             .with_remediation(format!("Get it from {} ({}), then run engines_list.", game::download_page(b), b.needs())));
         }
         // This unofficial version: a program with no checked download of ours (a compiler, Blender,
-        // Krita…) is installed with winget, Windows' own installer.
+        // Krita…) is installed with winget, Windows' own installer, or with Python's pip into a
+        // folder of its own. Several asked for at once wait their turn.
         other
             if craft_anything_engines::engine(other).is_some_and(|e| e.host_pin().is_none()) && craft_anything_engines::get_tools::getting(other).is_some() =>
         {
             let settings = ctx.session.settings.clone();
+            let python = settings.engine_path("python");
             let report = |m: &str| ctx.report(None, m.to_string());
-            craft_anything_engines::get_tools::winget_install(other, || settings.engine_path(other).is_some(), &report)?;
+            craft_anything_engines::get_tools::get(other, python.as_deref(), || settings.engine_path(other).is_some(), &report, Some(cancel))?;
             // A program installed now may only be on PATH after Craft Anything restarts.
             let found = settings.engine_path(other);
             return Ok(ToolOutput::Value(json!({

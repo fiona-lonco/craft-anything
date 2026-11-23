@@ -71,16 +71,26 @@ pub fn winget_packages(id: &str) -> Option<Vec<&'static str>> {
     Some(std::iter::once(main).chain(g.with.iter().copied()).collect())
 }
 
+/// Whether the tool `id` installs from here: winget, pip (with Python found at the last look), or
+/// Craft Anything's own checked download.
+fn can_install(app: &CraftApp, id: &str) -> bool {
+    let python = app.tools.found.get("python").is_some_and(Option::is_some);
+    winget_packages(id).is_some()
+        || craft_anything_engines::engine(id).is_some_and(|e| e.host_pin().is_some())
+        || cfg!(windows) && python && get_tools::getting(id).is_some_and(|g| g.pip.is_some())
+}
+
 /// Start installing the tool `id` the best way this computer allows; with no way, its page opens.
+/// Many can be started at once: they install one after another.
 pub fn install(app: &mut CraftApp, ui: &Ui, id: &'static str) {
     let Some(e) = craft_anything_engines::engine(id) else { return };
     if app.tools.installing.iter().any(|(i, _)| *i == id) {
         return;
     }
     let name = e.name;
-    // Through the engines_install tool, as from the CLI or an agent: winget for most programs,
-    // Craft Anything's own checked download for the rest.
-    let job = if winget_packages(id).is_some() || e.host_pin().is_some() {
+    // Through the engines_install tool, as from the CLI or an agent: winget or pip for most
+    // programs, Craft Anything's own checked download for the rest.
+    let job = if can_install(app, id) {
         app.act("engines_install", serde_json::json!({"engine": id}), trf("Installing {name}", &[("name", name)]))
     } else {
         if let Some(page) = get_tools::getting(id).map(|g| g.page) {
@@ -115,9 +125,15 @@ pub fn status(app: &mut CraftApp, ui: &mut Ui, id: &'static str) {
         let running: Vec<u64> = app.jobs.running().map(|j| j.id).collect();
         app.tools.installing.retain(|(_, job)| running.contains(job));
     }
-    if app.tools.installing.iter().any(|(i, _)| *i == id) {
+    if let Some((_, job)) = app.tools.installing.iter().find(|(i, _)| *i == id) {
+        // What the install says now: waiting for the one before it, or its own step.
+        let said = app.jobs.running().find(|j| j.id == *job).and_then(|j| j.progress.lock().ok().and_then(|p| p.as_ref().map(|p| p.message.clone())));
+        let waiting = said.as_deref().is_some_and(|m| m.starts_with("Waiting"));
         ui.add(crate::widgets::Spinner::new().size(theme::icon::SM).color(t.accent));
-        ui.label(RichText::new(tr("Installing…")).color(t.text_dim).size(theme::CAPTION));
+        let label = ui.label(RichText::new(tr(if waiting { "Waiting…" } else { "Installing…" })).color(t.text_dim).size(theme::CAPTION));
+        if let Some(m) = said {
+            label.on_hover_text(tr(&m));
+        }
         return;
     }
     match found(app, id) {
@@ -130,8 +146,7 @@ pub fn status(app: &mut CraftApp, ui: &mut Ui, id: &'static str) {
             ui.label(RichText::new(tr("Installed")).color(t.success).size(theme::CAPTION)).on_hover_text(path.display().to_string());
         }
         Some(None) => {
-            let can = winget_packages(id).is_some() || craft_anything_engines::engine(id).is_some_and(|e| e.host_pin().is_some());
-            if can {
+            if can_install(app, id) {
                 if widgets::secondary(ui, Some("download"), "Install").clicked() {
                     install(app, ui, id);
                 }
