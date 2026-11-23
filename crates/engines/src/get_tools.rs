@@ -137,6 +137,8 @@ const BELOW: &[(&str, &str, &str, &str, usize)] = &[
     ("krita", "ProgramFiles", "", "krita", 2),
     // `pip install --user frida-tools` puts it in `%APPDATA%\Python\Python3xx\Scripts`.
     ("frida", "APPDATA", "Python", "python", 1),
+    // Pixelorama's installer puts it in `%APPDATA%\Orama Interactive\Pixelorama`.
+    ("pixelorama", "APPDATA", "", "orama interactive", 1),
     // Pandoc's installer for one account puts it in `%LOCALAPPDATA%\Pandoc`.
     ("pandoc", "LOCALAPPDATA", "", "pandoc", 1),
     // `dotnet tool` keeps the program deep in its store:
@@ -391,10 +393,24 @@ fn winget_install(
             && !is_there()
             && !winget_has(winget, package)
         {
-            return Err(e);
+            return Err(permission_refused(e, package));
         }
     }
     Ok(())
+}
+
+/// winget's "the user cancelled" (0x800704C7): Windows asked for permission to install and nobody
+/// said yes, so the person is told that plainly instead of winget's own words.
+fn permission_refused(e: craft_anything_evidence::ToolError, package: &str) -> craft_anything_evidence::ToolError {
+    let said = format!("{} {}", e.message, e.details.as_ref().map(ToString::to_string).unwrap_or_default()).to_ascii_lowercase();
+    if !said.contains("0x800704c7") && !said.contains("-2147023673") {
+        return e;
+    }
+    craft_anything_evidence::ToolError::new(
+        craft_anything_evidence::ErrorCode::Cancelled,
+        format!("Windows asked for permission to install {package} and it wasn't given."),
+    )
+    .with_remediation("Press Install again and choose Yes when Windows asks.")
 }
 
 /// Install `g`'s pip `package` into `%LOCALAPPDATA%\Programs\<id>`, a Python environment of its own
@@ -624,6 +640,17 @@ mod tests {
         assert!(cancelled.is_err(), "cancelling while waiting gives up");
         drop(first);
         assert!(Turn::wait(&|_| {}, &|| false).is_ok(), "the next one gets its turn once the first is done");
+    }
+
+    #[test]
+    fn a_refused_permission_prompt_is_said_plainly_and_other_errors_are_kept() {
+        use craft_anything_evidence::{ErrorCode, ToolError};
+        let refused = ToolError::new(ErrorCode::Internal, "winget stopped with exit code -2147023673: 0x800704c7 : cancelled");
+        let said = permission_refused(refused, "Graphviz.Graphviz");
+        assert_eq!(said.code, ErrorCode::Cancelled);
+        assert!(said.message.contains("permission") && said.message.contains("Graphviz.Graphviz"), "{}", said.message);
+        let other = ToolError::new(ErrorCode::Internal, "winget stopped with exit code 1");
+        assert_eq!(permission_refused(other.clone(), "x").message, other.message, "other failures keep winget's words");
     }
 
     #[test]
