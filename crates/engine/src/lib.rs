@@ -114,6 +114,10 @@ impl Availability {
     }
 }
 
+/// Tools that run on a copy of the settings instead of holding the live session: long installs
+/// that read nothing else and record no evidence, so the app goes on while they work.
+const UNLOCKED: &[&str] = &["engines_install"];
+
 /// The engine. Cheap to share behind an `Arc`.
 pub struct Engine {
     registry: Registry,
@@ -340,6 +344,14 @@ impl Engine {
             let output = Self::finished(spec.id, spec.title, invoke(&mut isolated))?;
             self.record_sign_in(spec.id, &output, started_in.as_ref(), &cancel)?;
             return Ok(output);
+        }
+        if UNLOCKED.contains(&spec.id) {
+            // Installs only read settings and can take many minutes: the rest of the app (and the
+            // next install, which then says it's waiting its turn) mustn't wait behind them.
+            let mut isolated = Session::isolated(&session.config_dir());
+            isolated.settings = session.settings.clone();
+            drop(session);
+            return Self::finished(spec.id, spec.title, invoke(&mut isolated));
         }
         let output = Self::finished(spec.id, spec.title, invoke(&mut session))?;
         if let ToolOutput::Evidence(ev) = &output {

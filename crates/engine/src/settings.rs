@@ -69,7 +69,7 @@ macro_rules! tool_paths {
 tool_paths!(
     adb, jadx, apktool, chromium, frida, gdb, lldb, mitmdump, binwalk, unblob, ilspy, java, tshark, objdump, rizin, rtl433, vineflower, go, blender, python,
     gcc, cmake, dotnet, javac, node, love, lua, git, gitlfs, ninja, ffmpeg, magick, krita, gimp, inkscape, audacity, lmms, tiled, meshlab, blockbench,
-    pixelorama, sevenzip
+    pixelorama, sevenzip, openscad, sox, musescore, synfig, ldtk, graphviz, pandoc, handbrake
 );
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]

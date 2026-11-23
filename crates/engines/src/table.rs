@@ -580,6 +580,21 @@ pub const ENGINES: &[ExternalEngine] = &[
     tool("blockbench", "Blockbench", "Making low-poly and voxel-style 3D models", &["blockbench"], &["blockbench.exe"], BLOCKBENCH_PATHS),
     tool("pixelorama", "Pixelorama", "Drawing pixel art and sprite animations", &["pixelorama"], &["pixelorama.exe"], NO_PATHS),
     tool("sevenzip", "7-Zip", "Packing and unpacking archives", &["7z", "7zz"], &["7z.exe"], SEVENZIP_PATHS),
+    tool("openscad", "OpenSCAD", "Making 3D models from code (STL) for free", &["openscad"], &["openscad.exe"], NO_PATHS),
+    tool("sox", "SoX", "Making and changing sound effects from the command line", &["sox"], &["sox.exe"], NO_PATHS),
+    tool(
+        "musescore",
+        "MuseScore",
+        "Writing music as sheet music and turning it into sound files",
+        &["mscore", "musescore4", "musescore"],
+        &["MuseScore4.exe", "MuseScore3.exe"],
+        NO_PATHS,
+    ),
+    tool("synfig", "Synfig Studio", "Making and rendering 2D vector animations", &["synfig"], &["synfig.exe"], NO_PATHS),
+    tool("ldtk", "LDtk", "Drawing 2D game levels, saved as JSON", &["ldtk"], &["LDtk.exe"], NO_PATHS),
+    tool("graphviz", "Graphviz", "Drawing diagrams (screens, menus, trees) from text", &["dot"], &["dot.exe"], NO_PATHS),
+    tool("pandoc", "Pandoc", "Turning text into manuals and help pages (PDF, Word, HTML)", &["pandoc"], &["pandoc.exe"], NO_PATHS),
+    tool("handbrake", "HandBrake (command line)", "Shrinking and converting videos (trailers, cutscenes)", &["HandBrakeCLI"], &["HandBrakeCLI.exe"], NO_PATHS),
 ];
 
 /// An engine found in its usual folders (this unofficial version's extra tools).

@@ -71,13 +71,13 @@ pub fn winget_packages(id: &str) -> Option<Vec<&'static str>> {
     Some(std::iter::once(main).chain(g.with.iter().copied()).collect())
 }
 
-/// Whether the tool `id` installs from here: winget, pip (with Python found at the last look), or
-/// Craft Anything's own checked download.
+/// Whether the tool `id` installs from here: winget, pip or `dotnet tool` (with Python or .NET
+/// found at the last look), or Craft Anything's own checked download.
 fn can_install(app: &CraftApp, id: &str) -> bool {
-    let python = app.tools.found.get("python").is_some_and(Option::is_some);
+    let has = |e: &str| app.tools.found.get(e).is_some_and(Option::is_some);
     winget_packages(id).is_some()
         || craft_anything_engines::engine(id).is_some_and(|e| e.host_pin().is_some())
-        || cfg!(windows) && python && get_tools::getting(id).is_some_and(|g| g.pip.is_some())
+        || cfg!(windows) && get_tools::getting(id).is_some_and(|g| (g.pip.is_some() && has("python")) || (g.dotnet_tool.is_some() && has("dotnet")))
 }
 
 /// Start installing the tool `id` the best way this computer allows; with no way, its page opens.

@@ -23,21 +23,37 @@ pub struct Getting {
     /// Its Python package, installed with pip into a folder of its own when winget can't
     /// (`%LOCALAPPDATA%\Programs\<id>`), so its libraries never clash with other Python programs.
     pub pip: Option<&'static str>,
+    /// Its .NET tool package, installed with `dotnet tool` into a folder of its own
+    /// (`%LOCALAPPDATA%\Programs\<package>`) when the .NET SDK is here.
+    pub dotnet_tool: Option<&'static str>,
 }
 
 const fn g(id: &'static str, winget: &'static str, page: &'static str, essential: bool) -> Getting {
-    Getting { id, winget: Some(winget), with: &[], page, essential, pip: None }
+    Getting { id, winget: Some(winget), with: &[], page, essential, pip: None, dotnet_tool: None }
 }
 
 /// A program got only from Python's pip.
 const fn py(id: &'static str, pip: &'static str, page: &'static str) -> Getting {
-    Getting { id, winget: None, with: &[], page, essential: false, pip: Some(pip) }
+    Getting { id, winget: None, with: &[], page, essential: false, pip: Some(pip), dotnet_tool: None }
+}
+
+/// A program with no install that works here: its page opens instead.
+const fn page(id: &'static str, page: &'static str) -> Getting {
+    Getting { id, winget: None, with: &[], page, essential: false, pip: None, dotnet_tool: None }
 }
 
 /// Every engine with a way to get it here (engines with their own setup, like Ghidra and its
 /// Java, or that install from Craft Anything's own pins, aren't listed).
 pub const GETTING: &[Getting] = &[
-    Getting { id: "gcc", winget: Some("BrechtSanders.WinLibs.POSIX.UCRT"), with: &["Kitware.CMake"], page: "https://winlibs.com/", essential: true, pip: None },
+    Getting {
+        id: "gcc",
+        winget: Some("BrechtSanders.WinLibs.POSIX.UCRT"),
+        with: &["Kitware.CMake"],
+        page: "https://winlibs.com/",
+        essential: true,
+        pip: None,
+        dotnet_tool: None,
+    },
     g("cmake", "Kitware.CMake", "https://cmake.org/download/", true),
     g("dotnet", "Microsoft.DotNet.SDK.10", "https://dotnet.microsoft.com/download", true),
     g("javac", "EclipseAdoptium.Temurin.21.JDK", "https://adoptium.net/", true),
@@ -63,8 +79,33 @@ pub const GETTING: &[Getting] = &[
     g("pixelorama", "OramaInteractive.Pixelorama", "https://orama-interactive.itch.io/pixelorama", false),
     g("sevenzip", "7zip.7zip", "https://www.7-zip.org/download.html", false),
     g("chromium", "Hibbiki.Chromium", "https://www.chromium.org/getting-involved/download-chromium/", false),
-    Getting { id: "mitmdump", winget: Some("mitmproxy.mitmproxy"), with: &[], page: "https://mitmproxy.org/", essential: false, pip: Some("mitmproxy") },
-    g("ilspy", "icsharpcode.ILSpy", "https://github.com/icsharpcode/ILSpy/releases", false),
+    g("openscad", "OpenSCAD.OpenSCAD", "https://openscad.org/downloads.html", false),
+    g("sox", "ChrisBagwell.SoX", "https://sourceforge.net/projects/sox/files/sox/", false),
+    g("musescore", "Musescore.Musescore", "https://musescore.org/download", false),
+    g("synfig", "Synfig.SynfigStudio", "https://www.synfig.org/download-stable/", false),
+    g("ldtk", "deepnight.LDtk", "https://ldtk.io/download/", false),
+    g("graphviz", "Graphviz.Graphviz", "https://graphviz.org/download/", false),
+    g("pandoc", "JohnMacFarlane.Pandoc", "https://pandoc.org/installing.html", false),
+    g("handbrake", "HandBrake.HandBrake.CLI", "https://handbrake.fr/downloads2.php", false),
+    Getting {
+        id: "mitmdump",
+        winget: Some("mitmproxy.mitmproxy"),
+        with: &[],
+        page: "https://mitmproxy.org/",
+        essential: false,
+        pip: Some("mitmproxy"),
+        dotnet_tool: None,
+    },
+    // The command line, a .NET tool: winget's ILSpy is the windowed app only.
+    Getting {
+        id: "ilspy",
+        winget: None,
+        with: &[],
+        page: "https://github.com/icsharpcode/ILSpy/releases",
+        essential: false,
+        pip: None,
+        dotnet_tool: Some("ilspycmd"),
+    },
     g("tshark", "WiresharkFoundation.Wireshark", "https://www.wireshark.org/download.html", false),
     // The debugger and objdump come with the same GCC tools as the C and C++ compiler.
     g("gdb", "BrechtSanders.WinLibs.POSIX.UCRT", "https://winlibs.com/", false),
@@ -73,8 +114,10 @@ pub const GETTING: &[Getting] = &[
     g("rtl433", "BenjaminLarsson.Rtl_433", "https://github.com/merbanan/rtl_433/releases", false),
     // Not in winget: Python's pip, each in a folder of its own.
     py("frida", "frida-tools", "https://frida.re/docs/installation/"),
-    py("binwalk", "binwalk", "https://github.com/ReFirmLabs/binwalk"),
-    py("unblob", "unblob", "https://unblob.org/"),
+    // pip's binwalk is an old, broken release and unblob needs a library that only builds on Linux
+    // and macOS: their pages say how to get them.
+    page("binwalk", "https://github.com/ReFirmLabs/binwalk"),
+    page("unblob", "https://unblob.org/"),
 ];
 
 /// How to get the engine `id`, if it's listed.
@@ -94,6 +137,11 @@ const BELOW: &[(&str, &str, &str, &str, usize)] = &[
     ("krita", "ProgramFiles", "", "krita", 2),
     // `pip install --user frida-tools` puts it in `%APPDATA%\Python\Python3xx\Scripts`.
     ("frida", "APPDATA", "Python", "python", 1),
+    // Pandoc's installer for one account puts it in `%LOCALAPPDATA%\Pandoc`.
+    ("pandoc", "LOCALAPPDATA", "", "pandoc", 1),
+    // `dotnet tool` keeps the program deep in its store:
+    // `ilspycmd\.store\ilspycmd\<v>\ilspycmd.win-x64\<v>\tools\any\win-x64\ilspycmd.exe`.
+    ("ilspy", "LOCALAPPDATA", "Programs", "ilspycmd", 8),
 ];
 
 /// The start of the folder name each program's installer uses (`C:\Program Files\Krita (x64)`,
@@ -121,11 +169,17 @@ const FOLDERS: &[(&str, &str)] = &[
     ("sevenzip", "7-zip"),
     ("blender", "blender"),
     ("go", "go"),
+    ("openscad", "openscad"),
+    ("sox", "sox"),
+    ("musescore", "musescore"),
+    ("synfig", "synfig"),
+    ("ldtk", "ldtk"),
+    ("graphviz", "graphviz"),
+    ("pandoc", "pandoc"),
     ("lldb", "llvm"),
+    ("tshark", "wireshark"),
     // Their own Python environments (`%LOCALAPPDATA%\Programs\<id>\Scripts`), from `pip_install`.
     ("frida", "frida"),
-    ("binwalk", "binwalk"),
-    ("unblob", "unblob"),
     ("mitmdump", "mitmdump"),
 ];
 
@@ -198,34 +252,55 @@ fn inside(dir: &Path, exes: &[&str], depth: usize) -> Option<PathBuf> {
     subs.iter().find_map(|d| inside(d, exes, depth - 1))
 }
 
-/// Whether `id` can be installed here: with winget, or with pip when Python (`python`) is here.
-pub fn can_get(id: &str, python: bool) -> bool {
-    getting(id).is_some_and(|g| cfg!(windows) && ((g.winget.is_some() && craft_anything_platform::which("winget").is_some()) || (g.pip.is_some() && python)))
+/// Whether `id` can be installed here: with winget, with pip when Python is here, or with
+/// `dotnet tool` when the .NET SDK is. `has` says whether an engine (`python`, `dotnet`) is here.
+pub fn can_get(id: &str, has: &dyn Fn(&str) -> bool) -> bool {
+    getting(id).is_some_and(|g| {
+        cfg!(windows)
+            && ((g.winget.is_some() && craft_anything_platform::which("winget").is_some())
+                || (g.pip.is_some() && has("python"))
+                || (g.dotnet_tool.is_some() && has("dotnet")))
+    })
 }
 
-/// Install `id` the best way this computer has: winget, or else pip with `python` (into a folder of
-/// its own). Many can be asked for at once: they wait their turn, since two installers at once
-/// trip over each other. `cancel` stops it, waiting or running.
+/// Install `id` the best way this computer has: winget, or else pip or `dotnet tool` (into a folder
+/// of its own). `find` gives where an engine (`python`, `dotnet`) is. Many can be asked for at once:
+/// they wait their turn, since two installers at once trip over each other. `cancel` stops it,
+/// waiting or running.
 pub fn get(
     id: &str,
-    python: Option<&Path>,
+    find: &dyn Fn(&str) -> Option<PathBuf>,
     is_there: impl Fn() -> bool,
     report: &dyn Fn(&str),
     cancel: Option<craft_anything_platform::process::Cancel>,
 ) -> Result<(), craft_anything_evidence::ToolError> {
     use craft_anything_evidence::{ErrorCode, ToolError};
     let g = getting(id).ok_or_else(|| ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you.")))?;
+    if !cfg!(windows) {
+        return Err(ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you on this system."))
+            .with_remediation(format!("Get it from {}.", g.page)));
+    }
     let cancelled = || cancel.as_ref().is_some_and(|c| c());
     let _turn = Turn::wait(report, &cancelled)?;
-    let winget = craft_anything_platform::which("winget").filter(|_| cfg!(windows) && g.winget.is_some());
-    match (winget, g.pip, python) {
-        (Some(winget), _, _) => winget_install(g, &winget, is_there, report, cancel),
-        (None, Some(package), Some(python)) if cfg!(windows) => pip_install(g, package, python, report, cancel),
-        (None, Some(_), None) => Err(ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with Python, which isn't on this computer."))
-            .with_remediation(format!("Install Python first (Settings → Engines), or get it from {}.", g.page))),
-        _ => Err(ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you on this system."))
-            .with_remediation(format!("Get it from {}.", g.page))),
+    if let Some(winget) = craft_anything_platform::which("winget").filter(|_| g.winget.is_some()) {
+        return winget_install(g, &winget, is_there, report, cancel);
     }
+    if let Some(package) = g.pip {
+        let python = find("python").ok_or_else(|| {
+            ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with Python, which isn't on this computer."))
+                .with_remediation(format!("Install Python first (Settings → Engines), or get it from {}.", g.page))
+        })?;
+        return pip_install(g, package, &python, report, cancel);
+    }
+    if let Some(package) = g.dotnet_tool {
+        let dotnet = find("dotnet").ok_or_else(|| {
+            ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with .NET, which isn't on this computer."))
+                .with_remediation(format!("Install .NET first (Settings → Engines), or get it from {}.", g.page))
+        })?;
+        return dotnet_tool_install(g, package, &dotnet, report, cancel);
+    }
+    Err(ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you on this system."))
+        .with_remediation(format!("Get it from {}.", g.page)))
 }
 
 /// One install at a time: the turn is kept until it's dropped.
@@ -351,6 +426,34 @@ fn pip_install(
     report(&format!("Installing {package} with pip."));
     let venv_python = dir.join("Scripts").join("python.exe");
     run(&venv_python, ["-m", "pip", "install", "--disable-pip-version-check", "--upgrade", package].map(Into::into).to_vec(), "pip")
+}
+
+/// Install `g`'s .NET tool `package` into `%LOCALAPPDATA%\Programs\<package>` with `dotnet`, where
+/// the engine lookup finds it (`update` installs it too when it isn't there yet).
+fn dotnet_tool_install(
+    g: &Getting,
+    package: &str,
+    dotnet: &Path,
+    report: &dyn Fn(&str),
+    cancel: Option<craft_anything_platform::process::Cancel>,
+) -> Result<(), craft_anything_evidence::ToolError> {
+    use craft_anything_evidence::{ErrorCode, ToolError};
+    let dir = std::env::var_os("LOCALAPPDATA")
+        .map(|l| PathBuf::from(l).join("Programs").join(package))
+        .ok_or_else(|| ToolError::new(ErrorCode::NotSupported, "There's no folder for programs on this computer."))?;
+    report(&format!("Installing {package} with dotnet tool."));
+    let args: Vec<std::ffi::OsString> = vec!["tool".into(), "update".into(), package.into(), "--tool-path".into(), dir.into_os_string()];
+    let mut p = craft_anything_platform::Process::new(dotnet)
+        .args(args)
+        .env("DOTNET_CLI_TELEMETRY_OPTOUT", "1")
+        .env("DOTNET_NOLOGO", "1")
+        .timeout(std::time::Duration::from_secs(15 * 60))
+        .label("dotnet")
+        .remediation(format!("Install it from {} instead.", g.page));
+    if let Some(c) = &cancel {
+        p = p.cancel(c.clone());
+    }
+    p.run_checked().map(|_| ())
 }
 
 /// Watches winget's download of `package` (`%TEMP%\WinGet\<package>.<version>`): it stood still
