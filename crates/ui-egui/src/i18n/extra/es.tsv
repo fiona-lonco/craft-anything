@@ -1,0 +1,214 @@
+# Spanish for this modified version's own tool names, descriptions and groups.
+# Loaded on top of i18n/es.tsv; other languages show these in English until translated.
+Building projects written in Rust, and Rust tools	Compilar proyectos escritos en Rust y herramientas de Rust
+Compiling C, C++ and Zig for Windows, Linux and macOS	Compilar C, C++ y Zig para Windows, Linux y macOS
+Building projects written in Swift	Compilar proyectos escritos en Swift
+Building projects written in Dart	Compilar proyectos escritos en Dart
+Apps for phones, desktop and web from one Dart project	Apps para móvil, escritorio y web desde un solo proyecto de Dart
+Building projects written in Kotlin	Compilar proyectos escritos en Kotlin
+Building projects written in Ruby	Compilar proyectos escritos en Ruby
+Building websites written in PHP	Crear sitios web escritos en PHP
+Running and compiling JavaScript and TypeScript	Ejecutar y compilar JavaScript y TypeScript
+Fast JavaScript runtime, bundler and test runner	Entorno de JavaScript rápido, empaquetador y ejecutor de pruebas
+Building games with Haxe (HaxeFlixel, Heaps)	Crear juegos con Haxe (HaxeFlixel, Heaps)
+Running Perl scripts some builds need	Ejecutar scripts de Perl que piden algunas compilaciones
+Microsoft's C and C++ compiler for Windows	Compilador de C y C++ de Microsoft para Windows
+Installing JavaScript packages, fast	Instalar paquetes de JavaScript, rápido
+Installing JavaScript packages	Instalar paquetes de JavaScript
+Installing Python packages and versions, fast	Instalar paquetes y versiones de Python, rápido
+Building Java, Kotlin and Android projects	Compilar proyectos de Java, Kotlin y Android
+Building Java projects with their libraries	Compilar proyectos de Java con sus librerías
+Building C and C++ projects	Compilar proyectos de C y C++
+Getting C and C++ libraries	Conseguir librerías de C y C++
+Building very big projects	Compilar proyectos muy grandes
+Running Makefiles	Ejecutar Makefiles
+Running a project's commands (a task list)	Ejecutar los comandos de un proyecto (lista de tareas)
+Running a project's commands (Taskfile)	Ejecutar los comandos de un proyecto (Taskfile)
+Faster C and C++ rebuilds	Recompilar C y C++ más rápido
+Faster Rust and C++ rebuilds	Recompilar Rust y C++ más rápido
+Getting .NET libraries	Conseguir librerías de .NET
+Making installers for Windows programs	Crear instaladores para programas de Windows
+Making MSI installers	Crear instaladores MSI
+Installers with automatic updates	Instaladores con actualizaciones automáticas
+Turning a Python program into an .exe	Convertir un programa de Python en un .exe
+Compiling a Python program into a fast .exe	Compilar un programa de Python en un .exe rápido
+Packaging Python apps for every system	Empaquetar apps de Python para todos los sistemas
+Turning a Node.js program into an .exe	Convertir un programa de Node.js en un .exe
+Packaging Electron apps	Empaquetar apps de Electron
+Small desktop and phone apps with Rust and web pages	Apps pequeñas de escritorio y móvil con Rust y páginas web
+Windows headers, signing (signtool) and app packages	Cabeceras de Windows, firma (signtool) y paquetes de apps
+Packaging Windows apps (MSIX)	Empaquetar apps de Windows (MSIX)
+A Unix shell and its packages on Windows	Una terminal de Unix y sus paquetes en Windows
+Making and building Android apps from the command line	Crear y compilar apps de Android desde la línea de comandos
+Android SDK, emulator and NDK (sdkmanager)	SDK, emulador y NDK de Android (sdkmanager)
+Building iPhone and Android apps in the cloud	Compilar apps de iPhone y Android en la nube
+Turning a web app into a phone app	Convertir una app web en una app de móvil
+Signing and publishing iPhone apps from Windows	Firmar y publicar apps de iPhone desde Windows
+Showing and recording an Android phone's screen	Ver y grabar la pantalla de un móvil Android
+Building and testing Linux programs on Windows	Compilar y probar programas de Linux en Windows
+Turning C and C++ into WebAssembly for the web	Convertir C y C++ en WebAssembly para la web
+Games for Xbox on PC and Game Pass for PC	Juegos para Xbox en PC y Game Pass para PC
+Measuring DirectX 12 games' speed	Medir la velocidad de juegos con DirectX 12
+Homebrew for Nintendo consoles (learning only)	Homebrew para consolas de Nintendo (solo para aprender)
+Testing PSP homebrew	Probar homebrew de PSP
+Testing PS Vita homebrew	Probar homebrew de PS Vita
+Testing PS2 homebrew	Probar homebrew de PS2
+Testing original Xbox homebrew	Probar homebrew de la Xbox original
+Testing Wii U homebrew	Probar homebrew de Wii U
+Making visual novels	Crear novelas visuales
+Making interactive stories (Twine) from text	Crear historias interactivas (Twine) desde texto
+Building assets for MonoGame games (C#)	Preparar recursos para juegos de MonoGame (C#)
+Making 3D games in Python	Crear juegos 3D en Python
+Making 2D games in Lua	Crear juegos 2D en Lua
+Making tiny retro games	Crear juegos retro diminutos
+Checking and formatting Godot scripts	Revisar y ordenar scripts de Godot
+Uploading a game to Steam	Subir un juego a Steam
+Uploading a game to itch.io	Subir un juego a itch.io
+Measuring a game's speed frame by frame	Medir la velocidad de un juego fotograma a fotograma
+Finding graphics bugs, frame by frame	Encontrar errores gráficos fotograma a fotograma
+Translating a game or app into other languages	Traducir un juego o una app a otros idiomas
+Compiling shaders (glslc, glslang, SPIRV-Cross)	Compilar shaders (glslc, glslang, SPIRV-Cross)
+Compiling HLSL shaders	Compilar shaders HLSL
+Writing shaders once for every graphics API	Escribir shaders una vez para todas las API gráficas
+Translating shaders (WGSL, GLSL, SPIR-V)	Traducir shaders (WGSL, GLSL, SPIR-V)
+Exact 3D parts (CAD) made with Python	Piezas 3D exactas (CAD) hechas con Python
+Pictures of 3D models, to check them	Imágenes de modelos 3D, para revisarlos
+Working with 3D scans and point clouds	Trabajar con escaneos 3D y nubes de puntos
+Shrinking and converting glTF 3D models	Reducir y convertir modelos 3D glTF
+Making glTF models smaller and faster	Hacer modelos glTF más pequeños y rápidos
+Compressing glTF models (Draco)	Comprimir modelos glTF (Draco)
+Converting OBJ models to glTF	Convertir modelos OBJ a glTF
+Checking glTF models for mistakes	Revisar modelos glTF en busca de errores
+Converting between 40 kinds of 3D files	Convertir entre 40 tipos de archivos 3D
+Rebuilding a 3D model with clean squares	Rehacer un modelo 3D con cuadrados limpios
+3D models from photos (photogrammetry)	Modelos 3D a partir de fotos (fotogrametría)
+Making textures for 3D materials	Crear texturas para materiales 3D
+Fast picture resizing and converting, in bulk	Cambiar el tamaño y convertir imágenes en lote, rápido
+Turning SVG drawings into exact pictures	Convertir dibujos SVG en imágenes exactas
+Making DDS textures for games	Crear texturas DDS para juegos
+Making textures for phones (ASTC, ETC)	Crear texturas para móviles (ASTC, ETC)
+Making KTX2 and Basis textures for every device	Crear texturas KTX2 y Basis para cualquier dispositivo
+Packing sprites into one sheet	Juntar sprites en una sola hoja
+Drawing and exporting pixel art animations	Dibujar y exportar animaciones de pixel art
+Removing a picture's background, offline	Quitar el fondo de una imagen, sin conexión
+Making small pictures bigger with AI, offline	Agrandar imágenes pequeñas con IA, sin conexión
+Making HDR pictures and sky lighting	Crear imágenes HDR e iluminación de cielo
+Joining photos into panoramas	Unir fotos en panoramas
+Making and changing fonts	Crear y modificar fuentes
+Making sharp font textures for games	Crear texturas de fuentes nítidas para juegos
+Making music and sounds with code	Crear música y sonidos con código
+Making sounds and music with code	Crear sonidos y música con código
+Making retro (chiptune) music	Crear música retro (chiptune)
+Writing sheet music as text	Escribir partituras como texto
+Turning MIDI music into sound files	Convertir música MIDI en archivos de sonido
+Making sounds with code	Crear sonidos con código
+Offline voices that read text aloud	Voces sin conexión que leen texto en voz alta
+Simple offline voices in many languages	Voces sencillas sin conexión en muchos idiomas
+Splitting a song into voice and instruments	Separar una canción en voz e instrumentos
+Writing subtitles from speech	Escribir subtítulos a partir de la voz
+Small, good-quality sound files (Opus)	Archivos de sonido pequeños y de buena calidad (Opus)
+Lossless sound files	Archivos de sonido sin pérdida
+Making MP3 files	Crear archivos MP3
+Animations and explainer videos made with code	Animaciones y videos explicativos hechos con código
+Editing videos from a script	Editar videos desde un script
+Cutting silences out of videos	Quitar los silencios de los videos
+Videos made with TypeScript code	Videos hechos con código TypeScript
+Making high-quality GIFs	Crear GIF de alta calidad
+Recording the screen and gameplay	Grabar la pantalla y partidas
+Making PDFs and printed documents from text	Crear PDF y documentos impresos desde texto
+Making slide presentations from text	Crear presentaciones de diapositivas desde texto
+Drawing diagrams from text	Dibujar diagramas desde texto
+Making and converting Word, Excel and PowerPoint files	Crear y convertir archivos de Word, Excel y PowerPoint
+Making PDFs with formulas (LaTeX)	Crear PDF con fórmulas (LaTeX)
+Reading, joining and changing PDFs	Leer, unir y modificar PDF
+Documentation for C and C++ code	Documentación para código de C y C++
+Making a book or manual from Markdown	Crear un libro o manual desde Markdown
+Making a documentation website	Crear un sitio web de documentación
+Shrinking fonts for games and websites	Reducir fuentes para juegos y sitios web
+Fast, small archives for game files	Archivos comprimidos rápidos y pequeños para juegos
+Compressing web files	Comprimir archivos web
+Very small archives (xz)	Archivos comprimidos muy pequeños (xz)
+Making program files smaller (some antivirus programs flag the result)	Hacer programas más pequeños (algunos antivirus marcan el resultado)
+Making PNG pictures smaller without losing quality	Hacer imágenes PNG más pequeñas sin perder calidad
+Making PNG, JPEG and ZIP files as small as possible	Hacer archivos PNG, JPEG y ZIP lo más pequeños posible
+Making and shrinking JPEG pictures	Crear y reducir imágenes JPEG
+Making JPEG pictures smaller	Hacer imágenes JPEG más pequeñas
+Making WebP pictures for the web	Crear imágenes WebP para la web
+Making JPEG XL pictures	Crear imágenes JPEG XL
+Making SVG drawings smaller	Hacer dibujos SVG más pequeños
+Bundling and shrinking JavaScript and CSS	Empaquetar y reducir JavaScript y CSS
+Shrinking JavaScript	Reducir JavaScript
+Shrinking and modernising CSS	Reducir y modernizar CSS
+Working with GitHub (code, releases, automatic builds)	Trabajar con GitHub (código, versiones, compilaciones automáticas)
+Working with GitLab	Trabajar con GitLab
+Easy-to-read code changes	Cambios de código fáciles de leer
+Searching code, fast	Buscar en el código, rápido
+Finding files, fast	Encontrar archivos, rápido
+Reading and changing JSON	Leer y modificar JSON
+Reading and changing YAML, TOML and XML	Leer y modificar YAML, TOML y XML
+Trying web APIs	Probar API web
+Running saved API tests	Ejecutar pruebas de API guardadas
+Testing websites in real browsers	Probar sitios web en navegadores reales
+Testing how much traffic a server can take	Probar cuánto tráfico aguanta un servidor
+Measuring how fast a command is	Medir lo rápido que es un comando
+Finding mistakes in shell scripts	Encontrar errores en scripts de terminal
+Finding mistakes in Dockerfiles	Encontrar errores en Dockerfiles
+Tidying web code (JS, CSS, HTML, Markdown)	Ordenar código web (JS, CSS, HTML, Markdown)
+Finding mistakes in JavaScript	Encontrar errores en JavaScript
+Finding mistakes in and tidying Python	Encontrar errores en Python y ordenarlo
+C and C++ compiler, tidying and checks	Compilador de C y C++, orden y comprobaciones
+Opening the code to read it yourself	Abrir el código para leerlo tú mismo
+Encrypting files	Cifrar archivos
+Keeping passwords and keys encrypted in a project	Guardar contraseñas y claves cifradas en un proyecto
+Signing and encrypting files	Firmar y cifrar archivos
+Encrypting secret files inside Git	Cifrar archivos secretos dentro de Git
+Finding passwords and keys left in code	Encontrar contraseñas y claves olvidadas en el código
+Stopping passwords from being saved in code	Impedir que se guarden contraseñas en el código
+Finding known security holes in a project	Encontrar fallos de seguridad conocidos en un proyecto
+Finding libraries with known security holes	Encontrar librerías con fallos de seguridad conocidos
+Finding known security holes in programs and images	Encontrar fallos de seguridad conocidos en programas e imágenes
+Listing everything a program contains (SBOM)	Listar todo lo que contiene un programa (SBOM)
+Finding Python libraries with security holes	Encontrar librerías de Python con fallos de seguridad
+Finding Rust libraries with security holes	Encontrar librerías de Rust con fallos de seguridad
+Checking Rust libraries' licences and holes	Revisar licencias y fallos de las librerías de Rust
+Signing Windows programs	Firmar programas de Windows
+Certificates, keys and encryption	Certificados, claves y cifrado
+Trusted HTTPS on your own computer	HTTPS de confianza en tu propio ordenador
+Hiding how JavaScript code works	Ocultar cómo funciona el código JavaScript
+Hiding how Python code works	Ocultar cómo funciona el código Python
+Hiding how .NET (C#) code works	Ocultar cómo funciona el código .NET (C#)
+Testing a website for security holes	Probar un sitio web en busca de fallos de seguridad
+Finding passwords and keys left in code and history	Encontrar contraseñas y claves olvidadas en el código y su historial
+A small database in one file	Una base de datos pequeña en un solo archivo
+Fast questions over data files (CSV, Parquet)	Consultas rápidas sobre archivos de datos (CSV, Parquet)
+A full database server	Un servidor de base de datos completo
+A MySQL-compatible database server	Un servidor de base de datos compatible con MySQL
+A Redis-compatible cache	Una caché compatible con Redis
+Working with MongoDB databases	Trabajar con bases de datos MongoDB
+Running programs in containers	Ejecutar programas en contenedores
+Running programs in containers (free)	Ejecutar programas en contenedores (gratis)
+Running programs on Kubernetes	Ejecutar programas en Kubernetes
+Installing programs on Kubernetes	Instalar programas en Kubernetes
+Setting up servers from text files	Configurar servidores desde archivos de texto
+Working with Amazon Web Services	Trabajar con Amazon Web Services
+Working with Microsoft Azure	Trabajar con Microsoft Azure
+Working with Google Cloud	Trabajar con Google Cloud
+Publishing websites and servers on Cloudflare	Publicar sitios web y servidores en Cloudflare
+Publishing websites on Vercel	Publicar sitios web en Vercel
+Publishing websites on Netlify	Publicar sitios web en Netlify
+Publishing apps on Firebase	Publicar apps en Firebase
+Showing a project on your computer to the internet	Mostrar en internet un proyecto de tu ordenador
+Languages and compilers	Lenguajes y compiladores
+Building, packages and installers	Compilación, paquetes e instaladores
+Phones, web and other systems	Móviles, web y otros sistemas
+Consoles	Consolas
+Game making	Creación de juegos
+Pictures, 2D and textures	Imágenes, 2D y texturas
+Sound, music and voices	Sonido, música y voces
+Video and animation	Video y animación
+Documents, diagrams and fonts	Documentos, diagramas y fuentes
+Compression and optimisation	Compresión y optimización
+Code, tests and search	Código, pruebas y búsqueda
+Security and protection	Seguridad y protección
+Servers, containers and cloud	Servidores, contenedores y nube
+Looking inside programs	Ver por dentro los programas

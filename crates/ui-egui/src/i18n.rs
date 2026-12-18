@@ -42,6 +42,10 @@ pub static LANGUAGES: &[LangInfo] = &[
     // Arabic (i18n/ar.tsv) waits for right-to-left text in egui: its words would show in reverse order.
 ];
 
+/// Extra catalogs for this modified version's own tools (names, descriptions, groups), loaded on top
+/// of the language's main catalog. They are kept apart so the main catalogs keep one key set.
+static EXTRA: &[(&str, &str)] = &[("es", include_str!("i18n/extra/es.tsv"))];
+
 /// Match a locale to a registered UI language. An explicit script wins over the region.
 pub fn language_from_tag(tag: &str) -> Option<&'static str> {
     let tag = tag.trim().split(['.', '@']).next().unwrap_or_default().replace('_', "-").to_ascii_lowercase();
@@ -103,7 +107,12 @@ fn parse(source: &str) -> HashMap<String, String> {
 pub fn set_language(code: &str) {
     let code = if code.trim().is_empty() { system_language() } else { language_from_tag(code).unwrap_or("en") };
     let lang = LANGUAGES.iter().find(|l| l.code == code);
-    let map = lang.map(|l| parse(l.source)).unwrap_or_default();
+    let mut map = lang.map(|l| parse(l.source)).unwrap_or_default();
+    for (_, extra) in EXTRA.iter().filter(|(c, _)| Some(*c) == lang.map(|l| l.code)) {
+        for (k, v) in parse(extra) {
+            map.entry(k).or_insert(v);
+        }
+    }
     if let Ok(mut g) = current().write() {
         *g = (lang.map(|l| l.code).unwrap_or("en").to_string(), map);
     }
@@ -212,6 +221,24 @@ mod tests {
         assert!(catalogs.len() >= 2);
         for c in catalogs.iter().skip(1) {
             assert_eq!(catalogs.first(), Some(c));
+        }
+    }
+
+    /// Extra catalogs belong to a registered language, parse whole, don't repeat its main catalog
+    /// and keep placeholders, so the main translation always wins and nothing is lost.
+    #[test]
+    fn extra_catalogs_are_valid() {
+        for (code, source) in EXTRA {
+            let main = LANGUAGES.iter().find(|l| l.code == *code).map(|l| parse(l.source)).unwrap_or_default();
+            assert!(!main.is_empty(), "{code}: extra catalog for an unknown language");
+            let rows = source.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')).count();
+            let extra = parse(source);
+            assert_eq!(extra.len(), rows, "{code}: bad or duplicate rows");
+            for (k, v) in &extra {
+                assert!(!main.contains_key(k), "{code}: {k:?} is already in the main catalog");
+                let holes = |s: &str| s.split('{').skip(1).filter_map(|p| p.split_once('}')).map(|(h, _)| h.to_string()).collect::<Vec<_>>();
+                assert_eq!(holes(k), holes(v), "{code}: {k:?}");
+            }
         }
     }
 

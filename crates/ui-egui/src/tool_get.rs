@@ -25,6 +25,8 @@ pub struct ToolLook {
     again: bool,
     /// Installs running now, by engine id, with their job.
     pub installing: Vec<(&'static str, u64)>,
+    /// What the person typed in the tools' search box.
+    pub search: String,
 }
 
 impl ToolLook {
@@ -71,13 +73,13 @@ pub fn winget_packages(id: &str) -> Option<Vec<&'static str>> {
     Some(std::iter::once(main).chain(g.with.iter().copied()).collect())
 }
 
-/// Whether the tool `id` installs from here: winget, pip or `dotnet tool` (with Python or .NET
-/// found at the last look), or Craft Anything's own checked download.
+/// Whether the tool `id` installs from here: winget, pip, `dotnet tool`, npm or cargo (with the
+/// engine that installs it found at the last look), or Craft Anything's own checked download.
 fn can_install(app: &CraftApp, id: &str) -> bool {
     let has = |e: &str| app.tools.found.get(e).is_some_and(Option::is_some);
     winget_packages(id).is_some()
         || craft_anything_engines::engine(id).is_some_and(|e| e.host_pin().is_some())
-        || cfg!(windows) && get_tools::getting(id).is_some_and(|g| (g.pip.is_some() && has("python")) || (g.dotnet_tool.is_some() && has("dotnet")))
+        || cfg!(windows) && get_tools::getting(id).and_then(|g| g.via).is_some_and(|v| has(v.needs()))
 }
 
 /// Start installing the tool `id` the best way this computer allows; with no way, its page opens.
@@ -159,6 +161,37 @@ pub fn status(app: &mut CraftApp, ui: &mut Ui, id: &'static str) {
             }
         }
     }
+}
+
+/// Whether the tool `id` was found at the last look (without starting a new look).
+pub fn is_found(app: &CraftApp, id: &str) -> bool {
+    app.tools.found.get(id).is_some_and(Option::is_some)
+}
+
+/// Whether the tool `id` matches what was typed in the search box (its id, name or purpose, in
+/// English or in the person's language). An empty search matches everything.
+pub fn matches(id: &str, query: &str) -> bool {
+    if query.is_empty() {
+        return true;
+    }
+    let Some(e) = craft_anything_engines::engine(id) else { return id.contains(query) };
+    [id.to_string(), e.name.to_lowercase(), e.needed_for.to_lowercase(), tr(e.name).to_lowercase(), tr(e.needed_for).to_lowercase()]
+        .iter()
+        .any(|s| s.contains(query))
+}
+
+/// The tools `ids` in their groups, in the groups' order; tools of no group come last.
+pub fn grouped(ids: &[&'static str]) -> Vec<(&'static str, Vec<&'static str>)> {
+    let mut out: Vec<(&'static str, Vec<&'static str>)> = Vec::new();
+    for id in ids {
+        let group = get_tools::group(id);
+        match out.iter_mut().find(|(g, _)| *g == group) {
+            Some((_, members)) => members.push(id),
+            None => out.push((group, vec![id])),
+        }
+    }
+    out.sort_by_key(|(g, _)| get_tools::GROUPS.iter().position(|(name, _)| name == g).unwrap_or(usize::MAX));
+    out
 }
 
 /// The essential tools that aren't a "Build with" choice of their own, for Settings → Engines.

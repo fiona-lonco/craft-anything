@@ -20,40 +20,103 @@ pub struct Getting {
     pub page: &'static str,
     /// Shown in Settings → Engines itself; the rest are in its advanced options.
     pub essential: bool,
-    /// Its Python package, installed with pip into a folder of its own when winget can't
-    /// (`%LOCALAPPDATA%\Programs\<id>`), so its libraries never clash with other Python programs.
-    pub pip: Option<&'static str>,
-    /// Its .NET tool package, installed with `dotnet tool` into a folder of its own
-    /// (`%LOCALAPPDATA%\Programs\<package>`) when the .NET SDK is here.
-    pub dotnet_tool: Option<&'static str>,
+    /// Another installer, when winget can't (or as well as winget, used when winget isn't here).
+    pub via: Option<Via>,
+}
+
+/// Another installer for a program, into a folder of its own (`%LOCALAPPDATA%\Programs\<folder>`),
+/// so its libraries never clash with other programs'.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Via {
+    /// A Python package, with pip in a Python environment of its own (folder: the engine id).
+    Pip(&'static str),
+    /// A .NET tool, with `dotnet tool` (folder: the package).
+    DotnetTool(&'static str),
+    /// A Node.js package, with npm (folder: the package, `@scope/name` as `scope-name`).
+    Npm(&'static str),
+    /// A Rust crate, with `cargo install` (folder: the crate).
+    Cargo(&'static str),
+}
+
+impl Via {
+    /// The engine that installs it.
+    pub fn needs(self) -> &'static str {
+        match self {
+            Via::Pip(_) => "python",
+            Via::DotnetTool(_) => "dotnet",
+            Via::Npm(_) => "node",
+            Via::Cargo(_) => "rust",
+        }
+    }
+
+    pub fn package(self) -> &'static str {
+        match self {
+            Via::Pip(p) | Via::DotnetTool(p) | Via::Npm(p) | Via::Cargo(p) => p,
+        }
+    }
+
+    /// The installer's name, for messages.
+    fn installer(self) -> &'static str {
+        match self {
+            Via::Pip(_) => "Python",
+            Via::DotnetTool(_) => ".NET",
+            Via::Npm(_) => "Node.js",
+            Via::Cargo(_) => "Rust",
+        }
+    }
 }
 
 const fn g(id: &'static str, winget: &'static str, page: &'static str, essential: bool) -> Getting {
-    Getting { id, winget: Some(winget), with: &[], page, essential, pip: None, dotnet_tool: None }
+    Getting { id, winget: Some(winget), with: &[], page, essential, via: None }
+}
+
+/// A program got with another installer than winget.
+const fn by(id: &'static str, via: Via, page: &'static str) -> Getting {
+    Getting { id, winget: None, with: &[], page, essential: false, via: Some(via) }
 }
 
 /// A program got only from Python's pip.
 const fn py(id: &'static str, pip: &'static str, page: &'static str) -> Getting {
-    Getting { id, winget: None, with: &[], page, essential: false, pip: Some(pip), dotnet_tool: None }
+    by(id, Via::Pip(pip), page)
+}
+
+/// A program got only from npm.
+const fn npm(id: &'static str, package: &'static str, page: &'static str) -> Getting {
+    by(id, Via::Npm(package), page)
 }
 
 /// A program with no install that works here: its page opens instead.
 const fn page(id: &'static str, page: &'static str) -> Getting {
-    Getting { id, winget: None, with: &[], page, essential: false, pip: None, dotnet_tool: None }
+    Getting { id, winget: None, with: &[], page, essential: false, via: None }
+}
+
+/// The folder of its own that `g`'s other installer puts it in.
+fn own_dir(g: &Getting) -> Option<PathBuf> {
+    let name = match g.via? {
+        // Named for the engine, as the first pip installs were.
+        Via::Pip(_) => g.id.to_string(),
+        other => other.package().trim_start_matches('@').replace('/', "-"),
+    };
+    std::env::var_os("LOCALAPPDATA").map(|l| PathBuf::from(l).join("Programs").join(name))
+}
+
+/// Where `g`'s own folder keeps its programs, and how deep to look there.
+fn own_programs(g: &Getting) -> Option<(PathBuf, usize)> {
+    let dir = own_dir(g)?;
+    Some(match g.via? {
+        Via::Pip(_) => (dir.join("Scripts"), 0),
+        Via::Npm(_) => (dir, 0),
+        Via::Cargo(_) => (dir.join("bin"), 0),
+        // `dotnet tool` keeps the program deep in its store:
+        // `<package>\.store\<package>\<v>\<package>.win-x64\<v>\tools\any\win-x64\<program>.exe`.
+        Via::DotnetTool(_) => (dir, 8),
+    })
 }
 
 /// Every engine with a way to get it here (engines with their own setup, like Ghidra and its
 /// Java, or that install from Craft Anything's own pins, aren't listed).
 pub const GETTING: &[Getting] = &[
-    Getting {
-        id: "gcc",
-        winget: Some("BrechtSanders.WinLibs.POSIX.UCRT"),
-        with: &["Kitware.CMake"],
-        page: "https://winlibs.com/",
-        essential: true,
-        pip: None,
-        dotnet_tool: None,
-    },
+    Getting { id: "gcc", winget: Some("BrechtSanders.WinLibs.POSIX.UCRT"), with: &["Kitware.CMake"], page: "https://winlibs.com/", essential: true, via: None },
     g("cmake", "Kitware.CMake", "https://cmake.org/download/", true),
     g("dotnet", "Microsoft.DotNet.SDK.10", "https://dotnet.microsoft.com/download", true),
     g("javac", "EclipseAdoptium.Temurin.21.JDK", "https://adoptium.net/", true),
@@ -93,19 +156,10 @@ pub const GETTING: &[Getting] = &[
         with: &[],
         page: "https://mitmproxy.org/",
         essential: false,
-        pip: Some("mitmproxy"),
-        dotnet_tool: None,
+        via: Some(Via::Pip("mitmproxy")),
     },
     // The command line, a .NET tool: winget's ILSpy is the windowed app only.
-    Getting {
-        id: "ilspy",
-        winget: None,
-        with: &[],
-        page: "https://github.com/icsharpcode/ILSpy/releases",
-        essential: false,
-        pip: None,
-        dotnet_tool: Some("ilspycmd"),
-    },
+    by("ilspy", Via::DotnetTool("ilspycmd"), "https://github.com/icsharpcode/ILSpy/releases"),
     g("tshark", "WiresharkFoundation.Wireshark", "https://www.wireshark.org/download.html", false),
     // The debugger and objdump come with the same GCC tools as the C and C++ compiler.
     g("gdb", "BrechtSanders.WinLibs.POSIX.UCRT", "https://winlibs.com/", false),
@@ -118,11 +172,443 @@ pub const GETTING: &[Getting] = &[
     // and macOS: their pages say how to get them.
     page("binwalk", "https://github.com/ReFirmLabs/binwalk"),
     page("unblob", "https://unblob.org/"),
+    // The wide search's tools.
+    g("rust", "Rustlang.Rustup", "https://rustup.rs/", false),
+    g("zig", "zig.zig", "https://ziglang.org/download/", false),
+    g("swift", "Swift.Toolchain", "https://www.swift.org/install/windows/", false),
+    g("dart", "Google.DartSDK", "https://dart.dev/get-dart", false),
+    page("flutter", "https://docs.flutter.dev/get-started/install/windows"),
+    page("kotlin", "https://github.com/JetBrains/kotlin/releases"),
+    g("ruby", "RubyInstallerTeam.RubyWithDevKit.3.4", "https://rubyinstaller.org/", false),
+    g("php", "PHP.PHP.8.4", "https://windows.php.net/download/", false),
+    g("deno", "DenoLand.Deno", "https://deno.com/", false),
+    g("bun", "Oven-sh.Bun", "https://bun.sh/", false),
+    g("haxe", "HaxeFoundation.Haxe", "https://haxe.org/download/", false),
+    g("perl", "StrawberryPerl.StrawberryPerl", "https://strawberryperl.com/", false),
+    g("msvc", "Microsoft.VisualStudio.BuildTools", "https://visualstudio.microsoft.com/downloads/", false),
+    g("pnpm", "pnpm.pnpm", "https://pnpm.io/installation", false),
+    g("yarn", "Yarn.Yarn", "https://yarnpkg.com/", false),
+    g("uv", "astral-sh.uv", "https://docs.astral.sh/uv/", false),
+    page("gradle", "https://gradle.org/releases/"),
+    page("maven", "https://maven.apache.org/download.cgi"),
+    g("meson", "mesonbuild.meson", "https://mesonbuild.com/", false),
+    g("xmake", "Xmake-io.Xmake", "https://xmake.io/", false),
+    g("conan", "JFrog.Conan", "https://conan.io/downloads", false),
+    g("bazel", "Bazel.Bazelisk", "https://github.com/bazelbuild/bazelisk", false),
+    g("make", "ezwinports.make", "https://www.gnu.org/software/make/", false),
+    g("just", "Casey.Just", "https://just.systems/", false),
+    g("task", "Task.Task", "https://taskfile.dev/", false),
+    g("ccache", "Ccache.Ccache", "https://ccache.dev/", false),
+    g("sccache", "Mozilla.sccache", "https://github.com/mozilla/sccache", false),
+    g("nuget", "Microsoft.NuGet", "https://www.nuget.org/downloads", false),
+    g("innosetup", "JRSoftware.InnoSetup", "https://jrsoftware.org/isinfo.php", false),
+    g("nsis", "NSIS.NSIS", "https://nsis.sourceforge.io/", false),
+    by("wix", Via::DotnetTool("wix"), "https://wixtoolset.org/"),
+    by("velopack", Via::DotnetTool("vpk"), "https://velopack.io/"),
+    py("pyinstaller", "pyinstaller", "https://pyinstaller.org/"),
+    py("nuitka", "nuitka", "https://nuitka.net/"),
+    py("briefcase", "briefcase", "https://briefcase.readthedocs.io/"),
+    npm("nodepkg", "@yao-pkg/pkg", "https://github.com/yao-pkg/pkg"),
+    npm("electronbuilder", "electron-builder", "https://www.electron.build/"),
+    npm("tauri", "@tauri-apps/cli", "https://tauri.app/"),
+    g("winsdk", "Microsoft.WindowsSDK.10.0.26100", "https://developer.microsoft.com/windows/downloads/windows-sdk/", false),
+    g("winapp", "Microsoft.WinAppCli", "https://github.com/microsoft/winappcli", false),
+    g("msys2", "MSYS2.MSYS2", "https://www.msys2.org/", false),
+    g("androidcli", "Google.AndroidCLI", "https://developer.android.com/tools", false),
+    page("androidsdk", "https://developer.android.com/studio#command-line-tools-only"),
+    npm("eas", "eas-cli", "https://docs.expo.dev/build/introduction/"),
+    npm("capacitor", "@capacitor/cli", "https://capacitorjs.com/"),
+    py("codemagic", "codemagic-cli-tools", "https://github.com/codemagic-ci-cd/cli-tools"),
+    g("scrcpy", "Genymobile.scrcpy", "https://github.com/Genymobile/scrcpy", false),
+    g("wsl", "Microsoft.WSL", "https://learn.microsoft.com/windows/wsl/install", false),
+    page("emsdk", "https://emscripten.org/docs/getting_started/downloads.html"),
+    g("gdk", "Microsoft.Gaming.GDK", "https://github.com/microsoft/GDK", false),
+    g("pix", "Microsoft.PIX", "https://devblogs.microsoft.com/pix/download/", false),
+    page("devkitpro", "https://devkitpro.org/wiki/Getting_Started"),
+    g("ppsspp", "PPSSPPTeam.PPSSPP", "https://www.ppsspp.org/", false),
+    g("vita3k", "Vita3K.Vita3K", "https://vita3k.org/", false),
+    g("pcsx2", "PCSX2Team.PCSX2", "https://pcsx2.net/", false),
+    g("xemu", "xemu-project.xemu", "https://xemu.app/", false),
+    g("cemu", "Cemu.Cemu", "https://cemu.info/", false),
+    g("renpy", "RenPy.RenPySDK", "https://www.renpy.org/", false),
+    page("tweego", "https://www.motoslave.net/tweego/"),
+    by("monogame", Via::DotnetTool("dotnet-mgcb"), "https://monogame.net/"),
+    g("panda3d", "Panda3D.Panda3D", "https://www.panda3d.org/", false),
+    g("solar2d", "Corona.Solar2D", "https://solar2d.com/", false),
+    page("tic80", "https://tic80.com/create"),
+    py("gdtoolkit", "gdtoolkit", "https://github.com/Scony/godot-gdscript-toolkit"),
+    g("steamcmd", "Valve.SteamCMD", "https://developer.valvesoftware.com/wiki/SteamCMD", false),
+    page("butler", "https://itch.io/docs/butler/"),
+    g("tracy", "wolfpld.tracy", "https://github.com/wolfpld/tracy", false),
+    g("renderdoc", "BaldurKarlsson.RenderDoc", "https://renderdoc.org/", false),
+    g("gettext", "mlocati.GetText", "https://mlocati.github.io/articles/gettext-iconv-windows.html", false),
+    g("vulkansdk", "KhronosGroup.VulkanSDK", "https://vulkan.lunarg.com/sdk/home", false),
+    g("dxc", "Microsoft.DirectX.ShaderCompiler", "https://github.com/microsoft/DirectXShaderCompiler", false),
+    g("slang", "shader-slang.slang", "https://shader-slang.org/", false),
+    by("naga", Via::Cargo("naga-cli"), "https://github.com/gfx-rs/wgpu/tree/trunk/naga"),
+    g("freecad", "FreeCAD.FreeCAD", "https://www.freecad.org/downloads.php", false),
+    g("f3d", "f3d-app.f3d", "https://f3d.app/", false),
+    g("cloudcompare", "CloudCompare.CloudCompare", "https://www.cloudcompare.org/", false),
+    npm("gltftransform", "@gltf-transform/cli", "https://gltf-transform.dev/cli"),
+    npm("gltfpack", "gltfpack", "https://meshoptimizer.org/gltf/"),
+    npm("gltfpipeline", "gltf-pipeline", "https://github.com/CesiumGS/gltf-pipeline"),
+    npm("obj2gltf", "obj2gltf", "https://github.com/CesiumGS/obj2gltf"),
+    page("gltfvalidator", "https://github.khronos.org/glTF-Validator/"),
+    page("assimp", "https://github.com/assimp/assimp/releases"),
+    page("instantmeshes", "https://github.com/wjakob/instant-meshes"),
+    page("colmap", "https://github.com/colmap/colmap/releases"),
+    g("materialmaker", "RodZill4.MaterialMaker", "https://www.materialmaker.org/", false),
+    g("vips", "libvips.libvips", "https://www.libvips.org/", false),
+    g("resvg", "linebender.resvg", "https://github.com/linebender/resvg", false),
+    g("texconv", "Microsoft.DirectXTex.Texconv", "https://github.com/microsoft/DirectXTex", false),
+    g("pvrtex", "ImaginationTech.PVRTexTool", "https://developer.imaginationtech.com/solutions/pvrtextool/", false),
+    page("ktx", "https://github.com/KhronosGroup/KTX-Software/releases"),
+    npm("texpacker", "free-tex-packer-cli", "https://github.com/odrick/free-tex-packer-cli"),
+    page("libresprite", "https://libresprite.github.io/"),
+    py("rembg", "rembg[cli]", "https://github.com/danielgatis/rembg"),
+    page("realesrgan", "https://github.com/xinntao/Real-ESRGAN/releases"),
+    g("luminancehdr", "LuminanceHDR.LuminanceHDR", "https://qtpfsgui.sourceforge.net/", false),
+    g("hugin", "Hugin.Hugin", "https://hugin.sourceforge.io/", false),
+    g("fontforge", "FontForge.FontForge", "https://fontforge.org/", false),
+    page("msdfatlas", "https://github.com/Chlumsky/msdf-atlas-gen/releases"),
+    g("chuck", "CCRMA.ChucK", "https://chuck.stanford.edu/", false),
+    g("supercollider", "SuperCollider.SuperCollider", "https://supercollider.github.io/", false),
+    g("furnace", "tildearrow.Furnace", "https://tildearrow.org/furnace/", false),
+    g("lilypond", "LilyPond.LilyPond", "https://lilypond.org/", false),
+    page("fluidsynth", "https://github.com/FluidSynth/fluidsynth/releases"),
+    page("csound", "https://csound.com/download.html"),
+    py("piper", "piper-tts", "https://github.com/OHF-Voice/piper1-gpl"),
+    g("espeak", "eSpeak-NG.eSpeak-NG", "https://github.com/espeak-ng/espeak-ng", false),
+    py("demucs", "demucs", "https://github.com/facebookresearch/demucs"),
+    py("whisper", "whisper-ctranslate2", "https://github.com/Softcatala/whisper-ctranslate2"),
+    g("opus", "Mozilla.opus-tools", "https://opus-codec.org/", false),
+    g("flac", "Xiph.FLAC", "https://xiph.org/flac/", false),
+    g("lame", "LAME.LAME", "https://lame.sourceforge.io/", false),
+    py("manim", "manim", "https://www.manim.community/"),
+    g("shotcut", "Meltytech.Shotcut", "https://shotcut.org/", false),
+    py("autoeditor", "auto-editor", "https://auto-editor.com/"),
+    npm("revideo", "@revideo/cli", "https://re.video/"),
+    g("gifski", "ImageOptim.gifski", "https://gif.ski/", false),
+    g("obs", "OBSProject.OBSStudio", "https://obsproject.com/", false),
+    g("typst", "Typst.Typst", "https://typst.app/", false),
+    npm("marp", "@marp-team/marp-cli", "https://marp.app/"),
+    npm("mermaid", "@mermaid-js/mermaid-cli", "https://mermaid.js.org/"),
+    g("d2", "Terrastruct.D2", "https://d2lang.com/", false),
+    g("libreoffice", "TheDocumentFoundation.LibreOffice", "https://www.libreoffice.org/download/", false),
+    g("miktex", "MiKTeX.MiKTeX", "https://miktex.org/download", false),
+    g("mutool", "ArtifexSoftware.mutool", "https://mupdf.com/", false),
+    g("doxygen", "DimitriVanHeesch.Doxygen", "https://www.doxygen.nl/", false),
+    g("mdbook", "Rustlang.mdBook", "https://rust-lang.github.io/mdBook/", false),
+    py("mkdocs", "mkdocs-material", "https://squidfunk.github.io/mkdocs-material/"),
+    py("fonttools", "fonttools[woff]", "https://github.com/fonttools/fonttools"),
+    g("zstd", "Meta.Zstandard", "https://github.com/facebook/zstd", false),
+    g("brotli", "Google.Brotli", "https://github.com/google/brotli", false),
+    g("xz", "TukaaniProject.XZUtils", "https://tukaani.org/xz/", false),
+    g("upx", "UPX.UPX", "https://upx.github.io/", false),
+    g("oxipng", "Shssoichiro.Oxipng", "https://github.com/shssoichiro/oxipng", false),
+    g("ect", "fhanau.Efficient-Compression-Tool", "https://github.com/fhanau/Efficient-Compression-Tool", false),
+    g("jpegturbo", "libjpeg-turbo.libjpeg-turbo.VC", "https://libjpeg-turbo.org/", false),
+    g("jpegoptim", "TimoKokkonen.Jpegoptim", "https://github.com/tjko/jpegoptim", false),
+    g("webp", "Google.Libwebp", "https://developers.google.com/speed/webp", false),
+    g("jxl", "libjxl.libjxl", "https://jpegxl.info/", false),
+    npm("svgo", "svgo", "https://svgo.dev/"),
+    npm("esbuild", "esbuild", "https://esbuild.github.io/"),
+    npm("terser", "terser", "https://terser.org/"),
+    npm("lightningcss", "lightningcss-cli", "https://lightningcss.dev/"),
+    g("gh", "GitHub.cli", "https://cli.github.com/", false),
+    g("glab", "GLab.GLab", "https://gitlab.com/gitlab-org/cli", false),
+    g("delta", "dandavison.delta", "https://github.com/dandavison/delta", false),
+    g("ripgrep", "BurntSushi.ripgrep.MSVC", "https://github.com/BurntSushi/ripgrep", false),
+    g("fd", "sharkdp.fd", "https://github.com/sharkdp/fd", false),
+    g("jq", "jqlang.jq", "https://jqlang.org/", false),
+    g("yq", "MikeFarah.yq", "https://github.com/mikefarah/yq", false),
+    g("xh", "ducaale.xh", "https://github.com/ducaale/xh", false),
+    npm("bruno", "@usebruno/cli", "https://www.usebruno.com/"),
+    npm("playwright", "playwright", "https://playwright.dev/"),
+    g("k6", "GrafanaLabs.k6", "https://k6.io/", false),
+    g("hyperfine", "sharkdp.hyperfine", "https://github.com/sharkdp/hyperfine", false),
+    g("shellcheck", "koalaman.shellcheck", "https://www.shellcheck.net/", false),
+    g("hadolint", "hadolint.hadolint", "https://github.com/hadolint/hadolint", false),
+    npm("prettier", "prettier", "https://prettier.io/"),
+    npm("eslint", "eslint", "https://eslint.org/"),
+    g("ruff", "astral-sh.ruff", "https://docs.astral.sh/ruff/", false),
+    g("clang", "LLVM.LLVM", "https://github.com/llvm/llvm-project/releases", false),
+    g("vscode", "Microsoft.VisualStudioCode", "https://code.visualstudio.com/", false),
+    g("age", "FiloSottile.age", "https://age-encryption.org/", false),
+    g("sops", "SecretsOPerationS.SOPS", "https://getsops.io/", false),
+    g("gpg", "GnuPG.GnuPG", "https://gnupg.org/", false),
+    g("gitcrypt", "AGWA.git-crypt", "https://github.com/AGWA/git-crypt", false),
+    g("gitleaks", "Gitleaks.Gitleaks", "https://gitleaks.io/", false),
+    py("detectsecrets", "detect-secrets", "https://github.com/Yelp/detect-secrets"),
+    g("trivy", "AquaSecurity.Trivy", "https://trivy.dev/", false),
+    g("osvscanner", "Google.OSVScanner", "https://google.github.io/osv-scanner/", false),
+    g("grype", "Anchore.Grype", "https://github.com/anchore/grype", false),
+    g("syft", "Anchore.Syft", "https://github.com/anchore/syft", false),
+    py("pipaudit", "pip-audit", "https://github.com/pypa/pip-audit"),
+    by("cargoaudit", Via::Cargo("cargo-audit"), "https://rustsec.org/"),
+    by("cargodeny", Via::Cargo("cargo-deny"), "https://embarkstudios.github.io/cargo-deny/"),
+    g("osslsigncode", "MichalTrojnara.osslsigncode", "https://github.com/mtrojnar/osslsigncode", false),
+    g("openssl", "ShiningLight.OpenSSL.Light", "https://slproweb.com/products/Win32OpenSSL.html", false),
+    g("mkcert", "FiloSottile.mkcert", "https://github.com/FiloSottile/mkcert", false),
+    npm("jsobfuscator", "javascript-obfuscator", "https://obfuscator.io/"),
+    py("pyarmor", "pyarmor", "https://pyarmor.dashingsoft.com/"),
+    by("obfuscar", Via::DotnetTool("Obfuscar.GlobalTool"), "https://www.obfuscar.com/"),
+    g("zap", "ZAP.ZAP", "https://www.zaproxy.org/", false),
+    page("trufflehog", "https://github.com/trufflesecurity/trufflehog/releases"),
+    g("sqlite", "SQLite.SQLite", "https://sqlite.org/", false),
+    g("duckdb", "DuckDB.cli", "https://duckdb.org/", false),
+    g("postgres", "PostgreSQL.PostgreSQL.17", "https://www.postgresql.org/download/windows/", false),
+    g("mariadb", "MariaDB.Server", "https://mariadb.org/download/", false),
+    g("memurai", "Memurai.MemuraiDeveloper", "https://www.memurai.com/", false),
+    g("mongosh", "MongoDB.Shell", "https://www.mongodb.com/try/download/shell", false),
+    g("docker", "Docker.DockerDesktop", "https://www.docker.com/products/docker-desktop/", false),
+    g("podman", "RedHat.Podman", "https://podman.io/", false),
+    g("kubectl", "Kubernetes.kubectl", "https://kubernetes.io/docs/reference/kubectl/", false),
+    g("helm", "Helm.Helm", "https://helm.sh/", false),
+    g("tofu", "OpenTofu.Tofu", "https://opentofu.org/", false),
+    g("awscli", "Amazon.AWSCLI", "https://aws.amazon.com/cli/", false),
+    g("azcli", "Microsoft.AzureCLI", "https://learn.microsoft.com/cli/azure/", false),
+    g("gcloud", "Google.CloudSDK", "https://cloud.google.com/sdk", false),
+    npm("wrangler", "wrangler", "https://developers.cloudflare.com/workers/wrangler/"),
+    npm("vercel", "vercel", "https://vercel.com/docs/cli"),
+    npm("netlify", "netlify-cli", "https://docs.netlify.com/cli/get-started/"),
+    npm("firebase", "firebase-tools", "https://firebase.google.com/docs/cli"),
+    g("cloudflared", "Cloudflare.cloudflared", "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/", false),
 ];
 
 /// How to get the engine `id`, if it's listed.
 pub fn getting(id: &str) -> Option<&'static Getting> {
     GETTING.iter().find(|g| g.id == id)
+}
+
+/// The groups Settings → Engines shows its tools in (this unofficial version), in order.
+pub const GROUPS: &[(&str, &[&str])] = &[
+    (
+        "Languages and compilers",
+        &[
+            "gcc", "dotnet", "javac", "node", "python", "go", "lua", "rust", "zig", "swift", "dart", "kotlin", "ruby", "php", "deno", "bun", "haxe", "perl",
+            "msvc",
+        ],
+    ),
+    (
+        "Building, packages and installers",
+        &[
+            "cmake",
+            "ninja",
+            "git",
+            "gitlfs",
+            "pnpm",
+            "yarn",
+            "uv",
+            "gradle",
+            "maven",
+            "meson",
+            "xmake",
+            "conan",
+            "bazel",
+            "make",
+            "just",
+            "task",
+            "ccache",
+            "sccache",
+            "nuget",
+            "innosetup",
+            "nsis",
+            "wix",
+            "velopack",
+            "pyinstaller",
+            "nuitka",
+            "briefcase",
+            "nodepkg",
+            "electronbuilder",
+            "tauri",
+            "winsdk",
+            "winapp",
+            "msys2",
+        ],
+    ),
+    ("Phones, web and other systems", &["flutter", "androidcli", "androidsdk", "eas", "capacitor", "codemagic", "scrcpy", "wsl", "emsdk"]),
+    ("Consoles", &["gdk", "pix", "devkitpro", "ppsspp", "vita3k", "pcsx2", "xemu", "cemu"]),
+    (
+        "Game making",
+        &[
+            "love",
+            "tiled",
+            "ldtk",
+            "renpy",
+            "tweego",
+            "monogame",
+            "panda3d",
+            "solar2d",
+            "tic80",
+            "gdtoolkit",
+            "steamcmd",
+            "butler",
+            "tracy",
+            "renderdoc",
+            "gettext",
+            "vulkansdk",
+            "dxc",
+            "slang",
+            "naga",
+        ],
+    ),
+    (
+        "3D",
+        &[
+            "blender",
+            "meshlab",
+            "blockbench",
+            "openscad",
+            "freecad",
+            "f3d",
+            "cloudcompare",
+            "gltftransform",
+            "gltfpack",
+            "gltfpipeline",
+            "obj2gltf",
+            "gltfvalidator",
+            "assimp",
+            "instantmeshes",
+            "colmap",
+        ],
+    ),
+    (
+        "Pictures, 2D and textures",
+        &[
+            "magick",
+            "krita",
+            "gimp",
+            "inkscape",
+            "pixelorama",
+            "materialmaker",
+            "vips",
+            "resvg",
+            "texconv",
+            "pvrtex",
+            "ktx",
+            "texpacker",
+            "libresprite",
+            "rembg",
+            "realesrgan",
+            "luminancehdr",
+            "hugin",
+            "msdfatlas",
+        ],
+    ),
+    (
+        "Sound, music and voices",
+        &[
+            "audacity",
+            "lmms",
+            "sox",
+            "musescore",
+            "chuck",
+            "supercollider",
+            "furnace",
+            "lilypond",
+            "fluidsynth",
+            "csound",
+            "piper",
+            "espeak",
+            "demucs",
+            "whisper",
+            "opus",
+            "flac",
+            "lame",
+        ],
+    ),
+    ("Video and animation", &["ffmpeg", "handbrake", "synfig", "manim", "shotcut", "autoeditor", "revideo", "gifski", "obs"]),
+    (
+        "Documents, diagrams and fonts",
+        &["graphviz", "pandoc", "fontforge", "typst", "marp", "mermaid", "d2", "libreoffice", "miktex", "mutool", "doxygen", "mdbook", "mkdocs", "fonttools"],
+    ),
+    (
+        "Compression and optimisation",
+        &["sevenzip", "zstd", "brotli", "xz", "upx", "oxipng", "ect", "jpegturbo", "jpegoptim", "webp", "jxl", "svgo", "esbuild", "terser", "lightningcss"],
+    ),
+    (
+        "Code, tests and search",
+        &[
+            "gh",
+            "glab",
+            "delta",
+            "ripgrep",
+            "fd",
+            "jq",
+            "yq",
+            "xh",
+            "bruno",
+            "playwright",
+            "k6",
+            "hyperfine",
+            "shellcheck",
+            "hadolint",
+            "prettier",
+            "eslint",
+            "ruff",
+            "clang",
+            "vscode",
+        ],
+    ),
+    (
+        "Security and protection",
+        &[
+            "age",
+            "sops",
+            "gpg",
+            "gitcrypt",
+            "gitleaks",
+            "detectsecrets",
+            "trivy",
+            "osvscanner",
+            "grype",
+            "syft",
+            "pipaudit",
+            "cargoaudit",
+            "cargodeny",
+            "osslsigncode",
+            "openssl",
+            "mkcert",
+            "jsobfuscator",
+            "pyarmor",
+            "obfuscar",
+            "zap",
+            "trufflehog",
+        ],
+    ),
+    ("Databases", &["sqlite", "duckdb", "postgres", "mariadb", "memurai", "mongosh"]),
+    (
+        "Servers, containers and cloud",
+        &["docker", "podman", "kubectl", "helm", "tofu", "awscli", "azcli", "gcloud", "wrangler", "vercel", "netlify", "firebase", "cloudflared"],
+    ),
+    (
+        "Looking inside programs",
+        &[
+            "adb",
+            "jadx",
+            "apktool",
+            "chromium",
+            "frida",
+            "gdb",
+            "lldb",
+            "mitmdump",
+            "binwalk",
+            "unblob",
+            "ilspy",
+            "java",
+            "tshark",
+            "objdump",
+            "rizin",
+            "rtl433",
+            "vineflower",
+        ],
+    ),
+];
+
+/// The group Settings → Engines shows the tool `id` in.
+pub fn group(id: &str) -> &'static str {
+    GROUPS.iter().find(|(_, ids)| ids.contains(&id)).map_or("Other tools", |(name, _)| name)
 }
 
 /// Folders where an install keeps its program a level or two down, under a folder whose name
@@ -141,9 +627,31 @@ const BELOW: &[(&str, &str, &str, &str, usize)] = &[
     ("pixelorama", "APPDATA", "", "orama interactive", 1),
     // Pandoc's installer for one account puts it in `%LOCALAPPDATA%\Pandoc`.
     ("pandoc", "LOCALAPPDATA", "", "pandoc", 1),
-    // `dotnet tool` keeps the program deep in its store:
-    // `ilspycmd\.store\ilspycmd\<v>\ilspycmd.win-x64\<v>\tools\any\win-x64\ilspycmd.exe`.
-    ("ilspy", "LOCALAPPDATA", "Programs", "ilspycmd", 8),
+    ("rust", "USERPROFILE", "", ".cargo", 1),
+    ("swift", "LOCALAPPDATA", "Programs", "swift", 5),
+    ("flutter", "USERPROFILE", "", "flutter", 1),
+    ("kotlin", "USERPROFILE", "", "kotlinc", 1),
+    ("ruby", "SystemDrive", "\\", "ruby", 1),
+    ("deno", "USERPROFILE", "", ".deno", 1),
+    ("bun", "USERPROFILE", "", ".bun", 1),
+    ("perl", "SystemDrive", "\\", "strawberry", 2),
+    ("msvc", "ProgramFiles(x86)", "Microsoft Visual Studio", "", 8),
+    ("pnpm", "LOCALAPPDATA", "", "pnpm", 0),
+    ("uv", "USERPROFILE", "", ".local", 1),
+    ("winsdk", "ProgramFiles(x86)", "Windows Kits", "10", 4),
+    ("msys2", "SystemDrive", "\\", "msys64", 2),
+    ("androidsdk", "LOCALAPPDATA", "Android", "sdk", 4),
+    ("emsdk", "USERPROFILE", "", "emsdk", 3),
+    ("gdk", "ProgramFiles(x86)", "Microsoft GDK", "2", 4),
+    ("pix", "ProgramFiles", "Microsoft PIX", "", 2),
+    ("devkitpro", "SystemDrive", "\\", "devkitpro", 3),
+    ("panda3d", "SystemDrive", "\\", "panda3d", 1),
+    ("butler", "APPDATA", "itch", "broth", 4),
+    ("vulkansdk", "SystemDrive", "\\", "vulkansdk", 2),
+    ("pvrtex", "ProgramFiles", "", "imagination", 7),
+    ("jpegturbo", "SystemDrive", "\\", "libjpeg-turbo", 1),
+    ("azcli", "ProgramFiles", "Microsoft SDKs", "azure", 3),
+    ("gcloud", "LOCALAPPDATA", "Google", "cloud sdk", 3),
 ];
 
 /// The start of the folder name each program's installer uses (`C:\Program Files\Krita (x64)`,
@@ -180,9 +688,69 @@ const FOLDERS: &[(&str, &str)] = &[
     ("pandoc", "pandoc"),
     ("lldb", "llvm"),
     ("tshark", "wireshark"),
-    // Their own Python environments (`%LOCALAPPDATA%\Programs\<id>\Scripts`), from `pip_install`.
-    ("frida", "frida"),
-    ("mitmdump", "mitmdump"),
+    ("dart", "dart"),
+    ("haxe", "haxetoolkit"),
+    ("yarn", "yarn"),
+    ("gradle", "gradle"),
+    ("maven", "maven"),
+    ("meson", "meson"),
+    ("xmake", "xmake"),
+    ("conan", "conan"),
+    ("innosetup", "inno setup"),
+    ("nsis", "nsis"),
+    ("ppsspp", "ppsspp"),
+    ("vita3k", "vita3k"),
+    ("pcsx2", "pcsx2"),
+    ("xemu", "xemu"),
+    ("cemu", "cemu"),
+    ("renpy", "renpy"),
+    ("tweego", "tweego"),
+    ("solar2d", "corona"),
+    ("tic80", "tic-80"),
+    ("renderdoc", "renderdoc"),
+    ("gettext", "gettext"),
+    ("freecad", "freecad"),
+    ("f3d", "f3d"),
+    ("cloudcompare", "cloudcompare"),
+    ("assimp", "assimp"),
+    ("instantmeshes", "instant"),
+    ("colmap", "colmap"),
+    ("ktx", "ktx-software"),
+    ("libresprite", "libresprite"),
+    ("realesrgan", "realesrgan"),
+    ("luminancehdr", "luminancehdr"),
+    ("hugin", "hugin"),
+    ("fontforge", "fontforge"),
+    ("msdfatlas", "msdf"),
+    ("chuck", "chuck"),
+    ("supercollider", "supercollider"),
+    ("fluidsynth", "fluidsynth"),
+    ("csound", "csound"),
+    ("espeak", "espeak ng"),
+    ("shotcut", "shotcut"),
+    ("gifski", "gifski"),
+    ("obs", "obs-studio"),
+    ("d2", "d2"),
+    ("libreoffice", "libreoffice"),
+    ("miktex", "miktex"),
+    ("doxygen", "doxygen"),
+    ("gh", "github cli"),
+    ("glab", "glab"),
+    ("k6", "k6"),
+    ("clang", "llvm"),
+    ("vscode", "microsoft vs code"),
+    ("gpg", "gnupg"),
+    ("openssl", "openssl"),
+    ("zap", "zap"),
+    ("trufflehog", "trufflehog"),
+    ("postgres", "postgresql"),
+    ("mariadb", "mariadb"),
+    ("memurai", "memurai"),
+    ("mongosh", "mongosh"),
+    ("docker", "docker"),
+    ("podman", "redhat"),
+    ("awscli", "amazon"),
+    ("cloudflared", "cloudflared"),
 ];
 
 /// Where installers put programs: for everyone, and for this account only.
@@ -208,6 +776,12 @@ pub fn find_got(id: &str, exes: &[&str]) -> Option<PathBuf> {
                 return Some(real_program(&p));
             }
         }
+    }
+    // Its own folder, from pip, npm, `dotnet tool` or cargo.
+    if let Some((dir, depth)) = getting(id).and_then(own_programs)
+        && let Some(found) = inside(&dir, exes, depth)
+    {
+        return Some(found);
     }
     BELOW.iter().filter(|b| b.0 == id).find_map(|(_, var, rel, start, depth)| under_named(&env(var)?.join(rel), start, exes, *depth)).or_else(|| {
         FOLDERS
@@ -257,12 +831,8 @@ fn inside(dir: &Path, exes: &[&str], depth: usize) -> Option<PathBuf> {
 /// Whether `id` can be installed here: with winget, with pip when Python is here, or with
 /// `dotnet tool` when the .NET SDK is. `has` says whether an engine (`python`, `dotnet`) is here.
 pub fn can_get(id: &str, has: &dyn Fn(&str) -> bool) -> bool {
-    getting(id).is_some_and(|g| {
-        cfg!(windows)
-            && ((g.winget.is_some() && craft_anything_platform::which("winget").is_some())
-                || (g.pip.is_some() && has("python"))
-                || (g.dotnet_tool.is_some() && has("dotnet")))
-    })
+    getting(id)
+        .is_some_and(|g| cfg!(windows) && ((g.winget.is_some() && craft_anything_platform::which("winget").is_some()) || g.via.is_some_and(|v| has(v.needs()))))
 }
 
 /// Install `id` the best way this computer has: winget, or else pip or `dotnet tool` (into a folder
@@ -287,19 +857,12 @@ pub fn get(
     if let Some(winget) = craft_anything_platform::which("winget").filter(|_| g.winget.is_some()) {
         return winget_install(g, &winget, is_there, report, cancel);
     }
-    if let Some(package) = g.pip {
-        let python = find("python").ok_or_else(|| {
-            ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with Python, which isn't on this computer."))
-                .with_remediation(format!("Install Python first (Settings → Engines), or get it from {}.", g.page))
+    if let Some(via) = g.via {
+        let engine = find(via.needs()).ok_or_else(|| {
+            ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with {}, which isn't on this computer.", via.installer()))
+                .with_remediation(format!("Install {} first (Settings → Engines), or get it from {}.", via.installer(), g.page))
         })?;
-        return pip_install(g, package, &python, report, cancel);
-    }
-    if let Some(package) = g.dotnet_tool {
-        let dotnet = find("dotnet").ok_or_else(|| {
-            ToolError::new(ErrorCode::EngineMissing, format!("{id} is installed with .NET, which isn't on this computer."))
-                .with_remediation(format!("Install .NET first (Settings → Engines), or get it from {}.", g.page))
-        })?;
-        return dotnet_tool_install(g, package, &dotnet, report, cancel);
+        return via_install(g, via, &engine, report, cancel);
     }
     Err(ToolError::new(ErrorCode::NotSupported, format!("{id} can't be installed for you on this system."))
         .with_remediation(format!("Get it from {}.", g.page)))
@@ -413,22 +976,22 @@ fn permission_refused(e: craft_anything_evidence::ToolError, package: &str) -> c
     .with_remediation("Press Install again and choose Yes when Windows asks.")
 }
 
-/// Install `g`'s pip `package` into `%LOCALAPPDATA%\Programs\<id>`, a Python environment of its own
-/// made with `python`, where the engine lookup finds its programs.
-fn pip_install(
+/// Install `g`'s package with its other installer (`engine` is Python, `dotnet`, Node.js or
+/// `cargo`) into its folder of its own, where the engine lookup finds its programs.
+fn via_install(
     g: &Getting,
-    package: &str,
-    python: &Path,
+    via: Via,
+    engine: &Path,
     report: &dyn Fn(&str),
     cancel: Option<craft_anything_platform::process::Cancel>,
 ) -> Result<(), craft_anything_evidence::ToolError> {
     use craft_anything_evidence::{ErrorCode, ToolError};
-    let dir = std::env::var_os("LOCALAPPDATA")
-        .map(|l| PathBuf::from(l).join("Programs").join(g.id))
-        .ok_or_else(|| ToolError::new(ErrorCode::NotSupported, "There's no folder for programs on this computer."))?;
+    let dir = own_dir(g).ok_or_else(|| ToolError::new(ErrorCode::NotSupported, "There's no folder for programs on this computer."))?;
     let run = |program: &Path, args: Vec<std::ffi::OsString>, what: &str| {
         let mut p = craft_anything_platform::Process::new(program)
             .args(args)
+            .env("DOTNET_CLI_TELEMETRY_OPTOUT", "1")
+            .env("DOTNET_NOLOGO", "1")
             .timeout(std::time::Duration::from_secs(30 * 60))
             .label(what)
             .remediation(format!("Install it from {} instead.", g.page));
@@ -437,39 +1000,32 @@ fn pip_install(
         }
         p.run_checked().map(|_| ())
     };
-    report(&format!("Making a Python folder of its own for {package}."));
-    run(python, vec!["-m".into(), "venv".into(), dir.clone().into_os_string()], "python")?;
-    report(&format!("Installing {package} with pip."));
-    let venv_python = dir.join("Scripts").join("python.exe");
-    run(&venv_python, ["-m", "pip", "install", "--disable-pip-version-check", "--upgrade", package].map(Into::into).to_vec(), "pip")
-}
-
-/// Install `g`'s .NET tool `package` into `%LOCALAPPDATA%\Programs\<package>` with `dotnet`, where
-/// the engine lookup finds it (`update` installs it too when it isn't there yet).
-fn dotnet_tool_install(
-    g: &Getting,
-    package: &str,
-    dotnet: &Path,
-    report: &dyn Fn(&str),
-    cancel: Option<craft_anything_platform::process::Cancel>,
-) -> Result<(), craft_anything_evidence::ToolError> {
-    use craft_anything_evidence::{ErrorCode, ToolError};
-    let dir = std::env::var_os("LOCALAPPDATA")
-        .map(|l| PathBuf::from(l).join("Programs").join(package))
-        .ok_or_else(|| ToolError::new(ErrorCode::NotSupported, "There's no folder for programs on this computer."))?;
-    report(&format!("Installing {package} with dotnet tool."));
-    let args: Vec<std::ffi::OsString> = vec!["tool".into(), "update".into(), package.into(), "--tool-path".into(), dir.into_os_string()];
-    let mut p = craft_anything_platform::Process::new(dotnet)
-        .args(args)
-        .env("DOTNET_CLI_TELEMETRY_OPTOUT", "1")
-        .env("DOTNET_NOLOGO", "1")
-        .timeout(std::time::Duration::from_secs(15 * 60))
-        .label("dotnet")
-        .remediation(format!("Install it from {} instead.", g.page));
-    if let Some(c) = &cancel {
-        p = p.cancel(c.clone());
+    let package = via.package();
+    let os = |s: &str| std::ffi::OsString::from(s);
+    match via {
+        Via::Pip(_) => {
+            report(&format!("Making a Python folder of its own for {package}."));
+            run(engine, vec![os("-m"), os("venv"), dir.clone().into_os_string()], "python")?;
+            report(&format!("Installing {package} with pip."));
+            let scripts = if cfg!(windows) { dir.join("Scripts").join("python.exe") } else { dir.join("bin").join("python") };
+            run(&scripts, ["-m", "pip", "install", "--disable-pip-version-check", "--upgrade", package].map(os).to_vec(), "pip")
+        }
+        // `update` installs it too when it isn't there yet.
+        Via::DotnetTool(_) => {
+            report(&format!("Installing {package} with dotnet tool."));
+            run(engine, vec![os("tool"), os("update"), os(package), os("--tool-path"), dir.into_os_string()], "dotnet")
+        }
+        // npm sits beside Node.js (`npm.cmd` on Windows).
+        Via::Npm(_) => {
+            let npm = engine.with_file_name(if cfg!(windows) { "npm.cmd" } else { "npm" });
+            report(&format!("Installing {package} with npm."));
+            run(&npm, vec![os("install"), os("--global"), os("--no-fund"), os("--no-audit"), os("--prefix"), dir.into_os_string(), os(package)], "npm")
+        }
+        Via::Cargo(_) => {
+            report(&format!("Building {package} with cargo. This can take several minutes."));
+            run(engine, vec![os("install"), os("--locked"), os("--root"), dir.into_os_string(), os(package)], "cargo")
+        }
     }
-    p.run_checked().map(|_| ())
 }
 
 /// Watches winget's download of `package` (`%TEMP%\WinGet\<package>.<version>`): it stood still
@@ -585,8 +1141,8 @@ fn winget_has(winget: &Path, package: &str) -> bool {
 }
 
 /// winget's arguments for a quiet install of `package`.
-pub fn winget_args(package: &str) -> [&str; 9] {
-    [
+pub fn winget_args(package: &str) -> Vec<&str> {
+    let mut args = vec![
         "install",
         "--exact",
         "--id",
@@ -596,7 +1152,13 @@ pub fn winget_args(package: &str) -> [&str; 9] {
         "--accept-source-agreements",
         "--disable-interactivity",
         "--source=winget",
-    ]
+    ];
+    // Visual Studio's Build Tools install nothing useful on their own: the C and C++ compiler is a
+    // "workload" that has to be asked for.
+    if package == "Microsoft.VisualStudio.BuildTools" {
+        args.extend(["--override", "--wait --quiet --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"]);
+    }
+    args
 }
 
 #[cfg(test)]
@@ -640,6 +1202,34 @@ mod tests {
         assert!(cancelled.is_err(), "cancelling while waiting gives up");
         drop(first);
         assert!(Turn::wait(&|_| {}, &|| false).is_ok(), "the next one gets its turn once the first is done");
+    }
+
+    #[test]
+    fn every_tool_with_a_way_to_get_it_is_in_exactly_one_group() {
+        let mut seen = std::collections::HashSet::new();
+        for (_, ids) in GROUPS {
+            for id in *ids {
+                assert!(crate::engine(id).is_some(), "{id} is grouped but isn't an engine");
+                assert!(seen.insert(*id), "{id} is in two groups");
+            }
+        }
+        for g in GETTING {
+            assert_ne!(group(g.id), "Other tools", "{} has no group", g.id);
+        }
+    }
+
+    #[test]
+    fn other_installers_put_each_tool_in_a_folder_of_its_own() {
+        let Some(scoped) = GETTING.iter().find(|g| g.via == Some(Via::Npm("@gltf-transform/cli"))) else { panic!("an npm tool with a scope") };
+        let dir = own_dir(scoped).expect("a folder");
+        assert_eq!(dir.file_name().and_then(|n| n.to_str()), Some("gltf-transform-cli"), "a scope can't make a folder inside a folder");
+        // pip folders keep the engine's id: the first ones were made that way.
+        let pip = GETTING.iter().find(|g| matches!(g.via, Some(Via::Pip(_))) && g.winget.is_none()).expect("a pip tool");
+        assert_eq!(own_dir(pip).and_then(|d| d.file_name().map(|n| n.to_owned())), Some(pip.id.into()));
+        let mut dirs = std::collections::HashSet::new();
+        for g in GETTING.iter().filter(|g| g.via.is_some()) {
+            assert!(dirs.insert(own_dir(g)), "{} shares its folder with another tool", g.id);
+        }
     }
 
     #[test]

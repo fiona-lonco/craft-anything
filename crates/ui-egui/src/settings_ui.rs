@@ -386,20 +386,37 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
         ui.add_space(theme::space::XS);
         // Names and purposes come from the engine table; the override list matches it (tested).
         // Each row reads and writes its own path, since the install button borrows the whole app.
-        let ids: Vec<&'static str> = app.settings.engines.tools.entries_mut().into_iter().map(|(id, _)| id).collect();
-        egui::Grid::new("tool-paths").num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
-            for id in ids {
-                let (name, needed_for) = craft_anything_engines::engine(id).map(|e| (e.name, e.needed_for)).unwrap_or((id, ""));
-                ui.label(RichText::new(tr(name)).size(theme::CAPTION)).on_hover_text(format!("{}\n{id}", tr(needed_for)));
-                ui.horizontal(|ui| crate::tool_get::status(app, ui, id));
-                if let Some((_, v)) = app.settings.engines.tools.entries_mut().into_iter().find(|(i, _)| *i == id)
-                    && path_field(ui, v, name, "automatic")
-                {
-                    changed = true;
-                }
-                ui.end_row();
-            }
+        // This unofficial version has many tools: they're grouped, and a search narrows them.
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(tr("Search tools")).size(theme::CAPTION));
+            ui.add(egui::TextEdit::singleline(&mut app.tools.search).hint_text(tr("Name or what it's for")).desired_width(240.0));
         });
+        ui.add_space(theme::space::XS);
+        let query = app.tools.search.trim().to_lowercase();
+        let ids: Vec<&'static str> = app.settings.engines.tools.entries_mut().into_iter().map(|(id, _)| id).collect();
+        for (group, members) in crate::tool_get::grouped(&ids) {
+            let shown: Vec<&'static str> = members.into_iter().filter(|id| crate::tool_get::matches(id, &query)).collect();
+            if shown.is_empty() {
+                continue;
+            }
+            let installed = shown.iter().filter(|id| crate::tool_get::is_found(app, id)).count();
+            let title = format!("{} ({installed}/{})", tr(group), shown.len());
+            egui::CollapsingHeader::new(title).id_salt(("tool-group", group)).default_open(!query.is_empty()).show(ui, |ui| {
+                egui::Grid::new(("tool-paths", group)).num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
+                    for id in shown {
+                        let (name, needed_for) = craft_anything_engines::engine(id).map(|e| (e.name, e.needed_for)).unwrap_or((id, ""));
+                        ui.label(RichText::new(tr(name)).size(theme::CAPTION)).on_hover_text(format!("{}\n{id}", tr(needed_for)));
+                        ui.horizontal(|ui| crate::tool_get::status(app, ui, id));
+                        if let Some((_, v)) = app.settings.engines.tools.entries_mut().into_iter().find(|(i, _)| *i == id)
+                            && path_field(ui, v, name, "automatic")
+                        {
+                            changed = true;
+                        }
+                        ui.end_row();
+                    }
+                });
+            });
+        }
         if changed {
             app.tools.forget();
         }
@@ -407,6 +424,33 @@ fn engines(app: &mut CraftApp, ui: &mut Ui) {
     if changed {
         app.settings_changed();
     }
+    ui.add_space(theme::space::SM);
+    consoles(ui);
+}
+
+/// How to make games for PlayStation, Xbox and Nintendo (this unofficial version): their tools
+/// aren't public, so the person is told how to ask for them instead of given an install button.
+fn consoles(ui: &mut Ui) {
+    let t = Tokens::get(ui.ctx());
+    egui::CollapsingHeader::new(tr("Making games for consoles")).id_salt("consoles-help").default_open(false).show(ui, |ui| {
+        let note = |ui: &mut Ui, text: &str| {
+            ui.label(RichText::new(tr(text)).color(t.text_dim).size(theme::CAPTION));
+        };
+        note(
+            ui,
+            "Sony, Microsoft and Nintendo only give their console tools to developers they approve, under a secrecy agreement (NDA), so nobody can install them for you. Make the game for PC first (Godot, Unity or Unreal), then ask for access:",
+        );
+        ui.add_space(theme::space::XS);
+        ui.hyperlink_to(tr("Nintendo Switch: Nintendo Developer Portal (adults can sign up on their own)"), "https://developer.nintendo.com/");
+        ui.hyperlink_to(tr("Xbox: ID@Xbox (open to small studios)"), "https://www.xbox.com/en-US/developers/id");
+        ui.hyperlink_to(tr("PlayStation: PlayStation Partners (usually needs a company)"), "https://partners.playstation.net/");
+        ui.hyperlink_to(tr("Godot games on consoles: W4 Consoles (paid)"), "https://www.w4games.com/w4consoles");
+        ui.add_space(theme::space::XS);
+        note(
+            ui,
+            "Without approval you can still make Xbox games for PC (Microsoft GDK, in Consoles above) and learn with homebrew tools and emulators. Homebrew can't be sold, and you should only use BIOS files and games from consoles you own.",
+        );
+    });
 }
 
 /// Keep both selectors in place while their model-specific choices load or fail. Loading is

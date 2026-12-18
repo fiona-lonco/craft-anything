@@ -203,7 +203,7 @@ pub(super) fn tools_note(tools: &[(&'static str, std::path::PathBuf)]) -> Option
         return None;
     }
     Some(format!(
-        "These programs are installed on this computer and you may use them for the build; run each by the full path shown if it isn't found on PATH. Use the ones that help (a picture, sound or model tool from the command line to make or convert assets, Git to keep versions), never install others without asking, and keep the commands that made an asset in app/tools/ so it can be made again.\n{}",
+        "These programs are installed on this computer and you may use them for the build; run each by the full path shown if it isn't found on PATH. Use the ones that help (a picture, sound or model tool from the command line to make or convert assets, Git to keep versions), never install others without asking, and keep the commands that made an asset in app/tools/ so it can be made again. Libraries (Pillow, MoviePy, Phaser, three.js…) aren't programs: add them to the project's own dependencies instead.\n{}",
         lines.join("\n")
     ))
 }
