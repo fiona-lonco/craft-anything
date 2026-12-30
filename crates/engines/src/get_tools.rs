@@ -141,7 +141,7 @@ pub const GETTING: &[Getting] = &[
     g("blockbench", "JannisX11.Blockbench", "https://www.blockbench.net/downloads", false),
     g("pixelorama", "OramaInteractive.Pixelorama", "https://orama-interactive.itch.io/pixelorama", false),
     g("sevenzip", "7zip.7zip", "https://www.7-zip.org/download.html", false),
-    g("chromium", "Hibbiki.Chromium", "https://www.chromium.org/getting-involved/download-chromium/", false),
+    g("chromium", "Hibbiki.Chromium", "https://github.com/Hibbiki/chromium-win64", false),
     g("openscad", "OpenSCAD.OpenSCAD", "https://openscad.org/downloads.html", false),
     g("sox", "ChrisBagwell.SoX", "https://sourceforge.net/projects/sox/files/sox/", false),
     g("musescore", "Musescore.Musescore", "https://musescore.org/download", false),
